@@ -129,7 +129,7 @@ Em **Workers e Pages → atacadao-das-ferragens → Configurações → Build**:
 | Comando de implantação | `npm run cf:deploy` |
 | Diretório raiz | `/` |
 
-O `cf:deploy` publica o Worker e depois cria as tabelas e carrega o catálogo. No primeiro deploy o wrangler **cria sozinho** o banco D1 `atacadao-das-ferragens` e o bucket R2 `atacadao-das-ferragens-media` (o `wrangler.jsonc` traz só os nomes, sem `database_id`). As migrações e o catálogo são idempotentes: rodam a cada deploy sem apagar nada do que foi editado no painel.
+O `cf:deploy` confere (e cria, se faltar) o bucket R2 `atacadao-das-ferragens-media`, publica o Worker e depois cria as tabelas e carrega o catálogo. No primeiro deploy o wrangler **cria sozinho** o banco D1 `atacadao-das-ferragens` (o `wrangler.jsonc` traz só os nomes, sem `database_id`). Se a criação do bucket falhar, o log diz o motivo: em geral, o R2 ainda não foi ativado na conta (painel → R2 Object Storage → ativar; o plano gratuito inclui 10 GB). As migrações e o catálogo são idempotentes: rodam a cada deploy sem apagar nada do que foi editado no painel.
 
 Se o domínio não for `atacadaodasferragens.com.br`, crie a variável de build `SITE_URL` com o endereço do site (ex.: `https://atacadao-das-ferragens.SEU-USUARIO.workers.dev`).
 

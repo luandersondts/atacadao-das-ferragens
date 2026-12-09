@@ -17,7 +17,7 @@
     "db:setup:local": "npm run db:migrate:local && npm run db:seed:local",
     "admin:create": "node scripts/create-admin.mjs",
     "deploy": "astro build && wrangler deploy",
-    "cf:deploy": "wrangler deploy && npm run db:migrate:remote && npm run db:seed:remote"
+    "cf:deploy": "node scripts/ensure-r2.mjs && wrangler deploy && npm run db:migrate:remote && npm run db:seed:remote"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.10",
