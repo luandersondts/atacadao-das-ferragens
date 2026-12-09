@@ -64,7 +64,9 @@ const dir = mkdtempSync(join(tmpdir(), 'af-admin-'));
 const file = join(dir, 'admin.sql');
 writeFileSync(file, sql, { mode: 0o600 });
 try {
-  execFileSync('npx', ['wrangler', 'd1', 'execute', 'DB', target, `--file=${file}`], { stdio: 'inherit' });
+  // remoto: pelo nome do banco (o wrangler.jsonc não fixa database_id); local: pelo binding
+  const db = target === '--remote' ? 'atacadao-das-ferragens' : 'DB';
+  execFileSync('npx', ['wrangler', 'd1', 'execute', db, target, `--file=${file}`], { stdio: 'inherit' });
   console.log(`\nUsuário ${email} pronto (${target === '--remote' ? 'produção' : 'local'}). Acesse /admin/login.`);
 } finally {
   rmSync(dir, { recursive: true, force: true });

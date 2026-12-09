@@ -11,12 +11,13 @@
     "check": "astro check",
     "seed:sql": "node scripts/build-seed-sql.mjs",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
-    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "db:migrate:remote": "wrangler d1 migrations apply atacadao-das-ferragens --remote",
     "db:seed:local": "npm run seed:sql && wrangler d1 execute DB --local --file=seed/seed.sql",
-    "db:seed:remote": "npm run seed:sql && wrangler d1 execute DB --remote --file=seed/seed.sql",
+    "db:seed:remote": "npm run seed:sql && wrangler d1 execute atacadao-das-ferragens --remote --file=seed/seed.sql",
     "db:setup:local": "npm run db:migrate:local && npm run db:seed:local",
     "admin:create": "node scripts/create-admin.mjs",
-    "deploy": "astro build && wrangler deploy"
+    "deploy": "astro build && wrangler deploy",
+    "cf:deploy": "wrangler deploy && npm run db:migrate:remote && npm run db:seed:remote"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.10",

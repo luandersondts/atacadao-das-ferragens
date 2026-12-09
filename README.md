@@ -119,39 +119,33 @@ npm run check
 
 ## Publicando na Cloudflare
 
-Faça login na sua conta Cloudflare:
+### Pelo painel da Cloudflare (Workers Builds, ligado ao GitHub)
+
+Em **Workers e Pages → atacadao-das-ferragens → Configurações → Build**:
+
+| Campo | Valor |
+| --- | --- |
+| Comando da build | `npm run build` |
+| Comando de implantação | `npm run cf:deploy` |
+| Diretório raiz | `/` |
+
+O `cf:deploy` publica o Worker e depois cria as tabelas e carrega o catálogo. No primeiro deploy o wrangler **cria sozinho** o banco D1 `atacadao-das-ferragens` e o bucket R2 `atacadao-das-ferragens-media` (o `wrangler.jsonc` traz só os nomes, sem `database_id`). As migrações e o catálogo são idempotentes: rodam a cada deploy sem apagar nada do que foi editado no painel.
+
+Se o domínio não for `atacadaodasferragens.com.br`, crie a variável de build `SITE_URL` com o endereço do site (ex.: `https://atacadao-das-ferragens.SEU-USUARIO.workers.dev`).
+
+Depois do primeiro deploy, crie o administrador (passo 1 abaixo).
+
+### Pela linha de comando
 
 ```bash
 npx wrangler login
 ```
 
-### 1. Criar o banco D1
-
 ```bash
-npx wrangler d1 create atacadao-das-ferragens
+npm run build && npm run cf:deploy
 ```
 
-Copie o `database_id` exibido e cole no campo `database_id` do arquivo `wrangler.jsonc`, no lugar de `00000000-0000-0000-0000-000000000000`.
-
-### 2. Criar o bucket R2 (imagens do painel)
-
-```bash
-npx wrangler r2 bucket create atacadao-das-ferragens-media
-```
-
-### 3. Criar as tabelas e carregar o catálogo
-
-```bash
-npm run db:migrate:remote
-```
-
-```bash
-npm run db:seed:remote
-```
-
-O seed pode ser executado de novo sem apagar nada: ele só insere o que ainda não existe.
-
-### 4. Criar o administrador
+### 1. Criar o administrador
 
 ```bash
 npm run admin:create -- --email voce@exemplo.com --name "Seu Nome" --remote
@@ -159,7 +153,7 @@ npm run admin:create -- --email voce@exemplo.com --name "Seu Nome" --remote
 
 A senha precisa ter pelo menos 10 caracteres, com letras e números. Rodar o comando de novo com o mesmo e-mail redefine a senha e encerra as sessões abertas desse usuário.
 
-### 5. Publicar
+### 2. Publicar manualmente (opcional)
 
 Se o domínio for diferente de `atacadaodasferragens.com.br`, informe-o no build. Ele é usado em links canônicos, no sitemap e nas imagens de compartilhamento:
 
@@ -175,7 +169,7 @@ npm run deploy
 
 Depois, em **Cloudflare → Workers & Pages → atacadao-das-ferragens → Settings → Domains & Routes**, conecte o domínio próprio.
 
-### 6. (Opcional) Ativar o Turnstile no formulário de contato
+### 3. (Opcional) Ativar o Turnstile no formulário de contato
 
 1. Crie um widget em **Cloudflare → Turnstile** para o seu domínio.
 2. Coloque a *site key* (pública) em `vars.TURNSTILE_SITE_KEY` no `wrangler.jsonc`.
@@ -246,3 +240,4 @@ Acesse `https://seudominio.com.br/admin` e entre com o administrador criado.
 | `npm run db:seed:remote` | Carrega o catálogo inicial em produção |
 | `npm run admin:create -- --email … --name … --local\|--remote` | Cria ou redefine um administrador |
 | `npm run deploy` | Build e publicação na Cloudflare |
+| `npm run cf:deploy` | Publica, aplica as migrações e carrega o catálogo (comando de implantação da Cloudflare) |

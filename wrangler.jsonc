@@ -7,17 +7,16 @@
   "assets": { "binding": "ASSETS", "directory": "./dist" },
   "observability": { "enabled": true },
   // Banco de dados (produtos, lojas, mensagens, usuários do painel).
-  // Crie com: npx wrangler d1 create atacadao-das-ferragens  e cole o database_id abaixo.
+  // Sem "database_id": no primeiro deploy o wrangler cria o banco com este nome
+  // (ou se conecta a ele, se já existir) e reutiliza nos deploys seguintes.
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "atacadao-das-ferragens",
-      "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "migrations"
     }
   ],
-  // Fotos enviadas pelo painel administrativo.
-  // Crie com: npx wrangler r2 bucket create atacadao-das-ferragens-media
+  // Fotos enviadas pelo painel administrativo. Criado automaticamente no primeiro deploy.
   "r2_buckets": [
     { "binding": "MEDIA", "bucket_name": "atacadao-das-ferragens-media" }
   ],
