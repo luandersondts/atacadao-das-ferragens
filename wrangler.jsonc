@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "atacadao-das-ferragens",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "assets": { "binding": "ASSETS", "directory": "./dist" },
+  "observability": { "enabled": true },
+  // Banco de dados (produtos, lojas, mensagens, usuários do painel).
+  // Crie com: npx wrangler d1 create atacadao-das-ferragens  e cole o database_id abaixo.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "atacadao-das-ferragens",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Fotos enviadas pelo painel administrativo.
+  // Crie com: npx wrangler r2 bucket create atacadao-das-ferragens-media
+  "r2_buckets": [
+    { "binding": "MEDIA", "bucket_name": "atacadao-das-ferragens-media" }
+  ],
+  "vars": {
+    // Chave pública do Cloudflare Turnstile (opcional). Deixe vazio para desativar.
+    // A chave secreta vai em: npx wrangler secret put TURNSTILE_SECRET_KEY
+    "TURNSTILE_SITE_KEY": ""
+  }
+}

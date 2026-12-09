@@ -1,0 +1,32 @@
+/* Ponto de entrada de estilos: Tailwind (tema + utilitários) + estilos globais do projeto.
+   Os estilos globais ficam na camada "base" para que os utilitários do Tailwind tenham prioridade. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import './global.css' layer(base);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@theme {
+  --color-brand: #034d32;
+  --color-brand-600: #087c4b;
+  --color-brand-700: #023e28;
+  --color-brand-800: #022e1e;
+  --color-brand-900: #011c12;
+  --color-mint: #b9d5c3;
+  --color-black: #0a0c0b;
+  --color-graphite: #171b19;
+  --color-graphite-2: #222826;
+  --color-graphite-3: #2f3633;
+  --color-silver: #c9cecb;
+  --color-silver-2: #e6e9e7;
+  --color-steel: #8a918e;
+  --color-paper: #f1f2f0;
+  --color-ink: #0f1311;
+  --color-ink-2: #313834;
+  --color-muted: #5b645f;
+  --color-line: #dcdfdc;
+  --font-brand: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  --font-display: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'IBM Plex Sans Variable', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}

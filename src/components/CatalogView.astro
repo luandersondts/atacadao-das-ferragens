@@ -1,0 +1,521 @@
+---
+import Icon from './Icon.astro';
+import ProductGrid from './ProductGrid.astro';
+import type { Category, Product } from '../lib/db';
+import { swatch } from '../lib/colors';
+import { pluralize } from '../lib/text';
+
+interface Props {
+  families: { family: string; categories: Category[] }[];
+  active?: Category | null;
+  products: Product[];
+  total: number;
+  page: number;
+  pageCount: number;
+  q: string;
+  color: string;
+  onlyNew: boolean;
+  colors: { color: string; total: number }[];
+  totalAll: number;
+}
+
+const { families, active, products, total, page, pageCount, q, color, onlyNew, colors, totalAll } = Astro.props;
+const basePath = active ? `/produtos/${active.slug}` : '/produtos';
+
+function href(params: { q?: string; cor?: string; novidades?: boolean; pagina?: number }) {
+  const sp = new URLSearchParams();
+  if (params.q) sp.set('q', params.q);
+  if (params.cor) sp.set('cor', params.cor);
+  if (params.novidades) sp.set('novidades', '1');
+  if (params.pagina && params.pagina > 1) sp.set('pagina', String(params.pagina));
+  const s = sp.toString();
+  return s ? `${basePath}?${s}` : basePath;
+}
+const current = { q, cor: color, novidades: onlyNew };
+const hasFilters = Boolean(q || color || onlyNew);
+const topColors = colors.slice(0, 14);
+
+const pages: (number | '…')[] = [];
+for (let i = 1; i <= pageCount; i++) {
+  if (i === 1 || i === pageCount || Math.abs(i - page) <= 1) pages.push(i);
+  else if (pages[pages.length - 1] !== '…') pages.push('…');
+}
+---
+
+<div class="catalog container">
+  <aside class="catalog__aside" aria-label="Filtros do catálogo">
+    <details class="filters" open data-filters>
+      <summary class="filters__toggle">
+        <Icon name="filter" size={18} /> Filtrar e buscar
+        {hasFilters && <span class="filters__dot" aria-label="filtros ativos"></span>}
+        <Icon name="chevron-down" size={18} class="filters__chev" />
+      </summary>
+
+      <div class="filters__body">
+        <form action={basePath} method="get" role="search" class="filters__search">
+          <label for="catalog-q" class="filters__label">Buscar {active ? `em ${active.name}` : 'no catálogo'}</label>
+          <div class="filters__searchrow">
+            <input id="catalog-q" class="input" type="search" name="q" value={q} placeholder="Nome, código ou cor" maxlength="80" />
+            {color && <input type="hidden" name="cor" value={color} />}
+            {onlyNew && <input type="hidden" name="novidades" value="1" />}
+            <button class="btn" type="submit" aria-label="Buscar"><Icon name="search" /></button>
+          </div>
+        </form>
+
+        <nav aria-label="Linhas de produtos" class="filters__group">
+          <p class="filters__label">Linhas</p>
+          <ul role="list" class="catnav">
+            <li>
+              <a href="/produtos" aria-current={!active ? 'page' : undefined}>
+                <span>Todos os produtos</span><span class="catnav__n">{totalAll}</span>
+              </a>
+            </li>
+            {
+              families.map((f) => (
+                <li class="catnav__family">
+                  <span class="catnav__famname">{f.family}</span>
+                  <ul role="list">
+                    {f.categories.map((c) => (
+                      <li>
+                        <a href={`/produtos/${c.slug}`} aria-current={active?.id === c.id ? 'page' : undefined}>
+                          <span>{c.name}</span>
+                          <span class="catnav__n">{c.product_count}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
+        {
+          topColors.length > 1 && (
+            <div class="filters__group">
+              <p class="filters__label" id="cores-label">Acabamento</p>
+              <ul role="list" class="colorfilter" aria-labelledby="cores-label">
+                {topColors.map((c) => {
+                  const on = c.color.toLowerCase() === color.toLowerCase();
+                  return (
+                    <li>
+                      <a href={href({ ...current, cor: on ? '' : c.color, pagina: 1 })} aria-pressed={on ? 'true' : 'false'} rel="nofollow">
+                        <span class="swatch" style={`--sw:${swatch(c.color)}`} />
+                        {c.color}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )
+        }
+
+        <div class="filters__group">
+          <a class="newtoggle" href={href({ ...current, novidades: !onlyNew, pagina: 1 })} aria-pressed={onlyNew ? 'true' : 'false'} rel="nofollow">
+            <span class="newtoggle__box"><Icon name="check" size={14} /></span> Somente novidades
+          </a>
+        </div>
+      </div>
+    </details>
+  </aside>
+
+  <section class="catalog__main" aria-live="polite">
+    <div class="catalog__bar">
+      <p class="catalog__count">
+        <strong>{pluralize(total, 'produto', 'produtos')}</strong>
+        {q && <> para “{q}”</>}
+      </p>
+      {
+        hasFilters && (
+          <div class="chips">
+            {q && (
+              <a class="chip" href={href({ ...current, q: '' })} aria-label={`Remover busca ${q}`}>
+                “{q}” <Icon name="x" size={14} />
+              </a>
+            )}
+            {color && (
+              <a class="chip" href={href({ ...current, cor: '' })} aria-label={`Remover filtro ${color}`}>
+                <span class="swatch" style={`--sw:${swatch(color)}`} /> {color} <Icon name="x" size={14} />
+              </a>
+            )}
+            {onlyNew && (
+              <a class="chip" href={href({ ...current, novidades: false })} aria-label="Remover filtro novidades">
+                Novidades <Icon name="x" size={14} />
+              </a>
+            )}
+            <a class="chip chip--clear" href={basePath}>
+              Limpar filtros
+            </a>
+          </div>
+        )
+      }
+    </div>
+
+    <slot name="before-grid" />
+
+    {
+      products.length > 0 ? (
+        <ProductGrid products={products} showCategory={!active} />
+      ) : (
+        <div class="empty">
+          <Icon name="search" size={32} />
+          <h2>Nenhum produto encontrado</h2>
+          <p>
+            Tente outro termo (por exemplo, o código da peça ou a medida) ou remova os filtros. Se não encontrar o que procura, fale com a
+            gente: temos mais itens nas lojas.
+          </p>
+          <div class="empty__actions">
+            <a class="btn btn--ghost" href="/produtos">
+              Ver todos os produtos
+            </a>
+            <a class="btn" href={`/contato?assunto=disponibilidade${q ? `&mensagem=${encodeURIComponent(`Procuro: ${q}`)}` : ''}`}>
+              Perguntar à loja
+            </a>
+          </div>
+        </div>
+      )
+    }
+
+    {
+      pageCount > 1 && (
+        <nav class="pager" aria-label="Paginação">
+          {page > 1 ? (
+            <a class="pager__btn" href={href({ ...current, pagina: page - 1 })} rel="prev">
+              <Icon name="arrow-left" size={18} /> <span>Anterior</span>
+            </a>
+          ) : (
+            <span class="pager__btn" aria-disabled="true">
+              <Icon name="arrow-left" size={18} /> <span>Anterior</span>
+            </span>
+          )}
+          <ol role="list" class="pager__pages">
+            {pages.map((n) =>
+              n === '…' ? (
+                <li class="pager__gap">…</li>
+              ) : (
+                <li>
+                  <a href={href({ ...current, pagina: n })} aria-current={n === page ? 'page' : undefined} aria-label={`Página ${n}`}>
+                    {n}
+                  </a>
+                </li>
+              ),
+            )}
+          </ol>
+          {page < pageCount ? (
+            <a class="pager__btn" href={href({ ...current, pagina: page + 1 })} rel="next">
+              <span>Próxima</span> <Icon name="arrow-right" size={18} />
+            </a>
+          ) : (
+            <span class="pager__btn" aria-disabled="true">
+              <span>Próxima</span> <Icon name="arrow-right" size={18} />
+            </span>
+          )}
+        </nav>
+      )
+    }
+  </section>
+</div>
+
+<script>
+  // Em telas pequenas, os filtros começam recolhidos.
+  const filters = document.querySelector<HTMLDetailsElement>('[data-filters]');
+  if (filters && window.matchMedia('(max-width: 979px)').matches) filters.open = false;
+</script>
+
+<style>
+  .catalog {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: 1.5rem clamp(3rem, 7vw, 5rem);
+  }
+  @media (min-width: 980px) {
+    .catalog {
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 2.5rem;
+      padding-top: 2.5rem;
+    }
+    .catalog__aside {
+      position: sticky;
+      top: calc(var(--header-h) + 1.25rem);
+      align-self: start;
+      max-height: calc(100vh - var(--header-h) - 2.5rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+    }
+    .filters__toggle {
+      display: none !important;
+    }
+  }
+
+  .filters {
+    background: #fff;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+  }
+  @media (min-width: 980px) {
+    .filters {
+      background: transparent;
+      border: 0;
+    }
+  }
+  .filters__toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .filters__toggle::-webkit-details-marker {
+    display: none;
+  }
+  :global(.filters__chev) {
+    margin-left: auto;
+    transition: transform 0.2s;
+  }
+  .filters[open] :global(.filters__chev) {
+    transform: rotate(180deg);
+  }
+  .filters__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c-mint-strong);
+  }
+  .filters__body {
+    display: grid;
+    gap: 1.6rem;
+    padding: 0 1rem 1.2rem;
+  }
+  @media (min-width: 980px) {
+    .filters__body {
+      padding: 0 0.25rem 1rem 0;
+    }
+  }
+  .filters__label {
+    display: block;
+    margin-bottom: 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+  .filters__searchrow {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .filters__searchrow .btn {
+    border-radius: var(--radius-sm);
+    padding-inline: 0.85rem;
+  }
+
+  .catnav {
+    display: grid;
+    gap: 0.15rem;
+    font-size: 0.93rem;
+  }
+  .catnav a {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.38rem 0.6rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--c-ink-2);
+  }
+  .catnav a:hover {
+    background: var(--c-brand-tint);
+    color: var(--c-brand);
+  }
+  .catnav a[aria-current='page'] {
+    background: var(--c-brand);
+    color: #fff;
+  }
+  .catnav a[aria-current='page'] .catnav__n {
+    color: rgba(255, 255, 255, 0.8);
+  }
+  .catnav__n {
+    color: var(--c-muted);
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .catnav__family {
+    margin-top: 0.7rem;
+  }
+  .catnav__famname {
+    display: block;
+    padding: 0 0.6rem 0.2rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.98rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--c-ink);
+  }
+
+  .colorfilter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .colorfilter a,
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.7rem 0.3rem 0.45rem;
+    border-radius: 999px;
+    border: 1px solid var(--c-line-strong);
+    background: #fff;
+    font-size: 0.84rem;
+    text-decoration: none;
+    color: var(--c-ink-2);
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+  .colorfilter a:hover,
+  .chip:hover {
+    border-color: var(--c-brand);
+  }
+  .colorfilter a[aria-pressed='true'] {
+    border-color: var(--c-brand);
+    background: var(--c-brand-tint);
+    color: var(--c-brand);
+    font-weight: 600;
+  }
+  .newtoggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    font-size: 0.94rem;
+    color: var(--c-ink-2);
+  }
+  .newtoggle__box {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 1.5px solid var(--c-line-strong);
+    background: #fff;
+    color: transparent;
+  }
+  .newtoggle[aria-pressed='true'] .newtoggle__box {
+    background: var(--c-brand);
+    border-color: var(--c-brand);
+    color: #fff;
+  }
+
+  .catalog__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.1rem;
+  }
+  .catalog__count {
+    color: var(--c-muted);
+  }
+  .catalog__count strong {
+    color: var(--c-ink);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .chip {
+    padding-left: 0.7rem;
+  }
+  .chip--clear {
+    border-style: dashed;
+  }
+
+  .empty {
+    display: grid;
+    justify-items: center;
+    gap: 0.8rem;
+    padding: clamp(2rem, 6vw, 4rem) 1.5rem;
+    text-align: center;
+    background: #fff;
+    border: 1px dashed var(--c-line-strong);
+    border-radius: var(--radius);
+    color: var(--c-muted);
+  }
+  .empty h2 {
+    font-size: 1.8rem;
+    color: var(--c-ink);
+  }
+  .empty p {
+    max-width: 52ch;
+  }
+  .empty__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+  }
+
+  .pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 2.5rem;
+  }
+  .pager__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--c-line-strong);
+    background: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.92rem;
+  }
+  .pager__btn[aria-disabled='true'] {
+    opacity: 0.45;
+  }
+  a.pager__btn:hover {
+    border-color: var(--c-brand);
+    color: var(--c-brand);
+  }
+  .pager__pages {
+    display: flex;
+    gap: 0.3rem;
+  }
+  .pager__pages a,
+  .pager__gap {
+    display: grid;
+    place-items: center;
+    min-width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .pager__pages a:hover {
+    background: var(--c-brand-tint);
+  }
+  .pager__pages a[aria-current='page'] {
+    background: var(--c-brand);
+    color: #fff;
+    font-weight: 600;
+  }
+  @media (max-width: 520px) {
+    .pager__btn span {
+      display: none;
+    }
+    .pager__pages li:not(:has([aria-current])):not(:first-child):not(:last-child) {
+      display: none;
+    }
+  }
+</style>

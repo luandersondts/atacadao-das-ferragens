@@ -1,0 +1,115 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import Logo from '../../components/Logo.astro';
+import Icon from '../../components/Icon.astro';
+import { createSession, getSessionUser } from '../../lib/auth';
+import { db } from '../../lib/db';
+import { clearRateLimit, clientFingerprint, rateLimit, verifyPassword } from '../../lib/security';
+import { str } from '../../lib/validation';
+
+function safeNext(value: string | null): string {
+  if (!value) return '/admin';
+  return /^\/admin(\/[A-Za-z0-9/_\-?=&%.]*)?$/.test(value) && !value.startsWith('//') ? value : '/admin';
+}
+
+// Hash fictício: a senha é verificada mesmo quando o e-mail não existe, para não revelar
+// pelo tempo de resposta quais e-mails estão cadastrados.
+const DUMMY_HASH = 'pbkdf2$100000$AAAAAAAAAAAAAAAAAAAAAA$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
+
+const next = safeNext(Astro.url.searchParams.get('next'));
+if (Astro.request.method === 'GET' && (await getSessionUser(Astro.cookies))) return Astro.redirect(next, 303);
+
+let error = '';
+let email = '';
+if (Astro.request.method === 'POST') {
+  const fd = await Astro.request.formData();
+  email = str(fd, 'email').trim().toLowerCase().slice(0, 160);
+  const password = str(fd, 'password').slice(0, 200);
+  const fp = await clientFingerprint(Astro.request);
+  const allowed = (await rateLimit(`login:${fp}`, 8, 15 * 60)) && (await rateLimit(`login:${email}`, 8, 15 * 60));
+  if (!allowed) {
+    error = 'Muitas tentativas. Aguarde 15 minutos e tente novamente.';
+  } else if (!email || !password) {
+    error = 'Informe e-mail e senha.';
+  } else {
+    const user = await db()
+      .prepare('SELECT id, password_hash FROM admin_users WHERE email = ?')
+      .bind(email)
+      .first<{ id: number; password_hash: string }>();
+    const ok = await verifyPassword(password, user?.password_hash ?? DUMMY_HASH);
+    if (user && ok) {
+      await clearRateLimit(`login:${email}`);
+      await createSession(Astro.cookies, user.id);
+      return Astro.redirect(next, 303);
+    }
+    error = 'E-mail ou senha incorretos.';
+  }
+  Astro.response.status = 401;
+}
+---
+
+<AdminLayout title="Entrar">
+  <main class="login">
+    <div class="login__card">
+      <Logo />
+      <h1 class="login__title">Painel administrativo</h1>
+      <p class="muted">Acesso restrito à equipe.</p>
+      {
+        error && (
+          <div class="alert alert--error" role="alert">
+            <Icon name="alert" /> <div>{error}</div>
+          </div>
+        )
+      }
+      <form method="post" class="login__form" data-busy-form>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="username" required value={email} autofocus />
+        </div>
+        <div class="field">
+          <label for="password">Senha</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" required />
+        </div>
+        <button class="btn btn--block" type="submit">
+          <span class="spinner" aria-hidden="true"></span> Entrar
+        </button>
+      </form>
+      <a class="link-arrow login__back" href="/"><Icon name="arrow-left" /> Voltar ao site</a>
+    </div>
+  </main>
+</AdminLayout>
+
+<style>
+  .login {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background-color: var(--c-brand-900);
+    background-image:
+      linear-gradient(rgba(168, 226, 185, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(168, 226, 185, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .login__card {
+    width: min(420px, 100%);
+    display: grid;
+    gap: 1rem;
+    padding: 2rem;
+    background: #fff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+  }
+  .login__title {
+    font-size: 2rem;
+    margin-top: 0.5rem;
+  }
+  .login__form {
+    display: grid;
+    gap: 1rem;
+  }
+  .login__back {
+    justify-self: center;
+    font-size: 0.9rem;
+  }
+</style>

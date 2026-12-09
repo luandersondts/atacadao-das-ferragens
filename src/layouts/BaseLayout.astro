@@ -1,0 +1,100 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/ibm-plex-sans';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/cinzel/600.css';
+import '../styles/main.css';
+import '../styles/transitions.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFab from '../components/WhatsAppFab.astro';
+import IntroDoors from '../components/IntroDoors.astro';
+import { getSettings, listCategories, listStores, groupByFamily } from '../lib/db';
+import { DEFAULT_DESCRIPTION } from '../lib/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Caminho canônico (sem domínio). Padrão: caminho atual sem query string. */
+  canonical?: string;
+  image?: string | null;
+  type?: 'website' | 'product' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** O conteúdo começa com uma seção escura sob o cabeçalho translúcido (home). */
+  overlayHeader?: boolean;
+}
+
+const { title, description = DEFAULT_DESCRIPTION, canonical, image, type = 'website', noindex = false, jsonLd, overlayHeader = false } = Astro.props;
+
+const [settings, stores, categories] = await Promise.all([getSettings(), listStores(), listCategories({ onlyWithProducts: true })]);
+const families = groupByFamily(categories);
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const canonicalUrl = new URL(canonical ?? Astro.url.pathname, site).href;
+const fullTitle = title.includes(settings.company_name) ? title : `${title} | ${settings.company_name}`;
+const ogImage = new URL(image ?? '/og-image.png', site).href;
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#0d1210" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!-- Abertura com portas de vidro só na primeira página da sessão; perfis acompanham a troca de página -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        try {
+          if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('af-intro')) d.classList.add('af-intro');
+          sessionStorage.setItem('af-intro', '1');
+        } catch (e) {}
+        addEventListener('pagereveal', function (e) {
+          if (!e.viewTransition) return;
+          d.classList.add('is-vt');
+          e.viewTransition.finished.finally(function () {
+            d.classList.remove('is-vt');
+          });
+        });
+      })();
+    </script>
+
+    <meta property="og:type" content={type === 'product' ? 'product' : 'website'} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={settings.company_name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj).replace(/</g, '\\u003c')} />)}
+  </head>
+  <body class:list={{ 'has-overlay-header': overlayHeader }}>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <Header families={families} />
+    <main id="conteudo" tabindex="-1">
+      <slot />
+    </main>
+    <Footer settings={settings} stores={stores} families={families} />
+    <WhatsAppFab stores={stores} />
+    <IntroDoors />
+    <span class="vt-stile vt-stile--l" aria-hidden="true"></span>
+    <span class="vt-stile vt-stile--r" aria-hidden="true"></span>
+    <div class="nav-loader" data-nav-loader role="status" aria-live="polite">
+      <span class="af-loader" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span data-nav-loader-text></span>
+    </div>
+    <script src="../scripts/site.ts"></script>
+  </body>
+</html>

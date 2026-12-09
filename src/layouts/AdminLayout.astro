@@ -1,0 +1,444 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/ibm-plex-sans';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/cinzel/600.css';
+import '../styles/main.css';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import { countUnreadMessages } from '../lib/db';
+
+interface Props {
+  title: string;
+  /** Mensagem de feedback (sucesso) exibida no topo. */
+  notice?: string | null;
+  error?: string | null;
+}
+const { title, notice, error } = Astro.props;
+const user = Astro.locals.user;
+const unread = user ? await countUnreadMessages() : 0;
+const path = Astro.url.pathname;
+
+const nav = [
+  { href: '/admin', label: 'Painel', icon: 'home', exact: true },
+  { href: '/admin/produtos', label: 'Produtos', icon: 'package' },
+  { href: '/admin/categorias', label: 'Categorias', icon: 'layers' },
+  { href: '/admin/lojas', label: 'Lojas', icon: 'store' },
+  { href: '/admin/mensagens', label: 'Mensagens', icon: 'message', badge: unread },
+  { href: '/admin/configuracoes', label: 'Configurações', icon: 'settings' },
+] as const;
+const isActive = (item: (typeof nav)[number]) => ('exact' in item && item.exact ? path === item.href : path.startsWith(item.href));
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title} · Painel · Atacadão das Ferragens</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="admin">
+    {
+      user ? (
+        <div class="admin-shell">
+          <aside class="admin-side">
+            <a href="/admin" class="admin-side__logo">
+              <Logo variant="light" />
+            </a>
+            <nav aria-label="Painel">
+              <ul role="list" class="admin-nav">
+                {nav.map((item) => (
+                  <li>
+                    <a href={item.href} aria-current={isActive(item) ? 'page' : undefined}>
+                      <Icon name={item.icon} size={20} />
+                      <span>{item.label}</span>
+                      {'badge' in item && item.badge > 0 && <span class="admin-nav__badge">{item.badge}</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div class="admin-side__foot">
+              <a href="/" target="_blank" rel="noopener" class="admin-side__link">
+                <Icon name="external" size={18} /> Ver site
+              </a>
+              <form method="post" action="/admin/logout">
+                <button type="submit" class="admin-side__link">
+                  <Icon name="logout" size={18} /> Sair
+                </button>
+              </form>
+              <p class="admin-side__user">{user.name}<br /><small>{user.email}</small></p>
+            </div>
+          </aside>
+          <main class="admin-main" id="conteudo">
+            <header class="admin-head">
+              <h1>{title}</h1>
+              <div class="admin-head__actions">
+                <slot name="actions" />
+              </div>
+            </header>
+            {notice && (
+              <div class="alert alert--success admin-flash" role="status">
+                <Icon name="check-circle" /> <div>{notice}</div>
+              </div>
+            )}
+            {error && (
+              <div class="alert alert--error admin-flash" role="alert">
+                <Icon name="alert" /> <div>{error}</div>
+              </div>
+            )}
+            <slot />
+          </main>
+        </div>
+      ) : (
+        <slot />
+      )
+    }
+    <script src="../scripts/admin.ts"></script>
+  </body>
+</html>
+
+<style is:global>
+  .admin {
+    background: #f1f2ee;
+    font-size: 0.95rem;
+  }
+  .admin-shell {
+    min-height: 100vh;
+    display: grid;
+  }
+  @media (min-width: 960px) {
+    .admin-shell {
+      grid-template-columns: 250px minmax(0, 1fr);
+    }
+  }
+  .admin-side {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--c-brand-900);
+    color: rgba(255, 255, 255, 0.85);
+  }
+  @media (min-width: 960px) {
+    .admin-side {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 1.4rem 1rem;
+    }
+  }
+  .admin-side__logo {
+    text-decoration: none;
+    padding: 0 0.4rem;
+  }
+  .admin-nav {
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+  }
+  @media (min-width: 960px) {
+    .admin-nav {
+      flex-direction: column;
+      overflow: visible;
+    }
+  }
+  .admin-nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 10px;
+    text-decoration: none;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.78);
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .admin-nav a:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+  }
+  .admin-nav a[aria-current='page'] {
+    background: var(--c-brand);
+    color: #fff;
+  }
+  .admin-nav__badge {
+    margin-left: auto;
+    min-width: 22px;
+    padding: 0.05rem 0.45rem;
+    border-radius: 999px;
+    background: var(--c-mint-strong);
+    color: var(--c-brand-900);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .admin-side__foot {
+    display: none;
+  }
+  @media (min-width: 960px) {
+    .admin-side__foot {
+      display: grid;
+      gap: 0.25rem;
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  }
+  .admin-side__link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: none;
+    font-size: 0.92rem;
+    text-align: left;
+  }
+  .admin-side__link:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+  }
+  .admin-side__user {
+    padding: 0.6rem 0.75rem 0;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    color: #fff;
+  }
+  .admin-side__user small {
+    color: rgba(255, 255, 255, 0.55);
+  }
+  .admin-main {
+    padding: clamp(1rem, 3vw, 2rem);
+    min-width: 0;
+  }
+  .admin-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .admin-head h1 {
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+  }
+  .admin-head__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .admin-flash {
+    margin-bottom: 1.25rem;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+  }
+  .card + .card {
+    margin-top: 1rem;
+  }
+  .card__title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.9rem;
+  }
+  .form-grid {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 720px) {
+    .form-grid--2 {
+      grid-template-columns: 1fr 1fr;
+    }
+    .form-grid--3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .span-2 {
+      grid-column: span 2;
+    }
+  }
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    margin-top: 1.25rem;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+  }
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  .table th,
+  .table td {
+    padding: 0.7rem 0.9rem;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .table th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+    background: #fafaf8;
+    white-space: nowrap;
+  }
+  .table tr:last-child td {
+    border-bottom: 0;
+  }
+  .table tr:hover td {
+    background: #fbfbf9;
+  }
+  .table .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .thumb {
+    width: 64px;
+    height: 48px;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid var(--c-line);
+    border-radius: 6px;
+  }
+  .thumb--empty {
+    display: grid;
+    place-items: center;
+    color: var(--c-line-strong);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    background: var(--c-paper);
+    color: var(--c-ink-2);
+    border: 1px solid var(--c-line);
+  }
+  .badge--green {
+    background: var(--c-success-bg);
+    color: var(--c-success);
+    border-color: #c6e6cf;
+  }
+  .badge--gray {
+    background: #eef0ed;
+    color: var(--c-muted);
+  }
+  .badge--new {
+    background: var(--c-brand);
+    color: #fff;
+    border-color: var(--c-brand);
+  }
+  .badge--warn {
+    background: var(--c-warning-bg);
+    color: #6b4e00;
+    border-color: #f1dea2;
+  }
+  .row-actions {
+    display: flex;
+    gap: 0.35rem;
+    justify-content: flex-end;
+  }
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: 1px solid var(--c-line);
+    background: #fff;
+    color: var(--c-ink-2);
+    text-decoration: none;
+  }
+  .icon-btn:hover {
+    border-color: var(--c-brand);
+    color: var(--c-brand);
+  }
+  .icon-btn--danger:hover {
+    border-color: var(--c-danger);
+    color: var(--c-danger);
+  }
+  .btn--danger {
+    --btn-bg: #fff;
+    --btn-fg: var(--c-danger);
+    --btn-bd: #f0c4bf;
+  }
+  .btn--danger:hover {
+    --btn-bg: var(--c-danger-bg);
+    --btn-bd: var(--c-danger);
+    box-shadow: none;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: end;
+    margin-bottom: 1rem;
+  }
+  .toolbar .field {
+    min-width: 200px;
+    flex: 1;
+  }
+  .toolbar .field:first-child {
+    flex: 2;
+  }
+  .stat-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    margin-bottom: 1.5rem;
+  }
+  .stat {
+    display: grid;
+    gap: 0.2rem;
+    padding: 1.1rem 1.2rem;
+    background: #fff;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    text-decoration: none;
+  }
+  a.stat:hover {
+    border-color: var(--c-brand);
+  }
+  .stat__label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+  .stat__value {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .empty-state {
+    padding: 2.5rem 1rem;
+    text-align: center;
+    color: var(--c-muted);
+  }
+</style>

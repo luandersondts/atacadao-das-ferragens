@@ -1,0 +1,196 @@
+---
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+import Icon from '../../../components/Icon.astro';
+import { db, listCategories } from '../../../lib/db';
+import { noticeFrom, reindexCategory } from '../../../lib/admin';
+import { slugify } from '../../../lib/text';
+import { categorySchema, fieldErrors, str } from '../../../lib/validation';
+
+const editId = Number(Astro.url.searchParams.get('editar')) || null;
+let errors: Record<string, string> = {};
+let errorMessage: string | null = null;
+let formValues: Record<string, string> | null = null;
+
+if (Astro.request.method === 'POST') {
+  const fd = await Astro.request.formData();
+  const action = str(fd, 'action');
+  const id = Number(str(fd, 'id')) || null;
+
+  if (action === 'delete' && id) {
+    const used = await db().prepare('SELECT COUNT(*) AS n FROM products WHERE category_id = ?').bind(id).first<{ n: number }>();
+    if ((used?.n ?? 0) > 0) {
+      errorMessage = `Não é possível excluir: a categoria tem ${used!.n} produto(s). Mova ou exclua os produtos antes.`;
+      Astro.response.status = 409;
+    } else {
+      await db().prepare('DELETE FROM categories WHERE id = ?').bind(id).run();
+      return Astro.redirect('/admin/categorias?ok=excluido', 303);
+    }
+  }
+
+  if (action === 'save') {
+    const raw = {
+      name: str(fd, 'name'),
+      slug: str(fd, 'slug').trim().toLowerCase(),
+      family: str(fd, 'family'),
+      description: str(fd, 'description'),
+      sort_order: str(fd, 'sort_order') || '0',
+    };
+    const parsed = categorySchema.safeParse(raw);
+    if (!parsed.success) {
+      errors = fieldErrors(parsed.error);
+      formValues = raw;
+      Astro.response.status = 422;
+    } else {
+      const d = parsed.data;
+      const slug = d.slug || slugify(d.name);
+      const clash = await db().prepare('SELECT id FROM categories WHERE slug = ?').bind(slug).first<{ id: number }>();
+      if (clash && clash.id !== id) {
+        errors = { slug: 'Já existe uma categoria com este endereço.' };
+        formValues = raw;
+        Astro.response.status = 422;
+      } else if (id) {
+        await db()
+          .prepare("UPDATE categories SET name = ?, slug = ?, family = ?, description = ?, sort_order = ?, updated_at = datetime('now') WHERE id = ?")
+          .bind(d.name, slug, d.family, d.description, d.sort_order, id)
+          .run();
+        await reindexCategory(id);
+        return Astro.redirect('/admin/categorias?ok=salvo', 303);
+      } else {
+        await db()
+          .prepare('INSERT INTO categories (name, slug, family, description, sort_order) VALUES (?, ?, ?, ?, ?)')
+          .bind(d.name, slug, d.family, d.description, d.sort_order)
+          .run();
+        return Astro.redirect('/admin/categorias?ok=criado', 303);
+      }
+    }
+  }
+}
+
+const categories = await listCategories();
+const editing = editId ? categories.find((c) => c.id === editId) ?? null : null;
+const families = [...new Set(categories.map((c) => c.family))];
+const v = formValues ?? {
+  name: editing?.name ?? '',
+  slug: editing?.slug ?? '',
+  family: editing?.family ?? '',
+  description: editing?.description ?? '',
+  sort_order: String(editing?.sort_order ?? (categories.length + 1)),
+};
+const totalByCategory = await db()
+  .prepare('SELECT category_id, COUNT(*) AS n FROM products GROUP BY category_id')
+  .all<{ category_id: number; n: number }>();
+const countAll = new Map(totalByCategory.results.map((r) => [r.category_id, r.n]));
+---
+
+<AdminLayout title="Categorias" notice={noticeFrom(Astro.url)} error={errorMessage}>
+  <div class="cat-grid">
+    <section class="card" id="form">
+      <h2 class="card__title">{editing ? `Editar: ${editing.name}` : 'Nova categoria'}</h2>
+      <form method="post" class="form-grid" data-busy-form novalidate>
+        <input type="hidden" name="action" value="save" />
+        {editing && <input type="hidden" name="id" value={editing.id} />}
+        <div class="field" data-invalid={errors.name ? '' : undefined}>
+          <label for="c-name">Nome</label>
+          <input class="input" id="c-name" name="name" value={v.name} required maxlength="80" />
+          <p class="field-error">{errors.name}</p>
+        </div>
+        <div class="field" data-invalid={errors.family ? '' : undefined}>
+          <label for="c-family">Família</label>
+          <input class="input" id="c-family" name="family" value={v.family} list="families" required maxlength="80" />
+          <datalist id="families">{families.map((f) => <option value={f} />)}</datalist>
+          <p class="hint">Agrupa as categorias no menu (ex.: Perfis em alumínio, Kits).</p>
+          <p class="field-error">{errors.family}</p>
+        </div>
+        <div class="field" data-invalid={errors.description ? '' : undefined}>
+          <label for="c-desc">Descrição <span class="optional">(usada no Google e no topo da página)</span></label>
+          <textarea class="textarea" id="c-desc" name="description" maxlength="400" rows="3">{v.description}</textarea>
+          <p class="field-error">{errors.description}</p>
+        </div>
+        <div class="form-grid form-grid--2">
+          <div class="field" data-invalid={errors.slug ? '' : undefined}>
+            <label for="c-slug">Endereço (slug)</label>
+            <input class="input" id="c-slug" name="slug" value={v.slug} maxlength="80" placeholder="automático" />
+            <p class="field-error">{errors.slug}</p>
+          </div>
+          <div class="field" data-invalid={errors.sort_order ? '' : undefined}>
+            <label for="c-order">Ordem</label>
+            <input class="input" id="c-order" name="sort_order" type="number" min="0" max="1000" value={v.sort_order} />
+            <p class="field-error">{errors.sort_order}</p>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn" type="submit"><span class="spinner" aria-hidden="true"></span> {editing ? 'Salvar' : 'Criar categoria'}</button>
+          {editing && <a class="btn btn--ghost" href="/admin/categorias">Cancelar</a>}
+        </div>
+      </form>
+    </section>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">Categoria</th>
+            <th scope="col">Família</th>
+            <th scope="col" class="num">Produtos</th>
+            <th scope="col"><span class="visually-hidden">Ações</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            categories.map((c) => (
+              <tr>
+                <td>
+                  <strong>{c.name}</strong>
+                  <br />
+                  <small class="muted">/produtos/{c.slug}</small>
+                </td>
+                <td>{c.family}</td>
+                <td class="num">
+                  <a href={`/admin/produtos?categoria=${c.id}`}>{countAll.get(c.id) ?? 0}</a>
+                </td>
+                <td>
+                  <div class="row-actions">
+                    <a class="icon-btn" href={`/produtos/${c.slug}`} target="_blank" rel="noopener" aria-label={`Ver ${c.name} no site`}>
+                      <Icon name="external" size={18} />
+                    </a>
+                    <a class="icon-btn" href={`/admin/categorias?editar=${c.id}#form`} aria-label={`Editar ${c.name}`}>
+                      <Icon name="edit" size={18} />
+                    </a>
+                    <form method="post" data-confirm={`Excluir a categoria “${c.name}”?`}>
+                      <input type="hidden" name="action" value="delete" />
+                      <input type="hidden" name="id" value={c.id} />
+                      <button class="icon-btn icon-btn--danger" type="submit" aria-label={`Excluir ${c.name}`} disabled={(countAll.get(c.id) ?? 0) > 0} title={(countAll.get(c.id) ?? 0) > 0 ? 'Só é possível excluir categorias sem produtos' : 'Excluir'}>
+                        <Icon name="trash" size={18} />
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</AdminLayout>
+
+<style>
+  .cat-grid {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 1100px) {
+    .cat-grid {
+      grid-template-columns: 380px minmax(0, 1fr);
+      align-items: start;
+    }
+    #form {
+      position: sticky;
+      top: 1rem;
+    }
+  }
+  .icon-btn[disabled] {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+</style>

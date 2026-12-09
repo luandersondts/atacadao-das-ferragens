@@ -1,0 +1,47 @@
+---
+/**
+ * Abertura da primeira visita: duas portas de vidro de correr, com perfis de alumínio,
+ * puxadores de inox e trilhos, se afastam e revelam a página.
+ *
+ * - Só aparece na primeira página da sessão (sessionStorage), nunca a cada troca de página.
+ * - Animação 100% CSS disparada pela classe `af-intro` (definida no <head>): se o JS falhar,
+ *   as portas não ficam presas; sem JS a classe nunca é aplicada e nada é exibido.
+ * - Com "reduzir movimento" a abertura não acontece.
+ * - Não bloqueia: não recebe cliques e some sozinha em ~1,7 s.
+ */
+import { AF_SYMBOL_PATH } from '../lib/brand';
+---
+
+<div class="doors" data-doors aria-hidden="true">
+  <span class="doors__shade"></span>
+  {
+    ['l', 'r'].map((side) => (
+      <div class={`doors__leaf doors__leaf--${side}`}>
+        <span class="doors__glass" />
+        <span class="doors__sheen" />
+        <span class="doors__band">
+          {side === 'l' ? (
+            <>
+              <svg viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="30.5" fill="none" stroke="currentColor" stroke-width="2" />
+                <path fill="currentColor" fill-rule="evenodd" transform="translate(12.47 17.24) scale(0.168)" d={AF_SYMBOL_PATH} />
+              </svg>
+              <span>Atacadão das</span>
+            </>
+          ) : (
+            <span>Ferragens</span>
+          )}
+        </span>
+        <span class="doors__handle">
+          <i />
+          <i />
+        </span>
+        <span class="doors__roller doors__roller--a" />
+        <span class="doors__roller doors__roller--b" />
+      </div>
+    ))
+  }
+  <span class="doors__seam"></span>
+  <span class="doors__rail doors__rail--top"></span>
+  <span class="doors__rail doors__rail--bottom"></span>
+</div>

@@ -1,0 +1,223 @@
+---
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+import Icon from '../../../components/Icon.astro';
+import { db, listMessages } from '../../../lib/db';
+import { noticeFrom } from '../../../lib/admin';
+import { SUBJECT_LABELS, str } from '../../../lib/validation';
+import { formatDateTime, formatPhone, whatsappLink } from '../../../lib/text';
+
+const PAGE = 20;
+
+if (Astro.request.method === 'POST') {
+  const fd = await Astro.request.formData();
+  const id = Number(str(fd, 'id'));
+  const action = str(fd, 'action');
+  const rawBack = str(fd, 'back');
+  const back = (rawBack.startsWith('/admin/mensagens') ? rawBack : '/admin/mensagens').replace(/[?&]ok=[a-z]+/, '').replace(/#.*$/, '');
+  const sep = back.includes('?') ? '&' : '?';
+  if (Number.isInteger(id) && id > 0) {
+    if (action === 'read') {
+      await db().prepare("UPDATE messages SET read_at = datetime('now') WHERE id = ?").bind(id).run();
+      return Astro.redirect(`${back}${sep}ok=lida#m${id}`, 303);
+    }
+    if (action === 'unread') {
+      await db().prepare('UPDATE messages SET read_at = NULL WHERE id = ?').bind(id).run();
+      return Astro.redirect(`${back}${sep}ok=naolida#m${id}`, 303);
+    }
+    if (action === 'delete') {
+      await db().prepare('DELETE FROM messages WHERE id = ?').bind(id).run();
+      return Astro.redirect(`/admin/mensagens?ok=excluido`, 303);
+    }
+  }
+  if (action === 'read_all') {
+    await db().prepare("UPDATE messages SET read_at = datetime('now') WHERE read_at IS NULL").run();
+    return Astro.redirect('/admin/mensagens?ok=salvo', 303);
+  }
+  return Astro.redirect(back, 303);
+}
+
+const unreadOnly = Astro.url.searchParams.get('filtro') === 'nao-lidas';
+const page = Math.max(1, Number(Astro.url.searchParams.get('pagina')) || 1);
+const { items, total, unread } = await listMessages({ unreadOnly, limit: PAGE, offset: (page - 1) * PAGE });
+const allUnread = unreadOnly ? total : unread;
+const pageCount = Math.max(1, Math.ceil(total / PAGE));
+const current = Astro.url.pathname + Astro.url.search.replace(/[?&]ok=[a-z]+/, '');
+---
+
+<AdminLayout title="Mensagens" notice={noticeFrom(Astro.url)}>
+  {
+    allUnread > 0 && (
+      <form slot="actions" method="post">
+        <input type="hidden" name="action" value="read_all" />
+        <button class="btn btn--sm btn--ghost" type="submit">
+          <Icon name="check" /> Marcar todas como lidas
+        </button>
+      </form>
+    )
+  }
+
+  <nav class="tabs" aria-label="Filtro de mensagens">
+    <a href="/admin/mensagens" aria-current={!unreadOnly ? 'page' : undefined}>Todas</a>
+    <a href="/admin/mensagens?filtro=nao-lidas" aria-current={unreadOnly ? 'page' : undefined}>Não lidas {allUnread > 0 && <span class="badge badge--new">{allUnread}</span>}</a>
+  </nav>
+
+  {
+    items.length === 0 ? (
+      <div class="card empty-state">{unreadOnly ? 'Nenhuma mensagem não lida.' : 'Nenhuma mensagem recebida ainda.'}</div>
+    ) : (
+      <ul role="list" class="msgs">
+        {items.map((m) => {
+          const wa = whatsappLink(m.phone, `Olá, ${m.name.split(' ')[0]}! Aqui é do Atacadão das Ferragens, sobre sua mensagem no site.`);
+          return (
+            <li class:list={['msg card', { 'msg--unread': !m.read_at }]} id={`m${m.id}`}>
+              <header class="msg__head">
+                <div>
+                  <p class="msg__name">
+                    {!m.read_at && <span class="badge badge--new">Nova</span>} {m.name}
+                  </p>
+                  <p class="muted msg__meta">
+                    {SUBJECT_LABELS[m.subject] ?? m.subject} · {formatDateTime(m.created_at)}
+                    {m.store_name && <> · Loja: {m.store_name}</>}
+                  </p>
+                </div>
+                <div class="row-actions">
+                  <form method="post">
+                    <input type="hidden" name="id" value={m.id} />
+                    <input type="hidden" name="back" value={current} />
+                    <input type="hidden" name="action" value={m.read_at ? 'unread' : 'read'} />
+                    <button class="btn btn--sm btn--ghost" type="submit">
+                      {m.read_at ? 'Marcar não lida' : 'Marcar como lida'}
+                    </button>
+                  </form>
+                  <form method="post" data-confirm={`Excluir a mensagem de ${m.name}?`}>
+                    <input type="hidden" name="id" value={m.id} />
+                    <input type="hidden" name="action" value="delete" />
+                    <button class="icon-btn icon-btn--danger" type="submit" aria-label={`Excluir mensagem de ${m.name}`}>
+                      <Icon name="trash" size={18} />
+                    </button>
+                  </form>
+                </div>
+              </header>
+              {m.product_name && (
+                <p class="msg__product">
+                  <Icon name="package" size={16} /> Produto:{' '}
+                  {m.product_slug && m.category_slug ? (
+                    <a href={`/produtos/${m.category_slug}/${m.product_slug}`} target="_blank" rel="noopener">{m.product_name}</a>
+                  ) : (
+                    m.product_name
+                  )}
+                </p>
+              )}
+              <p class="msg__body">{m.message}</p>
+              <div class="msg__contact">
+                {m.phone && wa && (
+                  <a class="btn btn--sm" href={wa} target="_blank" rel="noopener">
+                    <Icon name="whatsapp" /> {formatPhone(m.phone)}
+                  </a>
+                )}
+                {m.phone && (
+                  <a class="btn btn--sm btn--ghost" href={`tel:${m.phone.replace(/\D/g, '')}`}>
+                    <Icon name="phone" /> Ligar
+                  </a>
+                )}
+                {m.email && (
+                  <a class="btn btn--sm btn--ghost" href={`mailto:${m.email}?subject=${encodeURIComponent('Atacadão das Ferragens — sua mensagem')}`}>
+                    <Icon name="mail" /> {m.email}
+                  </a>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    )
+  }
+
+  {
+    pageCount > 1 && (
+      <nav class="pager" aria-label="Paginação">
+        {page > 1 && <a class="btn btn--sm btn--ghost" href={`?${unreadOnly ? 'filtro=nao-lidas&' : ''}pagina=${page - 1}`}>Anterior</a>}
+        <span class="muted">Página {page} de {pageCount}</span>
+        {page < pageCount && <a class="btn btn--sm btn--ghost" href={`?${unreadOnly ? 'filtro=nao-lidas&' : ''}pagina=${page + 1}`}>Próxima</a>}
+      </nav>
+    )
+  }
+</AdminLayout>
+
+<style>
+  .tabs {
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: 1rem;
+  }
+  .tabs a {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--c-ink-2);
+  }
+  .tabs a[aria-current='page'] {
+    background: #fff;
+    border: 1px solid var(--c-line);
+    font-weight: 600;
+  }
+  .msgs {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .msg {
+    display: grid;
+    gap: 0.75rem;
+    scroll-margin-top: 1rem;
+  }
+  .msg + .msg {
+    margin-top: 0;
+  }
+  .msg--unread {
+    border-left: 4px solid var(--c-brand);
+  }
+  .msg:target {
+    box-shadow: 0 0 0 3px rgba(28, 106, 59, 0.2);
+  }
+  .msg__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .msg__name {
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+  .msg__meta {
+    font-size: 0.85rem;
+  }
+  .msg__product {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+  }
+  .msg__body {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--c-paper);
+  }
+  .msg__contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .pager {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1.25rem;
+  }
+</style>

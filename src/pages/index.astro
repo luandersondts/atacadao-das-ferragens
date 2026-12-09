@@ -1,0 +1,495 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import HeroStage from '../components/home/HeroStage';
+import CategoryRail from '../components/home/CategoryRail';
+import CategoryShowcase, { type ShowcaseCategory } from '../components/home/CategoryShowcase';
+import AssemblySection from '../components/home/AssemblySection';
+import CatalogExplorer from '../components/home/CatalogExplorer';
+import StoresMap from '../components/home/StoresMap';
+import QuoteBuilder from '../components/home/QuoteBuilder';
+import { PROFILES } from '../components/three/profiles';
+import type { MiniProduct } from '../components/home/catalog-types';
+import { findProducts, getSettings, groupByFamily, listCategories, listStores } from '../lib/db';
+import { DEFAULT_DESCRIPTION, thumbUrl, toStoreView } from '../lib/site';
+import '../styles/home.css';
+
+const [categories, stores, settings, all] = await Promise.all([
+  listCategories({ onlyWithProducts: true }),
+  listStores(),
+  getSettings(),
+  findProducts({ limit: 500 }),
+]);
+const families = groupByFamily(categories);
+const totalProducts = all.total;
+const site = Astro.site ?? new URL(Astro.url.origin);
+
+/** Foto que representa cada linha no trilho de categorias. */
+const FAMILY_IMAGE: Record<string, string> = {
+  'Perfis em alumínio': '/catalogo/trilho-duplo-temperado-08-mm.webp',
+  Puxadores: '/catalogo/puxador-tipo-taca-duplo.webp',
+  'Ferragens para vidro': '/catalogo/306-suporte-para-uniao-2-vidros.webp',
+  'Suportes para vidro': '/catalogo/suporte-pelicano.webp',
+  'Mola hidráulica': '/catalogo/mola-hidraulica-gds-8200-smart-1100.webp',
+  Kits: '/catalogo/kit-f1-elegance-2000-x-2000.webp',
+  'Vidros e policarbonato': '/catalogo/vidro-temperado-verde.webp',
+  Acessórios: '/catalogo/roldana-dupla.webp',
+  Fechaduras: '/catalogo/fechadura-de-porta-mac-mac-stam.webp',
+  'Ferramentas, vedação e fixação': '/catalogo/arco-de-serra-starrett.webp',
+};
+
+const familyOf = new Map(categories.map((c) => [c.id, c.family]));
+const products: MiniProduct[] = all.items.map((p) => ({
+  s: p.slug,
+  n: p.name,
+  c: p.code,
+  cat: p.category_slug,
+  cn: p.category_name,
+  f: familyOf.get(p.category_id) ?? '',
+  col: p.colors,
+  img: thumbUrl(p.image_url),
+  nw: p.is_new,
+}));
+
+const railFamilies = families.map((f) => {
+  const firstImage = all.items.find((p) => familyOf.get(p.category_id) === f.family && p.image_url)?.image_url ?? null;
+  return {
+    family: f.family,
+    image: FAMILY_IMAGE[f.family] ?? firstImage,
+    total: f.categories.reduce((n, c) => n + (c.product_count ?? 0), 0),
+    categories: f.categories.map((c) => ({ slug: c.slug, name: c.name, count: c.product_count ?? 0 })),
+  };
+});
+
+/* categorias editoriais: produto protagonista + caminho direto para o catálogo */
+const bySlug = new Map(categories.map((c) => [c.slug, c]));
+const catCount = (...slugs: string[]) => slugs.reduce((n, s) => n + (bySlug.get(s)?.product_count ?? 0), 0);
+const subsOf = (...slugs: string[]) =>
+  slugs.filter((s) => bySlug.has(s)).map((s) => ({ name: bySlug.get(s)!.name, href: `/produtos/${s}`, count: bySlug.get(s)!.product_count ?? 0 }));
+const familySlugs = (family: string) => families.find((f) => f.family === family)?.categories.map((c) => c.slug) ?? [];
+const aluSlugs = familySlugs('Perfis em alumínio');
+const showcase: ShowcaseCategory[] = [
+  {
+    key: 'vidros',
+    title: 'Vidros',
+    text: 'Temperado incolor, verde, fumê e refletivo, laminado e espelhos, com a borda lapidada que o acabamento pede.',
+    href: '/produtos/vidros',
+    count: catCount('vidros', 'policarbonato'),
+    image: '/catalogo/vidro-temperado-verde.webp',
+    subs: subsOf('vidros', 'policarbonato'),
+  },
+  {
+    key: 'aluminios',
+    title: 'Alumínios',
+    text: 'Perfis para vidro temperado, linhas Suprema e 25, tubos, cantoneiras e portão: o corte certo para cada sistema.',
+    href: `/produtos/${aluSlugs[0] ?? 'linha-vidro-temperado'}`,
+    count: catCount(...aluSlugs),
+    image: '/catalogo/trilho-duplo-temperado-08-mm.webp',
+    subs: subsOf(...aluSlugs),
+  },
+  {
+    key: 'ferragens',
+    title: 'Ferragens',
+    text: 'Dobradiças, pivôs e conectores para portas e boxes de vidro temperado.',
+    href: '/produtos/ferragens-para-vidro',
+    count: catCount('ferragens-para-vidro'),
+    image: '/catalogo/1131-al-dobradica-maxmar-vidro-vidro.webp',
+    subs: [],
+  },
+  {
+    key: 'puxadores',
+    title: 'Puxadores',
+    text: 'Arco, barra chata, tubular H e taça, em inox, alumínio e polímero.',
+    href: '/produtos/puxadores',
+    count: catCount('puxadores'),
+    image: '/catalogo/puxador-h-32.webp',
+    subs: [],
+  },
+  {
+    key: 'roldanas',
+    title: 'Roldanas',
+    text: 'Simples, duplas, excêntricas e côncavas, com rolamento e regulagem.',
+    href: '/produtos?q=roldana',
+    count: all.items.filter((p) => /roldana/i.test(p.name)).length,
+    image: '/catalogo/roldana-dupla.webp',
+    subs: [],
+  },
+  {
+    key: 'acessorios',
+    title: 'Acessórios',
+    text: 'Fechos, canoplas, guias, tampas e kits: as peças pequenas que completam cada instalação.',
+    href: '/produtos/acessorios-para-vidro',
+    count: catCount('acessorios-para-vidro', 'acessorios-para-esquadrias'),
+    image: '/catalogo/canopla.webp',
+    subs: subsOf('acessorios-para-vidro', 'acessorios-para-esquadrias'),
+  },
+];
+
+// acabamentos mais frequentes primeiro
+const colorCount = new Map<string, number>();
+for (const p of all.items) for (const c of p.colors) colorCount.set(c, (colorCount.get(c) ?? 0) + 1);
+const colors = [...colorCount.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([c]) => c);
+
+const storeViews = stores.map(toStoreView);
+const anyWhatsapp = storeViews.some((s) => s.wa);
+
+/* desenho técnico do trilho inferior (diferenciais) */
+const SEC = PROFILES.trilhoInferior;
+const S = 5.2; // px por mm
+const secPath = 'M' + SEC.map(([x, y]) => `${(x * S).toFixed(1)} ${((26 - y) * S).toFixed(1)}`).join('L') + 'Z';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: settings.company_name,
+  legalName: settings.legal_name || undefined,
+  url: site.href,
+  logo: new URL('/apple-touch-icon.png', site).href,
+  sameAs: settings.instagram_url ? [settings.instagram_url] : undefined,
+  department: stores.map((s) => ({
+    '@type': 'HardwareStore',
+    name: `${settings.company_name} — ${s.name}`,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: s.address || undefined,
+      addressLocality: s.city,
+      addressRegion: s.state,
+      postalCode: s.postal_code || undefined,
+      addressCountry: 'BR',
+    },
+    telephone: s.phone || undefined,
+  })),
+};
+---
+
+<BaseLayout title={`${settings.company_name} | Vidros, perfis de alumínio e ferragens na Bahia`} description={DEFAULT_DESCRIPTION} jsonLd={jsonLd} overlayHeader>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <HeroStage client:idle />
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow hero__eyebrow">Vidros · Alumínios · Ferragens</p>
+        <h1 id="hero-title" class="hero__title">Grandes projetos começam com os materiais certos.</h1>
+        <p class="hero__lead">Soluções completas em vidros, alumínios e ferragens para profissionais que transformam projetos em realidade.</p>
+        <div class="hero__ctas">
+          <a href="#catalogo" class="btn btn--light">Explore nossos produtos <Icon name="arrow-right" /></a>
+          <a href="/orcamento" class="btn btn--outline-light"><Icon name="clipboard" /> Solicite um orçamento</a>
+        </div>
+      </div>
+      <dl class="hero__specs">
+        <div><dt>Produtos</dt><dd>{totalProducts}</dd></div>
+        <div><dt>Linhas</dt><dd>{families.length}</dd></div>
+        <div><dt>Unidades</dt><dd>{String(stores.length).padStart(2, '0')}</dd></div>
+        <div class="hero__scroll"><dt>Role</dt><dd><span></span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 2 · CATEGORIAS (editorial) -->
+  <section class="sec sec-cats" id="categorias" aria-labelledby="categorias-title">
+    <div class="container">
+      <header class="sec-head">
+        <p class="eyebrow">Categorias · 06</p>
+        <h2 id="categorias-title">Cada material no papel principal.</h2>
+        <p class="sec-head__lead">Passe o cursor sobre cada peça para ver como ela trabalha. Um clique leva direto ao catálogo da categoria.</p>
+      </header>
+      <CategoryShowcase client:visible categories={showcase} />
+    </div>
+  </section>
+
+  <!-- 3 · LINHAS -->
+  <section class="sec sec--paper" id="linhas" aria-labelledby="linhas-title">
+    <div class="container">
+      <header class="sec-head">
+        <p class="eyebrow">Todas as linhas · {String(railFamilies.length).padStart(2, '0')}</p>
+        <h2 id="linhas-title">Do perfil ao acabamento, o sistema completo.</h2>
+        <p class="sec-head__lead">Abra cada linha como uma folha de correr: as categorias, a quantidade de itens e o caminho direto para o catálogo.</p>
+      </header>
+      <CategoryRail client:visible families={railFamilies} />
+    </div>
+  </section>
+
+  <!-- 4 · MONTAGEM -->
+  <section class="sec-assembly" aria-labelledby="montagem-title">
+    <AssemblySection client:visible />
+  </section>
+
+  <!-- 5 · CATÁLOGO -->
+  <section class="sec sec--paper" id="catalogo" aria-labelledby="catalogo-title">
+    <div class="container">
+      <header class="sec-head sec-head--split">
+        <div>
+          <p class="eyebrow">Catálogo · {totalProducts} itens</p>
+          <h2 id="catalogo-title">Encontre a peça exata.</h2>
+        </div>
+        <p class="sec-head__lead">Busque por nome, código ou acabamento. Monte a lista e envie para a unidade mais próxima.</p>
+      </header>
+      <CatalogExplorer client:visible products={products} families={families.map((f) => f.family)} colors={colors} />
+    </div>
+  </section>
+
+  <!-- 6 · DIFERENCIAIS -->
+  <section class="sec sec--steel" aria-labelledby="dif-title">
+    <div class="container diff">
+      <figure class="diff__drawing" aria-labelledby="diff-cap">
+        <svg viewBox="-40 -60 404 260" role="img" aria-label="Corte técnico de um trilho inferior de janela de correr, 62 por 26 milímetros">
+          <defs>
+            <linearGradient id="alu" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#eef0ef" />
+              <stop offset="0.5" stop-color="#b9bfbc" />
+              <stop offset="1" stop-color="#e2e5e3" />
+            </linearGradient>
+            <marker id="arw" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 2 L10 5 L0 8 Z" fill="currentColor" />
+            </marker>
+            <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="7" stroke="#6f7773" stroke-width="1" />
+            </pattern>
+          </defs>
+          <path d={secPath} fill="url(#alu)" stroke="#0f1311" stroke-width="1.4" stroke-linejoin="round" />
+          <path d={secPath} fill="url(#hatch)" opacity="0.35" />
+          <!-- cotas -->
+          <g class="dim">
+            <line x1="0" y1="-14" x2="0" y2="-34" /><line x1={62 * S} y1="-14" x2={62 * S} y2="-34" />
+            <line x1="0" y1="-28" x2={62 * S} y2="-28" marker-start="url(#arw)" marker-end="url(#arw)" />
+            <text x={31 * S} y="-36" text-anchor="middle">62,0</text>
+            <line x1={62 * S + 14} y1="0" x2={62 * S + 34} y2="0" /><line x1={62 * S + 14} y1={26 * S} x2={62 * S + 34} y2={26 * S} />
+            <line x1={62 * S + 28} y1="0" x2={62 * S + 28} y2={26 * S} />
+            <text x={62 * S + 36} y={13 * S + 4}>26,0</text>
+            <line x1={17 * S} y1={26 * S + 14} x2={17 * S} y2={26 * S + 30} /><line x1={41.5 * S} y1={26 * S + 14} x2={41.5 * S} y2={26 * S + 30} />
+            <line x1={17 * S} y1={26 * S + 24} x2={41.5 * S} y2={26 * S + 24} />
+            <text x={29.25 * S} y={26 * S + 42} text-anchor="middle">24,5 · entre guias</text>
+          </g>
+        </svg>
+        <figcaption id="diff-cap" class="mono">Fig. 01 — Trilho inferior, janela de correr 2 folhas · cotas em mm</figcaption>
+      </figure>
+
+      <div class="diff__copy">
+        <p class="eyebrow">Por que comprar aqui</p>
+        <h2 id="dif-title">Peça certa, na medida, perto da obra.</h2>
+        <ol class="diff__list" role="list">
+          <li>
+            <span class="mono">01</span>
+            <div>
+              <h3>Tudo para a esquadria em um só lugar</h3>
+              <p>Perfis, vidros, kits, roldanas, fechaduras, puxadores, vedação e fixação: {families.length} linhas e {categories.length} categorias no mesmo pedido.</p>
+            </div>
+          </li>
+          <li>
+            <span class="mono">02</span>
+            <div>
+              <h3>Catálogo técnico de verdade</h3>
+              <p>Cada item com código, acabamentos disponíveis e especificações, para você pedir sem margem para erro.</p>
+            </div>
+          </li>
+          <li>
+            <span class="mono">03</span>
+            <div>
+              <h3>{stores.length} unidades na Bahia</h3>
+              <p>{stores.map((s) => s.name).join(', ').replace(/, ([^,]*)$/, ' e $1')}: compre e retire na unidade mais perto de você.</p>
+            </div>
+          </li>
+          <li>
+            <span class="mono">04</span>
+            <div>
+              <h3>Orçamento direto com a loja</h3>
+              <p>Monte a lista no site e envie para a unidade escolhida. A equipe responde com preço e disponibilidade.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · UNIDADES -->
+  <section class="sec sec--green" id="unidades" aria-labelledby="unidades-title">
+    <div class="container">
+      <header class="sec-head sec-head--split">
+        <div>
+          <p class="eyebrow">Unidades · Salvador e Região Metropolitana</p>
+          <h2 id="unidades-title">Uma unidade perto da sua obra.</h2>
+        </div>
+        <p class="sec-head__lead">Escolha a unidade para ver endereço, horário e as formas de contato. <a href="/lojas">Ver página das unidades</a>.</p>
+      </header>
+      <StoresMap client:visible stores={storeViews} />
+    </div>
+  </section>
+
+  <!-- 8 · ORÇAMENTO -->
+  <section class="sec sec--paper" id="orcamento" aria-labelledby="orcamento-title">
+    <div class="container">
+      <header class="sec-head sec-head--split">
+        <div>
+          <p class="eyebrow">Orçamento {anyWhatsapp ? 'pelo WhatsApp' : 'sem compromisso'}</p>
+          <h2 id="orcamento-title">Sua lista, pronta para a loja.</h2>
+        </div>
+        <p class="sec-head__lead">
+          Adicione produtos, informe medidas e quantidades e escolha a unidade. {anyWhatsapp ? 'A mensagem abre pronta no WhatsApp.' : 'A lista segue pelo formulário de contato.'}
+        </p>
+      </header>
+      <QuoteBuilder client:visible products={products} stores={storeViews} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    min-height: max(640px, 100svh);
+    margin-top: calc(-1 * var(--header-h));
+    padding-top: var(--header-h);
+    color: #fff;
+    overflow: hidden;
+    background: var(--c-black);
+  }
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(60% 70% at 72% 38%, rgba(8, 124, 75, 0.38), transparent 70%),
+      radial-gradient(40% 50% at 90% 100%, rgba(3, 77, 50, 0.6), transparent 70%),
+      linear-gradient(180deg, #07110c 0%, #050807 70%, #0a0c0b 100%);
+  }
+  /* malha técnica: montantes verticais finos, como a modulação de uma fachada */
+  .hero__bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(90deg, rgba(201, 206, 203, 0.06) 1px, transparent 1px);
+    background-size: calc(100% / 12) 100%;
+    mask-image: linear-gradient(180deg, transparent, #000 25%, #000 70%, transparent);
+  }
+  :global(.hero-stage) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  /* a cena surge suavemente quando pronta; até lá, o indicador de perfis aparece no lugar */
+  :global(.hero-stage > div) {
+    opacity: 0;
+    transition: opacity 1.4s var(--ease-out);
+  }
+  :global(.hero-stage[data-ready] > div) {
+    opacity: 1;
+  }
+  .hero__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(5, 8, 7, 0.78) 0%, rgba(5, 8, 7, 0.45) 36%, rgba(5, 8, 7, 0) 56%),
+      linear-gradient(0deg, rgba(5, 8, 7, 0.9) 0%, rgba(5, 8, 7, 0) 30%);
+  }
+  .hero__inner {
+    position: relative;
+    min-height: calc(max(640px, 100svh) - var(--header-h));
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding-block: clamp(3rem, 9vh, 7rem) 2rem;
+    pointer-events: none;
+  }
+  .hero__inner a {
+    pointer-events: auto;
+  }
+  .hero__copy {
+    align-self: center;
+    max-width: min(640px, 48%);
+  }
+  .hero__eyebrow {
+    color: var(--c-silver);
+  }
+  .hero__title {
+    margin-top: 1.4rem;
+    font-size: clamp(2.4rem, 5.4vw, 5rem);
+    font-weight: 700;
+    font-stretch: 106%;
+    letter-spacing: -0.038em;
+    line-height: 0.95;
+  }
+  .hero__lead {
+    margin-top: 1.6rem;
+    max-width: 50ch;
+    font-size: clamp(1rem, 1.6vw, 1.13rem);
+    color: rgba(255, 255, 255, 0.76);
+  }
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.2rem;
+  }
+  .hero__specs {
+    display: grid;
+    grid-template-columns: repeat(3, auto) 1fr;
+    gap: 0 clamp(1.5rem, 5vw, 4rem);
+    padding-top: 1.4rem;
+    margin-top: 3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .hero__specs dt {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--c-steel);
+  }
+  .hero__specs dd {
+    margin: 0.3rem 0 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-stretch: 112%;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero__scroll {
+    justify-self: end;
+    text-align: right;
+  }
+  .hero__scroll dd span {
+    display: inline-block;
+    width: 1px;
+    height: 2.4rem;
+    background: linear-gradient(180deg, #fff, transparent);
+    animation: drop 2.2s var(--ease-out) infinite;
+    transform-origin: top;
+  }
+  @keyframes drop {
+    0% { transform: scaleY(0); opacity: 1; }
+    60% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(1); opacity: 0; }
+  }
+  @media (max-width: 960px) {
+    .hero__copy {
+      max-width: 640px;
+    }
+  }
+  @media (max-width: 760px) {
+    /* celular: produtos na metade de cima, texto ancorado embaixo */
+    .hero__copy {
+      align-self: end;
+    }
+    .hero__inner {
+      padding-top: 44svh;
+    }
+    .hero__shade {
+      background: linear-gradient(0deg, rgba(5, 8, 7, 0.96) 0%, rgba(5, 8, 7, 0.82) 42%, rgba(5, 8, 7, 0) 62%);
+    }
+    .hero__scroll {
+      display: none;
+    }
+    .hero__specs {
+      grid-template-columns: repeat(3, auto);
+      justify-content: start;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__scroll dd span {
+      animation: none;
+    }
+  }
+</style>

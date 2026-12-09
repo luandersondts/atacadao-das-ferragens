@@ -1,0 +1,287 @@
+---
+import Icon from '../Icon.astro';
+import type { Category } from '../../lib/db';
+import { KNOWN_COLORS, swatch } from '../../lib/colors';
+
+interface Values {
+  name: string;
+  slug: string;
+  code: string;
+  category_id: string | number;
+  colors: string[];
+  description: string;
+  specs: { label: string; value: string }[];
+  image_url: string;
+  is_new: boolean;
+  is_active: boolean;
+  sort_order: string | number;
+}
+
+interface Props {
+  values: Values;
+  categories: Category[];
+  errors?: Record<string, string>;
+  submitLabel: string;
+  publicUrl?: string | null;
+}
+const { values, categories, errors = {}, submitLabel, publicUrl } = Astro.props;
+const extraColors = values.colors.filter((c) => !KNOWN_COLORS.some((k) => k.toLowerCase() === c.toLowerCase()));
+const specRows = [...values.specs, { label: '', value: '' }, { label: '', value: '' }];
+const SPEC_SUGGESTIONS = ['Medidas', 'Espessuras', 'Composição', 'Marcas', 'Acabamento', 'Modelo', 'Medida do vão', 'Fabricante', 'Observação', 'Opções', 'Vidro'];
+---
+
+<form method="post" enctype="multipart/form-data" class="pform" data-product-form data-busy-form novalidate>
+  <input type="hidden" name="action" value="save" />
+  {
+    Object.keys(errors).length > 0 && (
+      <div class="alert alert--error" role="alert">
+        <Icon name="alert" /> <div>Revise os campos destacados abaixo.</div>
+      </div>
+    )
+  }
+
+  <div class="pform__grid">
+    <div class="pform__main">
+      <section class="card">
+        <h2 class="card__title">Informações</h2>
+        <div class="form-grid">
+          <div class="field" data-invalid={errors.name ? '' : undefined}>
+            <label for="p-name">Nome do produto</label>
+            <input class="input" id="p-name" name="name" value={values.name} required maxlength="160" data-slug-source />
+            <p class="field-error">{errors.name}</p>
+          </div>
+          <div class="form-grid form-grid--2">
+            <div class="field" data-invalid={errors.category_id ? '' : undefined}>
+              <label for="p-cat">Categoria</label>
+              <select class="select" id="p-cat" name="category_id" required>
+                <option value="">Selecione…</option>
+                {categories.map((c) => <option value={c.id} selected={String(c.id) === String(values.category_id)}>{c.family} › {c.name}</option>)}
+              </select>
+              <p class="field-error">{errors.category_id}</p>
+            </div>
+            <div class="field" data-invalid={errors.code ? '' : undefined}>
+              <label for="p-code">Código <span class="optional">(opcional)</span></label>
+              <input class="input" id="p-code" name="code" value={values.code} maxlength="40" placeholder="Ex.: SU102" />
+              <p class="field-error">{errors.code}</p>
+            </div>
+          </div>
+          <div class="field" data-invalid={errors.description ? '' : undefined}>
+            <label for="p-desc">Descrição <span class="optional">(opcional)</span></label>
+            <textarea class="textarea" id="p-desc" name="description" maxlength="4000" rows="5">{values.description}</textarea>
+            <p class="field-error">{errors.description}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card__title">Cores / acabamentos</h2>
+        <div class="colors-pick">
+          {
+            KNOWN_COLORS.map((c) => (
+              <label class="cpick">
+                <input type="checkbox" name="colors" value={c} checked={values.colors.some((v) => v.toLowerCase() === c.toLowerCase())} />
+                <span class="swatch" style={`--sw:${swatch(c)}`} /> {c}
+              </label>
+            ))
+          }
+        </div>
+        <div class="field" style="margin-top:1rem">
+          <label for="p-colors-extra">Outras cores <span class="optional">(separe por vírgula)</span></label>
+          <input class="input" id="p-colors-extra" name="colors_extra" value={extraColors.join(', ')} maxlength="300" />
+          <p class="field-error">{errors.colors}</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card__title">Especificações</h2>
+        <p class="hint muted" style="margin:-0.5rem 0 0.9rem">Ex.: “Medidas” → “450 x 300 · 600 x 400”. Linhas vazias são ignoradas.</p>
+        <datalist id="spec-labels">{SPEC_SUGGESTIONS.map((s) => <option value={s} />)}</datalist>
+        <div class="specs" data-spec-list>
+          {
+            specRows.map((s) => (
+              <div class="spec-row" data-spec-row>
+                <input class="input" name="spec_label" value={s.label} placeholder="Rótulo" list="spec-labels" maxlength="60" aria-label="Rótulo da especificação" />
+                <input class="input" name="spec_value" value={s.value} placeholder="Valor" maxlength="400" aria-label="Valor da especificação" />
+                <button type="button" class="icon-btn icon-btn--danger" data-spec-remove aria-label="Remover linha">
+                  <Icon name="x" size={16} />
+                </button>
+              </div>
+            ))
+          }
+        </div>
+        <button type="button" class="btn btn--sm btn--ghost" data-spec-add style="margin-top:0.75rem">
+          <Icon name="plus" /> Adicionar linha
+        </button>
+        <p class="field-error">{errors.specs}</p>
+      </section>
+    </div>
+
+    <aside class="pform__side">
+      <section class="card">
+        <h2 class="card__title">Imagem</h2>
+        <input type="hidden" name="image_url" value={values.image_url} data-image-url />
+        <div class="imgbox" data-image-preview>
+          {values.image_url ? <img src={values.image_url} alt="Imagem atual do produto" /> : <span class="imgbox__empty"><Icon name="image" size={32} /> Sem imagem</span>}
+        </div>
+        <div class="field" style="margin-top:0.8rem" data-invalid={errors.image ? '' : undefined}>
+          <input id="p-image" class="visually-hidden upload-input" type="file" name="image_file" accept="image/jpeg,image/png,image/webp" data-image-input />
+          <label for="p-image" class="btn btn--sm btn--ghost btn--block upload-btn">
+            <Icon name="upload" /> {values.image_url ? 'Trocar imagem' : 'Enviar imagem'}
+          </label>
+          <p class="hint">JPG, PNG ou WebP até 5 MB. Imagens grandes são reduzidas automaticamente.</p>
+          <p class="field-error" data-image-error>{errors.image ?? errors.image_url}</p>
+        </div>
+        {
+          values.image_url && (
+            <label class="checkbox" style="margin-top:0.5rem">
+              <input type="checkbox" name="remove_image" data-image-remove /> Remover imagem
+            </label>
+          )
+        }
+      </section>
+
+      <section class="card">
+        <h2 class="card__title">Publicação</h2>
+        <div class="form-grid">
+          <label class="checkbox"><input type="checkbox" name="is_active" checked={values.is_active} /> <span><strong>Visível no site</strong><br /><small class="muted">Desmarque para ocultar sem excluir.</small></span></label>
+          <label class="checkbox"><input type="checkbox" name="is_new" checked={values.is_new} /> <span><strong>Novidade</strong><br /><small class="muted">Aparece em destaque na página inicial.</small></span></label>
+          <div class="field" data-invalid={errors.slug ? '' : undefined}>
+            <label for="p-slug">Endereço (slug)</label>
+            <input class="input" id="p-slug" name="slug" value={values.slug} maxlength="120" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="gerado a partir do nome" data-slug-target />
+            <p class="hint">Deixe em branco para gerar automaticamente.</p>
+            <p class="field-error">{errors.slug}</p>
+          </div>
+          <div class="field" data-invalid={errors.sort_order ? '' : undefined}>
+            <label for="p-order">Ordem na listagem</label>
+            <input class="input" id="p-order" name="sort_order" type="number" min="0" max="100000" value={values.sort_order} />
+            <p class="field-error">{errors.sort_order}</p>
+          </div>
+        </div>
+        {publicUrl && (
+          <a class="link-arrow" style="margin-top:1rem" href={publicUrl} target="_blank" rel="noopener">
+            Ver no site <Icon name="external" size={16} />
+          </a>
+        )}
+      </section>
+
+      <div class="pform__actions">
+        <button class="btn btn--block" type="submit">
+          <span class="spinner" aria-hidden="true"></span> {submitLabel}
+        </button>
+        <a class="btn btn--ghost btn--block" href="/admin/produtos">Cancelar</a>
+      </div>
+    </aside>
+  </div>
+</form>
+
+<template id="spec-row-template">
+  <div class="spec-row" data-spec-row>
+    <input class="input" name="spec_label" placeholder="Rótulo" list="spec-labels" maxlength="60" aria-label="Rótulo da especificação" />
+    <input class="input" name="spec_value" placeholder="Valor" maxlength="400" aria-label="Valor da especificação" />
+    <button type="button" class="icon-btn icon-btn--danger" data-spec-remove aria-label="Remover linha">
+      <Icon name="x" size={16} />
+    </button>
+  </div>
+</template>
+
+<style>
+  .pform__grid {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 1100px) {
+    .pform__grid {
+      grid-template-columns: minmax(0, 1fr) 340px;
+      align-items: start;
+    }
+    .pform__side {
+      position: sticky;
+      top: 1rem;
+    }
+  }
+  .pform__main,
+  .pform__side {
+    display: grid;
+    gap: 1rem;
+  }
+  .pform__main .card + .card,
+  .pform__side .card + .card {
+    margin-top: 0;
+  }
+  .pform :global(.alert) {
+    margin-bottom: 1rem;
+  }
+  .colors-pick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .cpick {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem 0.35rem 0.5rem;
+    border: 1.5px solid var(--c-line-strong);
+    border-radius: 999px;
+    font-size: 0.86rem;
+    cursor: pointer;
+    background: #fff;
+  }
+  .cpick input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
+  .cpick:has(input:checked) {
+    border-color: var(--c-brand);
+    background: var(--c-brand-tint);
+    font-weight: 600;
+  }
+  .cpick:has(input:focus-visible) {
+    outline: 3px solid var(--c-mint-strong);
+  }
+  .specs {
+    display: grid;
+    gap: 0.5rem;
+  }
+  :global(.spec-row) {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr) auto;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .imgbox {
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+    border: 1px dashed var(--c-line-strong);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    overflow: hidden;
+  }
+  .imgbox :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .imgbox__empty {
+    display: grid;
+    justify-items: center;
+    gap: 0.4rem;
+    color: var(--c-muted);
+    font-size: 0.85rem;
+  }
+  .upload-btn {
+    cursor: pointer;
+  }
+  .upload-input:focus-visible + .upload-btn {
+    outline: 3px solid var(--c-mint-strong);
+    outline-offset: 2px;
+  }
+  .pform__actions {
+    display: grid;
+    gap: 0.5rem;
+  }
+</style>

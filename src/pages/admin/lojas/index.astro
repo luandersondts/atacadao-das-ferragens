@@ -1,0 +1,58 @@
+---
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+import Icon from '../../../components/Icon.astro';
+import { listStores } from '../../../lib/db';
+import { noticeFrom } from '../../../lib/admin';
+import { formatPhone } from '../../../lib/text';
+
+const stores = await listStores({ includeInactive: true });
+---
+
+<AdminLayout title="Lojas" notice={noticeFrom(Astro.url)}>
+  <a slot="actions" class="btn btn--sm" href="/admin/lojas/nova"><Icon name="plus" /> Nova loja</a>
+  <p class="muted" style="margin-bottom:1rem">
+    Endereço, telefones, WhatsApp e horários aparecem nas páginas de lojas, contato, produto e no rodapé do site.
+  </p>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Loja</th>
+          <th scope="col">Endereço</th>
+          <th scope="col">WhatsApp</th>
+          <th scope="col">Situação</th>
+          <th scope="col"><span class="visually-hidden">Ações</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          stores.map((s) => (
+            <tr>
+              <td>
+                <a href={`/admin/lojas/${s.id}`}><strong>{s.name}</strong></a>
+                <br />
+                <small class="muted">{s.city} – {s.state}</small>
+              </td>
+              <td>{s.address || <span class="badge badge--warn">Pendente</span>}</td>
+              <td>{s.whatsapp ? formatPhone(s.whatsapp) : <span class="badge badge--warn">Pendente</span>}</td>
+              <td>{s.is_active ? <span class="badge badge--green">Visível</span> : <span class="badge badge--gray">Oculta</span>}</td>
+              <td>
+                <div class="row-actions">
+                  <a class="icon-btn" href={`/admin/lojas/${s.id}`} aria-label={`Editar ${s.name}`}>
+                    <Icon name="edit" size={18} />
+                  </a>
+                </div>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</AdminLayout>
+
+<style>
+  .table a {
+    text-decoration: none;
+  }
+</style>

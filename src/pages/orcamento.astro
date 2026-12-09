@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteBuilder from '../components/home/QuoteBuilder';
+import type { MiniProduct } from '../components/home/catalog-types';
+import { findProducts, listCategories, listStores } from '../lib/db';
+import { thumbUrl, toStoreView } from '../lib/site';
+import '../styles/home.css';
+
+const [categories, stores, all] = await Promise.all([listCategories({ onlyWithProducts: true }), listStores(), findProducts({ limit: 500 })]);
+const familyOf = new Map(categories.map((c) => [c.id, c.family]));
+const products: MiniProduct[] = all.items.map((p) => ({
+  s: p.slug,
+  n: p.name,
+  c: p.code,
+  cat: p.category_slug,
+  cn: p.category_name,
+  f: familyOf.get(p.category_id) ?? '',
+  col: p.colors,
+  img: thumbUrl(p.image_url),
+  nw: p.is_new,
+}));
+const storeViews = stores.map(toStoreView);
+const anyWhatsapp = storeViews.some((s) => s.wa);
+---
+
+<BaseLayout
+  title="Montar orçamento"
+  description="Monte sua lista de perfis, vidros e ferragens e envie para a unidade do Atacadão das Ferragens mais próxima."
+>
+  <PageHero
+    title="Montar orçamento"
+    eyebrow={anyWhatsapp ? 'Orçamento pelo WhatsApp' : 'Orçamento sem compromisso'}
+    lead="Adicione produtos do catálogo, informe medidas e quantidades e escolha a unidade que vai atender o seu pedido."
+    crumbs={[{ label: 'Início', href: '/' }, { label: 'Orçamento' }]}
+  />
+  <section class="sec sec--paper sec--compact">
+    <div class="container">
+      <QuoteBuilder client:load products={products} stores={storeViews} />
+      <noscript>
+        <p class="quote__notice" style="margin-top:1rem">
+          Para montar a lista é preciso ativar o JavaScript. Você também pode enviar seu pedido pelo <a href="/contato?assunto=orcamento">formulário de contato</a>.
+        </p>
+      </noscript>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sec--compact {
+    padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3.5rem, 8vw, 6rem);
+  }
+</style>

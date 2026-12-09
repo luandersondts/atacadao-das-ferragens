@@ -1,0 +1,4541 @@
+{
+ "categories": [
+  {
+   "slug": "linha-vidro-temperado",
+   "name": "Linha vidro temperado",
+   "family": "Perfis em alumínio",
+   "description": "Perfis de alumínio para box, portas e janelas de vidro temperado 8 e 10 mm: baguetes, cabeçotes, trilhos, PU, tampas e corrimãos."
+  },
+  {
+   "slug": "linha-suprema",
+   "name": "Linha Suprema",
+   "family": "Perfis em alumínio",
+   "description": "Perfis da Linha Suprema em preto fosco para janelas e portas de correr de 2 e 3 folhas e maxim-ar."
+  },
+  {
+   "slug": "linha-25",
+   "name": "Linha 25",
+   "family": "Perfis em alumínio",
+   "description": "Perfis da Linha 25 para esquadrias: baguetes, travessas, venezianas e perfis estruturais."
+  },
+  {
+   "slug": "tubos",
+   "name": "Tubos",
+   "family": "Perfis em alumínio",
+   "description": "Tubos de alumínio quadrados, retangulares e redondos em diversas bitolas e cores."
+  },
+  {
+   "slug": "cantoneiras",
+   "name": "Cantoneiras",
+   "family": "Perfis em alumínio",
+   "description": "Cantoneiras de alumínio em L para acabamento e estrutura, inclusive versão pesada."
+  },
+  {
+   "slug": "portao-buzios",
+   "name": "Portão Búzios",
+   "family": "Perfis em alumínio",
+   "description": "Perfis para portão Búzios: calhas, lambri ripado, montantes, PU e trilhos."
+  },
+  {
+   "slug": "guarda-corpo",
+   "name": "Perfis para guarda-corpo",
+   "family": "Perfis em alumínio",
+   "description": "Perfis de piso para guarda-corpo de vidro, com fixação por encaixe e sem furar o vidro."
+  },
+  {
+   "slug": "puxadores",
+   "name": "Puxadores",
+   "family": "Puxadores",
+   "description": "Puxadores para portas de vidro, box, janelas e portões em alumínio, inox, resina e polímero."
+  },
+  {
+   "slug": "ferragens-para-vidro",
+   "name": "Ferragens para vidro",
+   "family": "Ferragens para vidro",
+   "description": "Dobradiças, fechaduras, trincos, suportes, bate-fechas e componentes para vidro temperado."
+  },
+  {
+   "slug": "suportes-para-vidro",
+   "name": "Suportes para vidro",
+   "family": "Suportes para vidro",
+   "description": "Suportes decorativos para prateleiras de vidro: Flamingo, Pelicano e Tucano em vários acabamentos."
+  },
+  {
+   "slug": "mola-hidraulica",
+   "name": "Mola hidráulica",
+   "family": "Mola hidráulica",
+   "description": "Molas hidráulicas de piso para portas de vidro temperado."
+  },
+  {
+   "slug": "kit-para-box",
+   "name": "Kit para box",
+   "family": "Kits",
+   "description": "Kits completos para box de banheiro de canto e frontal, linhas tradicional, quadrada, Elegance, Encanto e Flex."
+  },
+  {
+   "slug": "kit-pia-vidro-temperado",
+   "name": "Kit pia vidro temperado",
+   "family": "Kits",
+   "description": "Kits de ferragens para gabinete de pia em vidro temperado."
+  },
+  {
+   "slug": "max-system",
+   "name": "Max System",
+   "family": "Kits",
+   "description": "Sistema de painéis de vidro deslizantes e recolhíveis Max System para vidro 10 mm."
+  },
+  {
+   "slug": "kit-ferragens",
+   "name": "Kit ferragens",
+   "family": "Kits",
+   "description": "Kits de ferragens para portas pivotantes, de correr, duplas e basculantes de vidro."
+  },
+  {
+   "slug": "vidros",
+   "name": "Vidros",
+   "family": "Vidros e policarbonato",
+   "description": "Vidros temperados incolor, fumê, verde, refletivo e laminado, box, portas padrão e espelhos."
+  },
+  {
+   "slug": "policarbonato",
+   "name": "Policarbonato",
+   "family": "Vidros e policarbonato",
+   "description": "Chapas de policarbonato para coberturas e fechamentos."
+  },
+  {
+   "slug": "acessorios-para-esquadrias",
+   "name": "Acessórios para esquadrias",
+   "family": "Acessórios",
+   "description": "Dobradiças, fechos, ferrolhos, roldanas, guias e acessórios para esquadrias de alumínio."
+  },
+  {
+   "slug": "acessorios-para-vidro",
+   "name": "Acessórios para vidro",
+   "family": "Acessórios",
+   "description": "Roldanas, batentes, kits de acessórios, tampas, canoplas e componentes para vidro temperado."
+  },
+  {
+   "slug": "fechadura-para-esquadrias",
+   "name": "Fechadura para esquadrias",
+   "family": "Fechaduras",
+   "description": "Fechaduras bico de papagaio e fechaduras para portas e portões Búzios."
+  },
+  {
+   "slug": "ferramentas-vedacao-e-fixacao",
+   "name": "Ferramentas, vedação e fixação",
+   "family": "Ferramentas, vedação e fixação",
+   "description": "Ferramentas, silicones, espumas, fitas, parafusos, buchas, brocas e itens de fixação."
+  }
+ ],
+ "products": [
+  {
+   "slug": "aplicador-para-silicone-bruttus",
+   "name": "Aplicador para silicone Bruttus",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "Lançamento da linha Bruttus Ferramentas. Consulte disponibilidade e condições na loja.",
+   "specs": [],
+   "image": "/catalogo/aplicador-para-silicone-bruttus.webp",
+   "is_new": true
+  },
+  {
+   "slug": "perfil-stark-duo",
+   "name": "Perfil Stark Duo",
+   "code": null,
+   "category": "guarda-corpo",
+   "colors": [
+    "Preto"
+   ],
+   "description": "Perfil de piso para guarda-corpo de vidro, em peças de 300 mm, com design minimalista que valoriza a transparência do vidro. Fixação por encaixe com calços, parafusos e porcas, sem furar o vidro, e sem acúmulo de água no perfil.",
+   "specs": [
+    {
+     "label": "Fabricante",
+     "value": "WR Glass"
+    },
+    {
+     "label": "Observação",
+     "value": "Tampas contínuas de 3 m e chumbadores vendidos separadamente"
+    }
+   ],
+   "image": "/catalogo/perfil-stark-duo.webp",
+   "is_new": true
+  },
+  {
+   "slug": "baguete-tec-vidros",
+   "name": "Baguete TEC vidros",
+   "code": null,
+   "category": "linha-vidro-temperado",
+   "colors": [
+    "Branco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/baguete-tec-vidros.webp",
+   "is_new": false
+  },
+  {
+   "slug": "base-baguete-tec-vidros",
+   "name": "Base baguete TEC vidros",
+   "code": null,
+   "category": "linha-vidro-temperado",
+   "colors": [
+    "Branco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/base-baguete-tec-vidros.webp",
+   "is_new": false
+  },
+  {
+   "slug": "cabecote-box-6-m",
+   "name": "Cabeçote box 6 m",
+   "code": null,
+   "category": "linha-vidro-temperado",
+   "colors": [
+    "Branco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/cabecote-box-6-m.webp",
+   "is_new": false
+  },
+  {
+   "slug": "cabecote-grapa",
+   "name": "Cabeçote grapa",
+   "code": null,
+   "category": "linha-vidro-temperado",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/cabecote-grapa.webp",
+   "is_new": false
+  },
+  {
+   "slug": "cabecote-temperado-08-mm",
+   "name": "Cabeçote temperado 08 mm",
+   "code": null,
+   "category": "linha-vidro-temperado",
+   "colors": [
+    "Amadeirado",
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/cabecote-temperado-08-mm.webp",
+   "is_new": false
+  },
+  {
+   "slug": "cadeirinha-08-mm-temperado",
+   "name": "Cadeirinha 08 mm temperado",
+   "code": null,
+   "category": "linha-vidro-temperado",
+   "colors": [
+    "Amadeirado",
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/cadeirinha-08-mm-temperado.webp",
+   "is_new": false
+  },
+  {
+   "slug": "click-temperado-08-mm",
+   "name": "Click temperado 08 mm",
+   "code": null,
+   "category": "linha-vidro-temperado",
+   "colors": [
+    "Amadeirado",
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/click-temperado-08-mm.webp",
+   "is_new": false
+  },
+  {
+   "slug": "corrimao-cg072-gradil-panorama",
+   "name": "Corrimão CG072 - Gradil Panorama",
+   "code": null,
+   "category": "linha-vidro-temperado",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/corrimao-cg072-gradil-panorama.webp",
+   "is_new": false
+  },
+  {
+   "slug": "pu-08-mm",
+   "name": "PU 08 mm",
+   "code": null,
+   "category": "linha-vidro-temperado",
+   "colors": [
+    "Amadeirado",
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/pu-08-mm.webp",
+   "is_new": false
+  },
+  {
+   "slug": "pu-10-mm",
+   "name": "PU 10 mm",
+   "code": null,
+   "category": "linha-vidro-temperado",
+   "colors": [
+    "Amadeirado",
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/pu-10-mm.webp",
+   "is_new": false
+  },
+  {
+   "slug": "perfil-t-1",
+   "name": "Perfil T 1",
+   "code": null,
+   "category": "linha-vidro-temperado",
+   "colors": [
+    "Branco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/perfil-t-1.webp",
+   "is_new": false
+  },
+  {
+   "slug": "tampa-box",
+   "name": "Tampa box",
+   "code": null,
+   "category": "linha-vidro-temperado",
+   "colors": [
+    "Branco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/tampa-box.webp",
+   "is_new": false
+  },
+  {
+   "slug": "tampa-temperado",
+   "name": "Tampa temperado",
+   "code": null,
+   "category": "linha-vidro-temperado",
+   "colors": [
+    "Amadeirado",
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/tampa-temperado.webp",
+   "is_new": false
+  },
+  {
+   "slug": "transpassador-08-mm",
+   "name": "Transpassador 08 mm",
+   "code": null,
+   "category": "linha-vidro-temperado",
+   "colors": [
+    "Amadeirado",
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/transpassador-08-mm.webp",
+   "is_new": false
+  },
+  {
+   "slug": "trilho-box",
+   "name": "Trilho box",
+   "code": null,
+   "category": "linha-vidro-temperado",
+   "colors": [
+    "Branco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/trilho-box.webp",
+   "is_new": false
+  },
+  {
+   "slug": "trilho-duplo-temperado-08-mm",
+   "name": "Trilho duplo temperado 08 mm",
+   "code": null,
+   "category": "linha-vidro-temperado",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/trilho-duplo-temperado-08-mm.webp",
+   "is_new": false
+  },
+  {
+   "slug": "trilho-temperado-fixa-e-movel",
+   "name": "Trilho temperado fixa e móvel",
+   "code": null,
+   "category": "linha-vidro-temperado",
+   "colors": [
+    "Amadeirado",
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/trilho-temperado-fixa-e-movel.webp",
+   "is_new": false
+  },
+  {
+   "slug": "trilho-unico-temperado-10-mm",
+   "name": "Trilho único temperado 10 mm",
+   "code": null,
+   "category": "linha-vidro-temperado",
+   "colors": [
+    "Branco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/trilho-unico-temperado-10-mm.webp",
+   "is_new": false
+  },
+  {
+   "slug": "tubo-de-corrimao",
+   "name": "Tubo de corrimão",
+   "code": null,
+   "category": "linha-vidro-temperado",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/tubo-de-corrimao.webp",
+   "is_new": false
+  },
+  {
+   "slug": "suporte-j",
+   "name": "Suporte J",
+   "code": null,
+   "category": "linha-vidro-temperado",
+   "colors": [
+    "Branco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/suporte-j.webp",
+   "is_new": false
+  },
+  {
+   "slug": "baguete-su102",
+   "name": "Baguete · SU102",
+   "code": "SU102",
+   "category": "linha-suprema",
+   "colors": [
+    "Preto fosco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/baguete-su102.webp",
+   "is_new": false
+  },
+  {
+   "slug": "marco-inferior-trilho-2-folhas-su002",
+   "name": "Marco inferior trilho 2 folhas · SU002",
+   "code": "SU002",
+   "category": "linha-suprema",
+   "colors": [
+    "Preto fosco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/marco-inferior-trilho-2-folhas-su002.webp",
+   "is_new": false
+  },
+  {
+   "slug": "marco-lateral-2-folhas-su003",
+   "name": "Marco lateral 2 folhas · SU003",
+   "code": "SU003",
+   "category": "linha-suprema",
+   "colors": [
+    "Preto fosco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/marco-lateral-2-folhas-su003.webp",
+   "is_new": false
+  },
+  {
+   "slug": "marco-lateral-3-folhas-su012",
+   "name": "Marco lateral 3 folhas · SU012",
+   "code": "SU012",
+   "category": "linha-suprema",
+   "colors": [
+    "Preto fosco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/marco-lateral-3-folhas-su012.webp",
+   "is_new": false
+  },
+  {
+   "slug": "marco-maxim-ar-su079l",
+   "name": "Marco maxim-ar · SU079L",
+   "code": "SU079L",
+   "category": "linha-suprema",
+   "colors": [
+    "Preto fosco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/marco-maxim-ar-su079l.webp",
+   "is_new": false
+  },
+  {
+   "slug": "marco-superior-2-folhas-su001",
+   "name": "Marco superior 2 folhas · SU001",
+   "code": "SU001",
+   "category": "linha-suprema",
+   "colors": [
+    "Preto fosco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/marco-superior-2-folhas-su001.webp",
+   "is_new": false
+  },
+  {
+   "slug": "mata-junta-su008",
+   "name": "Mata junta · SU008",
+   "code": "SU008",
+   "category": "linha-suprema",
+   "colors": [
+    "Preto fosco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/mata-junta-su008.webp",
+   "is_new": false
+  },
+  {
+   "slug": "montante-central-mao-de-amigo-su040",
+   "name": "Montante central mão-de-amigo · SU040",
+   "code": "SU040",
+   "category": "linha-suprema",
+   "colors": [
+    "Preto fosco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/montante-central-mao-de-amigo-su040.webp",
+   "is_new": false
+  },
+  {
+   "slug": "montante-central-mao-de-amigo-su041",
+   "name": "Montante central mão-de-amigo · SU041",
+   "code": "SU041",
+   "category": "linha-suprema",
+   "colors": [
+    "Preto fosco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/montante-central-mao-de-amigo-su041.webp",
+   "is_new": false
+  },
+  {
+   "slug": "montante-lateral-da-folha-su039",
+   "name": "Montante lateral da folha · SU039",
+   "code": "SU039",
+   "category": "linha-suprema",
+   "colors": [
+    "Preto fosco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/montante-lateral-da-folha-su039.webp",
+   "is_new": false
+  },
+  {
+   "slug": "travessa-da-folha-guia-superior-su053",
+   "name": "Travessa da folha - guia superior · SU053",
+   "code": "SU053",
+   "category": "linha-suprema",
+   "colors": [
+    "Preto fosco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/travessa-da-folha-guia-superior-su053.webp",
+   "is_new": false
+  },
+  {
+   "slug": "travessa-folha-maxim-ar-su081",
+   "name": "Travessa folha maxim-ar · SU081",
+   "code": "SU081",
+   "category": "linha-suprema",
+   "colors": [
+    "Preto fosco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/travessa-folha-maxim-ar-su081.webp",
+   "is_new": false
+  },
+  {
+   "slug": "travessa-folha-maxim-ar-com-olhal-su082",
+   "name": "Travessa folha maxim-ar com olhal · SU082",
+   "code": "SU082",
+   "category": "linha-suprema",
+   "colors": [
+    "Preto fosco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/travessa-folha-maxim-ar-com-olhal-su082.webp",
+   "is_new": false
+  },
+  {
+   "slug": "trilho-inferior-3-folhas-su011l",
+   "name": "Trilho inferior 3 folhas · SU011L",
+   "code": "SU011L",
+   "category": "linha-suprema",
+   "colors": [
+    "Preto fosco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/trilho-inferior-3-folhas-su011l.webp",
+   "is_new": false
+  },
+  {
+   "slug": "trilho-superior-3-folhas-su010l",
+   "name": "Trilho superior 3 folhas · SU010L",
+   "code": "SU010L",
+   "category": "linha-suprema",
+   "colors": [
+    "Preto fosco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/trilho-superior-3-folhas-su010l.webp",
+   "is_new": false
+  },
+  {
+   "slug": "baguete-bg-001",
+   "name": "Baguete BG 001",
+   "code": null,
+   "category": "linha-25",
+   "colors": [
+    "Branco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/baguete-bg-001.webp",
+   "is_new": false
+  },
+  {
+   "slug": "perfil-p-318",
+   "name": "Perfil P 318",
+   "code": null,
+   "category": "linha-25",
+   "colors": [
+    "Branco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/perfil-p-318.webp",
+   "is_new": false
+  },
+  {
+   "slug": "perfil-p140",
+   "name": "Perfil P140",
+   "code": null,
+   "category": "linha-25",
+   "colors": [
+    "Branco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/perfil-p140.webp",
+   "is_new": false
+  },
+  {
+   "slug": "travessa-para-porta-l-25-p319",
+   "name": "Travessa para porta L 25 · P319",
+   "code": "P319",
+   "category": "linha-25",
+   "colors": [
+    "Branco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/travessa-para-porta-l-25-p319.webp",
+   "is_new": false
+  },
+  {
+   "slug": "veneziana-vz-024",
+   "name": "Veneziana · VZ 024",
+   "code": "VZ024",
+   "category": "linha-25",
+   "colors": [
+    "Branco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/veneziana-vz-024.webp",
+   "is_new": false
+  },
+  {
+   "slug": "perfil-y126",
+   "name": "Perfil Y126",
+   "code": null,
+   "category": "linha-25",
+   "colors": [
+    "Branco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/perfil-y126.webp",
+   "is_new": false
+  },
+  {
+   "slug": "tubo-1-x-1-25-x-25",
+   "name": "Tubo 1 × 1 - 25 X 25",
+   "code": null,
+   "category": "tubos",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/tubo-1-x-1-25-x-25.webp",
+   "is_new": false
+  },
+  {
+   "slug": "tubo-1-x-1-2-25-x-12",
+   "name": "Tubo 1 × 1/2 - 25 X 12",
+   "code": null,
+   "category": "tubos",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/tubo-1-x-1-2-25-x-12.webp",
+   "is_new": false
+  },
+  {
+   "slug": "tubo-1-1-2-x-1-1-2-38-x-38",
+   "name": "Tubo 1 1/2 × 1 1/2 - 38 X 38",
+   "code": null,
+   "category": "tubos",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/tubo-1-1-2-x-1-1-2-38-x-38.webp",
+   "is_new": false
+  },
+  {
+   "slug": "tubo-2-x-1-50-x-25",
+   "name": "Tubo 2 × 1 - 50 X 25",
+   "code": null,
+   "category": "tubos",
+   "colors": [
+    "Amadeirado",
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/tubo-2-x-1-50-x-25.webp",
+   "is_new": false
+  },
+  {
+   "slug": "tubo-2-x-1-1-2-50-x-38",
+   "name": "Tubo 2 × 1 1/2 - 50 X 38",
+   "code": null,
+   "category": "tubos",
+   "colors": [
+    "Amadeirado",
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/tubo-2-x-1-1-2-50-x-38.webp",
+   "is_new": false
+  },
+  {
+   "slug": "tubo-2-x-1-2-50-x-12",
+   "name": "Tubo 2 × 1/2 - 50 X 12",
+   "code": null,
+   "category": "tubos",
+   "colors": [
+    "Amadeirado",
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/tubo-2-x-1-2-50-x-12.webp",
+   "is_new": false
+  },
+  {
+   "slug": "tubo-2-x-2-50-x-50",
+   "name": "Tubo 2 × 2 - 50 X 50",
+   "code": null,
+   "category": "tubos",
+   "colors": [
+    "Amadeirado",
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/tubo-2-x-2-50-x-50.webp",
+   "is_new": false
+  },
+  {
+   "slug": "tubo-3-x-1-1-2-76-x-38",
+   "name": "Tubo 3 × 1 1/2 - 76 X 38",
+   "code": null,
+   "category": "tubos",
+   "colors": [
+    "Amadeirado",
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/tubo-3-x-1-1-2-76-x-38.webp",
+   "is_new": false
+  },
+  {
+   "slug": "tubo-4-x-2-100-x-50",
+   "name": "Tubo 4 × 2 - 100 X 50",
+   "code": null,
+   "category": "tubos",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/tubo-4-x-2-100-x-50.webp",
+   "is_new": false
+  },
+  {
+   "slug": "tubo-redondo-1-25-diametro",
+   "name": "Tubo redondo 1 - 25 diâmetro",
+   "code": null,
+   "category": "tubos",
+   "colors": [
+    "Branco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/tubo-redondo-1-25-diametro.webp",
+   "is_new": false
+  },
+  {
+   "slug": "tubo-redondo-3-4-19-diametro",
+   "name": "Tubo redondo 3/4 - 19 diâmetro",
+   "code": null,
+   "category": "tubos",
+   "colors": [
+    "Branco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/tubo-redondo-3-4-19-diametro.webp",
+   "is_new": false
+  },
+  {
+   "slug": "cantoneira-l-1-25-x-25",
+   "name": "Cantoneira L 1 - 25 X 25",
+   "code": null,
+   "category": "cantoneiras",
+   "colors": [
+    "Amadeirado",
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/cantoneira-l-1-25-x-25.webp",
+   "is_new": false
+  },
+  {
+   "slug": "cantoneira-l-1-2-12-x-12",
+   "name": "Cantoneira L 1/2 - 12 X 12",
+   "code": null,
+   "category": "cantoneiras",
+   "colors": [
+    "Amadeirado",
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/cantoneira-l-1-2-12-x-12.webp",
+   "is_new": false
+  },
+  {
+   "slug": "cantoneira-l-3-4-19-x-19",
+   "name": "Cantoneira L 3/4 - 19 X 19",
+   "code": null,
+   "category": "cantoneiras",
+   "colors": [
+    "Amadeirado",
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/cantoneira-l-3-4-19-x-19.webp",
+   "is_new": false
+  },
+  {
+   "slug": "cantoneira-natural-pesada-ct022-32-x-32-espessura-3-2-mm",
+   "name": "Cantoneira natural pesada CT022 - 32 X 32 espessura 3,2 mm",
+   "code": null,
+   "category": "cantoneiras",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/cantoneira-natural-pesada-ct022-32-x-32-espessura-3-2-mm.webp",
+   "is_new": false
+  },
+  {
+   "slug": "calha-lisa-para-buzios",
+   "name": "Calha lisa para Búzios",
+   "code": null,
+   "category": "portao-buzios",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/calha-lisa-para-buzios.webp",
+   "is_new": false
+  },
+  {
+   "slug": "calha-para-buzios-redonda-15-5",
+   "name": "Calha para Búzios redonda 15,5",
+   "code": null,
+   "category": "portao-buzios",
+   "colors": [
+    "Branco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/calha-para-buzios-redonda-15-5.webp",
+   "is_new": false
+  },
+  {
+   "slug": "calha-quadrada-para-buzios-15-5",
+   "name": "Calha quadrada para Búzios 15,5",
+   "code": null,
+   "category": "portao-buzios",
+   "colors": [
+    "Amadeirado",
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/calha-quadrada-para-buzios-15-5.webp",
+   "is_new": false
+  },
+  {
+   "slug": "igrejinha-natural-trilho-para-buzios",
+   "name": "Igrejinha natural - trilho para Búzios",
+   "code": null,
+   "category": "portao-buzios",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/igrejinha-natural-trilho-para-buzios.webp",
+   "is_new": false
+  },
+  {
+   "slug": "lambri-ripado",
+   "name": "Lambri ripado",
+   "code": null,
+   "category": "portao-buzios",
+   "colors": [
+    "Amadeirado"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/lambri-ripado.webp",
+   "is_new": false
+  },
+  {
+   "slug": "montante-buzios-6-5-cm",
+   "name": "Montante Búzios 6,5 cm",
+   "code": null,
+   "category": "portao-buzios",
+   "colors": [
+    "Amadeirado",
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/montante-buzios-6-5-cm.webp",
+   "is_new": false
+  },
+  {
+   "slug": "pu-buzios",
+   "name": "PU Búzios",
+   "code": null,
+   "category": "portao-buzios",
+   "colors": [
+    "Amadeirado",
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/pu-buzios.webp",
+   "is_new": false
+  },
+  {
+   "slug": "perfil-z175",
+   "name": "Perfil Z175",
+   "code": null,
+   "category": "portao-buzios",
+   "colors": [
+    "Amadeirado",
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/perfil-z175.webp",
+   "is_new": false
+  },
+  {
+   "slug": "puxador-al-arco-300-x-200",
+   "name": "Puxador AL arco 300 x 200",
+   "code": null,
+   "category": "puxadores",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/puxador-al-arco-300-x-200.webp",
+   "is_new": false
+  },
+  {
+   "slug": "puxador-al-arco-400-x-300",
+   "name": "Puxador AL arco 400 x 300",
+   "code": null,
+   "category": "puxadores",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/puxador-al-arco-400-x-300.webp",
+   "is_new": false
+  },
+  {
+   "slug": "puxador-al-arco-furo-unico",
+   "name": "Puxador AL arco furo único",
+   "code": null,
+   "category": "puxadores",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/puxador-al-arco-furo-unico.webp",
+   "is_new": false
+  },
+  {
+   "slug": "puxador-alca-para-portao-buzios-150-mm",
+   "name": "Puxador alça para portão Búzios 150 mm",
+   "code": null,
+   "category": "puxadores",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/puxador-alca-para-portao-buzios-150-mm.webp",
+   "is_new": false
+  },
+  {
+   "slug": "puxador-autocolante",
+   "name": "Puxador autocolante",
+   "code": null,
+   "category": "puxadores",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/puxador-autocolante.webp",
+   "is_new": false
+  },
+  {
+   "slug": "puxador-box",
+   "name": "Puxador box",
+   "code": null,
+   "category": "puxadores",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/puxador-box.webp",
+   "is_new": false
+  },
+  {
+   "slug": "puxador-de-janela-box",
+   "name": "Puxador de janela box",
+   "code": null,
+   "category": "puxadores",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/puxador-de-janela-box.webp",
+   "is_new": false
+  },
+  {
+   "slug": "puxador-de-resina-grande",
+   "name": "Puxador de resina grande",
+   "code": null,
+   "category": "puxadores",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/puxador-de-resina-grande.webp",
+   "is_new": false
+  },
+  {
+   "slug": "puxador-de-resina-pequeno-80-mm",
+   "name": "Puxador de resina pequeno 80 mm",
+   "code": null,
+   "category": "puxadores",
+   "colors": [
+    "Branco",
+    "Incolor"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/puxador-de-resina-pequeno-80-mm.webp",
+   "is_new": false
+  },
+  {
+   "slug": "puxador-em-arco-ipolimeros-300-x-200",
+   "name": "Puxador em arco Ipolímeros 300 x 200",
+   "code": null,
+   "category": "puxadores",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/puxador-em-arco-ipolimeros-300-x-200.webp",
+   "is_new": false
+  },
+  {
+   "slug": "puxador-em-arco-ipolimeros-400-x-300",
+   "name": "Puxador em arco Ipolímeros 400 x 300",
+   "code": null,
+   "category": "puxadores",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/puxador-em-arco-ipolimeros-400-x-300.webp",
+   "is_new": false
+  },
+  {
+   "slug": "puxador-em-arco-polimero-tipo-h-furo-unico",
+   "name": "Puxador em arco polímero tipo H furo único",
+   "code": null,
+   "category": "puxadores",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/puxador-em-arco-polimero-tipo-h-furo-unico.webp",
+   "is_new": false
+  },
+  {
+   "slug": "puxador-h-32",
+   "name": "Puxador H 32",
+   "code": null,
+   "category": "puxadores",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Medidas",
+     "value": "450 x 300 · 1000 x 1200 · 400 x 600 · 600 x 800 · 800 x 1000"
+    }
+   ],
+   "image": "/catalogo/puxador-h-32.webp",
+   "is_new": false
+  },
+  {
+   "slug": "puxador-inox-304-barra-chata-10x40",
+   "name": "Puxador inox 304 barra chata 10×40",
+   "code": null,
+   "category": "puxadores",
+   "colors": [
+    "Cromado",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Medidas",
+     "value": "1000×800 · 1200×1000 · 450×300 · 600×400 · 800×600"
+    }
+   ],
+   "image": "/catalogo/puxador-inox-304-barra-chata-10x40.webp",
+   "is_new": false
+  },
+  {
+   "slug": "puxador-inox-tipo-s",
+   "name": "Puxador inox tipo S",
+   "code": null,
+   "category": "puxadores",
+   "colors": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Medidas",
+     "value": "450 x 300 · 600 x 400"
+    }
+   ],
+   "image": "/catalogo/puxador-inox-tipo-s.webp",
+   "is_new": false
+  },
+  {
+   "slug": "puxador-porta-em-vidro-incolor-10-mm",
+   "name": "Puxador porta em vidro incolor 10 mm",
+   "code": null,
+   "category": "puxadores",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/puxador-porta-em-vidro-incolor-10-mm.webp",
+   "is_new": false
+  },
+  {
+   "slug": "puxador-tipo-taca-simples",
+   "name": "Puxador tipo taça simples",
+   "code": null,
+   "category": "puxadores",
+   "colors": [
+    "Cromado",
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/puxador-tipo-taca-simples.webp",
+   "is_new": false
+  },
+  {
+   "slug": "puxador-tipo-taca-duplo",
+   "name": "Puxador tipo taça duplo",
+   "code": null,
+   "category": "puxadores",
+   "colors": [
+    "Cromado",
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/puxador-tipo-taca-duplo.webp",
+   "is_new": false
+  },
+  {
+   "slug": "003f-corrente-para-trinco-basculante",
+   "name": "003F Corrente para trinco basculante",
+   "code": "003F",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/003f-corrente-para-trinco-basculante.webp",
+   "is_new": false
+  },
+  {
+   "slug": "005-calota-para-corrente",
+   "name": "005 Calota para corrente",
+   "code": "005",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/005-calota-para-corrente.webp",
+   "is_new": false
+  },
+  {
+   "slug": "013a-pivo-para-dobradica-com-pino-fixo",
+   "name": "013A Pivô para dobradiça com pino fixo",
+   "code": "013A",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/013a-pivo-para-dobradica-com-pino-fixo.webp",
+   "is_new": false
+  },
+  {
+   "slug": "038-copinho-para-trinco",
+   "name": "038 Copinho para trinco",
+   "code": "038",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/038-copinho-para-trinco.webp",
+   "is_new": false
+  },
+  {
+   "slug": "038c-capuchinho-para-trinco",
+   "name": "038C Capuchinho para trinco",
+   "code": "038C",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/038c-capuchinho-para-trinco.webp",
+   "is_new": false
+  },
+  {
+   "slug": "101-dobradica-superior-com-pino",
+   "name": "101 Dobradiça superior com pino",
+   "code": "101",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/101-dobradica-superior-com-pino.webp",
+   "is_new": false
+  },
+  {
+   "slug": "101-dobradica-superior-sem-pino",
+   "name": "101 Dobradiça superior sem pino",
+   "code": "101",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/101-dobradica-superior-sem-pino.webp",
+   "is_new": false
+  },
+  {
+   "slug": "103a-dobradica-inferior",
+   "name": "103A Dobradiça inferior",
+   "code": "103A",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/103a-dobradica-inferior.webp",
+   "is_new": false
+  },
+  {
+   "slug": "1131-al-dobradica-maxmar-vidro-vidro",
+   "name": "1131 AL Dobradiça Maxmar vidro/vidro",
+   "code": "1131",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/1131-al-dobradica-maxmar-vidro-vidro.webp",
+   "is_new": false
+  },
+  {
+   "slug": "1132-al-dobradica-maxmar-vidro-alvenaria",
+   "name": "1132 AL Dobradiça Maxmar vidro/alvenaria",
+   "code": "1132",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/1132-al-dobradica-maxmar-vidro-alvenaria.webp",
+   "is_new": false
+  },
+  {
+   "slug": "114-al-dobradica-automatica-box",
+   "name": "114 AL Dobradiça automática box",
+   "code": "114",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/114-al-dobradica-automatica-box.webp",
+   "is_new": false
+  },
+  {
+   "slug": "114-dobradica-automatica-box",
+   "name": "114 Dobradiça automática box",
+   "code": "114",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/114-dobradica-automatica-box.webp",
+   "is_new": false
+  },
+  {
+   "slug": "114-dobradica-automatica-box-em-latao",
+   "name": "114 Dobradiça automática box em latão",
+   "code": "114",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Cromado"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/114-dobradica-automatica-box-em-latao.webp",
+   "is_new": false
+  },
+  {
+   "slug": "115-al-dobradica-box",
+   "name": "115 AL Dobradiça box",
+   "code": "115",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/115-al-dobradica-box.webp",
+   "is_new": false
+  },
+  {
+   "slug": "115-dobradica-box",
+   "name": "115 Dobradiça box",
+   "code": "115",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/115-dobradica-box.webp",
+   "is_new": false
+  },
+  {
+   "slug": "201a-bucha-com-pino-para-pivo-de-dobradica",
+   "name": "201A Bucha com pino para pivô de dobradiça",
+   "code": "201A",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/201a-bucha-com-pino-para-pivo-de-dobradica.webp",
+   "is_new": false
+  },
+  {
+   "slug": "203-suporte-para-bandeira-com-ponto-de-giro",
+   "name": "203 Suporte para bandeira com ponto de giro",
+   "code": "203",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/203-suporte-para-bandeira-com-ponto-de-giro.webp",
+   "is_new": false
+  },
+  {
+   "slug": "209-facao-simples-lateral-e-bandeira",
+   "name": "209 Facão simples lateral e bandeira",
+   "code": "209",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/209-facao-simples-lateral-e-bandeira.webp",
+   "is_new": false
+  },
+  {
+   "slug": "302-suporte-canto",
+   "name": "302 Suporte canto",
+   "code": "302",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/302-suporte-canto.webp",
+   "is_new": false
+  },
+  {
+   "slug": "302-suporte-de-canto-zamac",
+   "name": "302 Suporte de canto zamac",
+   "code": "302",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Cromado"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/302-suporte-de-canto-zamac.webp",
+   "is_new": false
+  },
+  {
+   "slug": "306-suporte-para-uniao-2-vidros",
+   "name": "306 Suporte para união 2 vidros",
+   "code": "306",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/306-suporte-para-uniao-2-vidros.webp",
+   "is_new": false
+  },
+  {
+   "slug": "3230-contra-fechadura-3530",
+   "name": "3230 Contra fechadura 3530",
+   "code": "3230",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/3230-contra-fechadura-3530.webp",
+   "is_new": false
+  },
+  {
+   "slug": "329-suporte-de-centro",
+   "name": "329 Suporte de centro",
+   "code": "329",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/329-suporte-de-centro.webp",
+   "is_new": false
+  },
+  {
+   "slug": "329-suporte-de-centro-zamac",
+   "name": "329 Suporte de centro zamac",
+   "code": "329",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Cromado"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/329-suporte-de-centro-zamac.webp",
+   "is_new": false
+  },
+  {
+   "slug": "335-trinco-sem-miolo",
+   "name": "335 Trinco sem miolo",
+   "code": "335",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/335-trinco-sem-miolo.webp",
+   "is_new": false
+  },
+  {
+   "slug": "504a-contrafechadura-alvenaria-520",
+   "name": "504A Contrafechadura alvenaria 520",
+   "code": "504A",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/504a-contrafechadura-alvenaria-520.webp",
+   "is_new": false
+  },
+  {
+   "slug": "520-fechadura-porta-abrir",
+   "name": "520 Fechadura porta abrir",
+   "code": "520",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/520-fechadura-porta-abrir.webp",
+   "is_new": false
+  },
+  {
+   "slug": "531-contrafechadura-520-com-aparador",
+   "name": "531 Contrafechadura 520 com aparador",
+   "code": "531",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/531-contrafechadura-520-com-aparador.webp",
+   "is_new": false
+  },
+  {
+   "slug": "570-bate-fecha-v-v",
+   "name": "570 Bate-fecha V/V",
+   "code": "570",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/570-bate-fecha-v-v.webp",
+   "is_new": false
+  },
+  {
+   "slug": "570-bate-fecha-v-v-zamac-ipolimeros",
+   "name": "570 Bate-fecha V/V zamac Ipolímeros",
+   "code": "570",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Cromado"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/570-bate-fecha-v-v-zamac-ipolimeros.webp",
+   "is_new": false
+  },
+  {
+   "slug": "570p-al-bate-fecha-v-v",
+   "name": "570P AL Bate-fecha V/V",
+   "code": "570P",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/570p-al-bate-fecha-v-v.webp",
+   "is_new": false
+  },
+  {
+   "slug": "571-bate-fecha-v-a",
+   "name": "571 Bate-fecha V/A",
+   "code": "571",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/571-bate-fecha-v-a.webp",
+   "is_new": false
+  },
+  {
+   "slug": "571-bate-fecha-v-a-zamac-ipolimeros",
+   "name": "571 Bate-fecha V/A zamac Ipolímeros",
+   "code": "571",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Cromado"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/571-bate-fecha-v-a-zamac-ipolimeros.webp",
+   "is_new": false
+  },
+  {
+   "slug": "571p-al-bate-fecha-v-a",
+   "name": "571P AL Bate-fecha V/A",
+   "code": "571P",
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/571p-al-bate-fecha-v-a.webp",
+   "is_new": false
+  },
+  {
+   "slug": "argola-para-corrente",
+   "name": "Argola para corrente",
+   "code": null,
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/argola-para-corrente.webp",
+   "is_new": false
+  },
+  {
+   "slug": "botao-correcao-lamina",
+   "name": "Botão correção lâmina",
+   "code": null,
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Cromado"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/botao-correcao-lamina.webp",
+   "is_new": false
+  },
+  {
+   "slug": "botao-correcao-parafuso",
+   "name": "Botão correção parafuso",
+   "code": null,
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Cromado"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/botao-correcao-parafuso.webp",
+   "is_new": false
+  },
+  {
+   "slug": "chapinha-para-trinco-basculante-801",
+   "name": "Chapinha para trinco basculante 801",
+   "code": null,
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/chapinha-para-trinco-basculante-801.webp",
+   "is_new": false
+  },
+  {
+   "slug": "contra-fechadura-v-a-510-de-recorte",
+   "name": "Contra fechadura V/A 510 de recorte",
+   "code": null,
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/contra-fechadura-v-a-510-de-recorte.webp",
+   "is_new": false
+  },
+  {
+   "slug": "contra-fechadura-v-v-510-de-recorte",
+   "name": "Contra fechadura V/V 510 de recorte",
+   "code": null,
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/contra-fechadura-v-v-510-de-recorte.webp",
+   "is_new": false
+  },
+  {
+   "slug": "dobradica-maxim-ar-v-a",
+   "name": "Dobradiça maxim-ar V/A",
+   "code": null,
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/dobradica-maxim-ar-v-a.webp",
+   "is_new": false
+  },
+  {
+   "slug": "dobradica-maxim-ar-v-v",
+   "name": "Dobradiça maxim-ar V/V",
+   "code": null,
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/dobradica-maxim-ar-v-v.webp",
+   "is_new": false
+  },
+  {
+   "slug": "fechadura-510-de-recorte",
+   "name": "Fechadura 510 de recorte",
+   "code": null,
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/fechadura-510-de-recorte.webp",
+   "is_new": false
+  },
+  {
+   "slug": "fixador-de-porta-para-piso",
+   "name": "Fixador de porta para piso",
+   "code": null,
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/fixador-de-porta-para-piso.webp",
+   "is_new": false
+  },
+  {
+   "slug": "haste-para-maxmar-25-cm",
+   "name": "Haste para Maxmar 25 cm",
+   "code": null,
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/haste-para-maxmar-25-cm.webp",
+   "is_new": false
+  },
+  {
+   "slug": "mao-de-amigo-1710",
+   "name": "Mão-de-amigo 1710",
+   "code": null,
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/mao-de-amigo-1710.webp",
+   "is_new": false
+  },
+  {
+   "slug": "mao-de-amigo-mini-1710",
+   "name": "Mão-de-amigo mini 1710",
+   "code": null,
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/mao-de-amigo-mini-1710.webp",
+   "is_new": false
+  },
+  {
+   "slug": "miolo-de-ferro-para-mola",
+   "name": "Miolo de ferro para mola",
+   "code": null,
+   "category": "ferragens-para-vidro",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/miolo-de-ferro-para-mola.webp",
+   "is_new": false
+  },
+  {
+   "slug": "suporte-cantoneira-para-uniao",
+   "name": "Suporte cantoneira para união",
+   "code": null,
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto",
+    "Brilhante"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/suporte-cantoneira-para-uniao.webp",
+   "is_new": false
+  },
+  {
+   "slug": "torre-pinca-08-10-mm-30-cm-1-furo",
+   "name": "Torre pinça 08/10 mm 30 cm 1 furo",
+   "code": null,
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/torre-pinca-08-10-mm-30-cm-1-furo.webp",
+   "is_new": false
+  },
+  {
+   "slug": "torre-pinca-08-10-mm-40-cm-2-furos",
+   "name": "Torre pinça 08/10 mm 40 cm 2 furos",
+   "code": null,
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/torre-pinca-08-10-mm-40-cm-2-furos.webp",
+   "is_new": false
+  },
+  {
+   "slug": "trinco-1800a-lateral-para-janela",
+   "name": "Trinco 1800A lateral para janela",
+   "code": null,
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/trinco-1800a-lateral-para-janela.webp",
+   "is_new": false
+  },
+  {
+   "slug": "trinco-1800as-pressao-lateral-para-janela",
+   "name": "Trinco 1800AS pressão lateral para janela",
+   "code": null,
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/trinco-1800as-pressao-lateral-para-janela.webp",
+   "is_new": false
+  },
+  {
+   "slug": "trinco-central-para-basculante-1523",
+   "name": "Trinco central para basculante 1523",
+   "code": null,
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/trinco-central-para-basculante-1523.webp",
+   "is_new": false
+  },
+  {
+   "slug": "trinco-de-pressao-para-porta-de-abrir",
+   "name": "Trinco de pressão para porta de abrir",
+   "code": null,
+   "category": "ferragens-para-vidro",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/trinco-de-pressao-para-porta-de-abrir.webp",
+   "is_new": false
+  },
+  {
+   "slug": "suporte-flamingo",
+   "name": "Suporte Flamingo",
+   "code": null,
+   "category": "suportes-para-vidro",
+   "colors": [
+    "Cromado",
+    "Ouro",
+    "Rosé"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/suporte-flamingo.webp",
+   "is_new": false
+  },
+  {
+   "slug": "suporte-pelicano",
+   "name": "Suporte Pelicano",
+   "code": null,
+   "category": "suportes-para-vidro",
+   "colors": [
+    "Cromado",
+    "Preto",
+    "Ouro",
+    "Rosé"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/suporte-pelicano.webp",
+   "is_new": false
+  },
+  {
+   "slug": "tucano-grande",
+   "name": "Tucano grande",
+   "code": null,
+   "category": "suportes-para-vidro",
+   "colors": [
+    "Cromado",
+    "Preto",
+    "Ouro",
+    "Rosé"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/tucano-grande.webp",
+   "is_new": false
+  },
+  {
+   "slug": "tucano-medio",
+   "name": "Tucano médio",
+   "code": null,
+   "category": "suportes-para-vidro",
+   "colors": [
+    "Cromado",
+    "Preto",
+    "Ouro",
+    "Rosé"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/tucano-medio.webp",
+   "is_new": false
+  },
+  {
+   "slug": "tucano-pequeno",
+   "name": "Tucano pequeno",
+   "code": null,
+   "category": "suportes-para-vidro",
+   "colors": [
+    "Cromado",
+    "Preto",
+    "Ouro",
+    "Rosé"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/tucano-pequeno.webp",
+   "is_new": false
+  },
+  {
+   "slug": "mola-hidraulica-gds-8200-smart-1100",
+   "name": "Mola hidráulica GDS 8200 - Smart 1100",
+   "code": null,
+   "category": "mola-hidraulica",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/mola-hidraulica-gds-8200-smart-1100.webp",
+   "is_new": false
+  },
+  {
+   "slug": "mola-hidraulica-gds-8300-smart-950",
+   "name": "Mola hidráulica GDS 8300 - Smart 950",
+   "code": null,
+   "category": "mola-hidraulica",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/mola-hidraulica-gds-8300-smart-950.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-c1-090",
+   "name": "Kit C1 090",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Canto"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "0,90 m"
+    }
+   ],
+   "image": "/catalogo/kit-c1-090.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-c1-100",
+   "name": "Kit C1 100",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Canto"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "1,00 m"
+    }
+   ],
+   "image": "/catalogo/kit-c1-100.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-c1-120",
+   "name": "Kit C1 120",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Canto"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "1,20 m"
+    }
+   ],
+   "image": "/catalogo/kit-c1-120.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-c1-130-smart",
+   "name": "Kit C1 130 Smart",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Branco"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Canto"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "1,30 m"
+    }
+   ],
+   "image": "/catalogo/kit-c1-130-smart.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-f1-100",
+   "name": "Kit F1 100",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Frontal"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "1,00 m"
+    }
+   ],
+   "image": "/catalogo/kit-f1-100.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-f1-120",
+   "name": "Kit F1 120",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Frontal"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "1,20 m"
+    }
+   ],
+   "image": "/catalogo/kit-f1-120.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-f1-140",
+   "name": "Kit F1 140",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Frontal"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "1,40 m"
+    }
+   ],
+   "image": "/catalogo/kit-f1-140.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-f1-150",
+   "name": "Kit F1 150",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Frontal"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "1,50 m"
+    }
+   ],
+   "image": "/catalogo/kit-f1-150.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-f1-160",
+   "name": "Kit F1 160",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Frontal"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "1,60 m"
+    }
+   ],
+   "image": "/catalogo/kit-f1-160.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-f1-180",
+   "name": "Kit F1 180",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Frontal"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "1,80 m"
+    }
+   ],
+   "image": "/catalogo/kit-f1-180.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-f2-200",
+   "name": "Kit F2 200",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Frontal"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "2,00 m"
+    }
+   ],
+   "image": "/catalogo/kit-f2-200.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-f2-220",
+   "name": "Kit F2 220",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Frontal"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "2,20 m"
+    }
+   ],
+   "image": "/catalogo/kit-f2-220.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-quadrado-c1-100",
+   "name": "Kit quadrado C1 100",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Canto quadrado"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "1,00 m"
+    }
+   ],
+   "image": "/catalogo/kit-quadrado-c1-100.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-quadrado-c1-120",
+   "name": "Kit quadrado C1 120",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Canto quadrado"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "1,20 m"
+    }
+   ],
+   "image": "/catalogo/kit-quadrado-c1-120.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-quadrado-f1-120",
+   "name": "Kit quadrado F1 120",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Preto",
+    "Dourado"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Frontal quadrado"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "1,20 m"
+    }
+   ],
+   "image": "/catalogo/kit-quadrado-f1-120.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-quadrado-f1-140",
+   "name": "Kit quadrado F1 140",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Frontal quadrado"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "1,40 m"
+    }
+   ],
+   "image": "/catalogo/kit-quadrado-f1-140.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-quadrado-f1-150",
+   "name": "Kit quadrado F1 150",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Cromado",
+    "Preto",
+    "Dourado"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Frontal quadrado"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "1,50 m"
+    }
+   ],
+   "image": "/catalogo/kit-quadrado-f1-150.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-quadrado-f1-180",
+   "name": "Kit quadrado F1 180",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Frontal quadrado"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "1,80 m"
+    }
+   ],
+   "image": "/catalogo/kit-quadrado-f1-180.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-quadrado-f1-200",
+   "name": "Kit quadrado F1 200",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Cromado",
+    "Dourado"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Frontal quadrado"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "2,00 m"
+    }
+   ],
+   "image": "/catalogo/kit-quadrado-f1-200.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-quadrado-f2-220",
+   "name": "Kit quadrado F2 220",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Frontal quadrado"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "2,20 m"
+    }
+   ],
+   "image": "/catalogo/kit-quadrado-f2-220.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-f1-elegance-2000-x-1500",
+   "name": "Kit F1 Elegance 2000 × 1500",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Cromado",
+    "Black",
+    "Dourado",
+    "Rosé"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Frontal"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "2,00 × 1,50 m"
+    }
+   ],
+   "image": "/catalogo/kit-f1-elegance-2000-x-1500.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-f1-elegance-2000-x-2000",
+   "name": "Kit F1 Elegance 2000 × 2000",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Cromado",
+    "Black",
+    "Dourado",
+    "Rosé"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Frontal"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "2,00 × 2,00 m"
+    }
+   ],
+   "image": "/catalogo/kit-f1-elegance-2000-x-2000.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-f2-elegance-2000-x-2500",
+   "name": "Kit F2 Elegance 2000 × 2500",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Cromado"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Frontal"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "2,00 × 2,50 m"
+    }
+   ],
+   "image": "/catalogo/kit-f2-elegance-2000-x-2500.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-f4-encanto-2000-x-2000",
+   "name": "Kit F4 Encanto 2000 × 2000",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Cromado",
+    "Dourado",
+    "Rosé"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Frontal"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "2,00 × 2,00 m"
+    }
+   ],
+   "image": "/catalogo/kit-f4-encanto-2000-x-2000.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-f4-encanto-2000-x-2500",
+   "name": "Kit F4 Encanto 2000 × 2500",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Cromado",
+    "Dourado"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Frontal"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "2,00 × 2,50 m"
+    }
+   ],
+   "image": "/catalogo/kit-f4-encanto-2000-x-2500.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-box-flex-1900-x-1200",
+   "name": "Kit box flex 1900 × 1200",
+   "code": null,
+   "category": "kit-para-box",
+   "colors": [
+    "Cromado"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Modelo",
+     "value": "Box"
+    },
+    {
+     "label": "Medida do vão",
+     "value": "1,90 × 1,20 m"
+    }
+   ],
+   "image": "/catalogo/kit-box-flex-1900-x-1200.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-pia-a-1000-x-l-1000",
+   "name": "Kit pia A 1000 × L 1000",
+   "code": null,
+   "category": "kit-pia-vidro-temperado",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/kit-pia-a-1000-x-l-1000.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-pia-a-1000-x-l-1200",
+   "name": "Kit pia A 1000 × L 1200",
+   "code": null,
+   "category": "kit-pia-vidro-temperado",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/kit-pia-a-1000-x-l-1200.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-pia-a-1000-x-l-1500",
+   "name": "Kit pia A 1000 × L 1500",
+   "code": null,
+   "category": "kit-pia-vidro-temperado",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/kit-pia-a-1000-x-l-1500.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-pia-a-1000-x-l-2000",
+   "name": "Kit pia A 1000 × L 2000",
+   "code": null,
+   "category": "kit-pia-vidro-temperado",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/kit-pia-a-1000-x-l-2000.webp",
+   "is_new": false
+  },
+  {
+   "slug": "max-system-3-folhas-3000-x-3000",
+   "name": "Max System 3 folhas 3000 × 3000",
+   "code": null,
+   "category": "max-system",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Vidro",
+     "value": "10 mm"
+    }
+   ],
+   "image": "/catalogo/max-system-3-folhas-3000-x-3000.webp",
+   "is_new": false
+  },
+  {
+   "slug": "max-system-4-folhas-3000-x-4000",
+   "name": "Max System 4 folhas 3000 × 4000",
+   "code": null,
+   "category": "max-system",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Vidro",
+     "value": "10 mm"
+    }
+   ],
+   "image": "/catalogo/max-system-4-folhas-3000-x-4000.webp",
+   "is_new": false
+  },
+  {
+   "slug": "max-system-6-folhas-3000-x-6000",
+   "name": "Max System 6 folhas 3000 × 6000",
+   "code": null,
+   "category": "max-system",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Vidro",
+     "value": "10 mm"
+    }
+   ],
+   "image": "/catalogo/max-system-6-folhas-3000-x-6000.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-01-porta-pivotante-v-a",
+   "name": "Kit 01 porta pivotante V/A",
+   "code": null,
+   "category": "kit-ferragens",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Marcas",
+     "value": "Ipolímeros (todas as cores) e AL (Branco e Preto)"
+    }
+   ],
+   "image": "/catalogo/kit-01-porta-pivotante-v-a.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-02-pivotante",
+   "name": "Kit 02 pivotante",
+   "code": null,
+   "category": "kit-ferragens",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Marcas",
+     "value": "Ipolímeros (todas as cores) e AL (Branco e Preto)"
+    }
+   ],
+   "image": "/catalogo/kit-02-pivotante.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-06-basculante",
+   "name": "Kit 06 basculante",
+   "code": null,
+   "category": "kit-ferragens",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Marcas",
+     "value": "Ipolímeros (todas as cores) e AL (Branco e Preto)"
+    }
+   ],
+   "image": "/catalogo/kit-06-basculante.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-08-porta-dupla",
+   "name": "Kit 08 porta dupla",
+   "code": null,
+   "category": "kit-ferragens",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Marcas",
+     "value": "Ipolímeros (todas as cores) e AL (Branco e Preto)"
+    }
+   ],
+   "image": "/catalogo/kit-08-porta-dupla.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-09-porta-de-correr-v-v",
+   "name": "Kit 09 porta de correr V/V",
+   "code": null,
+   "category": "kit-ferragens",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Marcas",
+     "value": "Ipolímeros (todas as cores) e AL (Branco e Preto)"
+    }
+   ],
+   "image": "/catalogo/kit-09-porta-de-correr-v-v.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-10-porta-de-correr-v-a",
+   "name": "Kit 10 porta de correr V/A",
+   "code": null,
+   "category": "kit-ferragens",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Marcas",
+     "value": "Ipolímeros (todas as cores) e AL (Branco e Preto)"
+    }
+   ],
+   "image": "/catalogo/kit-10-porta-de-correr-v-a.webp",
+   "is_new": false
+  },
+  {
+   "slug": "box-incolor-fixo",
+   "name": "Box incolor fixo",
+   "code": null,
+   "category": "vidros",
+   "colors": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Medidas",
+     "value": "30 · 35 · 40 · 45 · 50 · 55 · 60 · 65 · 70 · 75 · 80 · 85 · 90 · 95 · 100"
+    }
+   ],
+   "image": "/catalogo/box-incolor-fixo.webp",
+   "is_new": false
+  },
+  {
+   "slug": "box-incolor-movel",
+   "name": "Box incolor móvel",
+   "code": null,
+   "category": "vidros",
+   "colors": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Medidas",
+     "value": "30 · 35 · 40 · 45 · 50 · 55 · 60 · 65 · 70 · 75 · 80 · 85 · 90 · 95 · 100"
+    }
+   ],
+   "image": "/catalogo/box-incolor-movel.webp",
+   "is_new": false
+  },
+  {
+   "slug": "porta-padrao-incolor-08-mm",
+   "name": "Porta padrão incolor 08 mm",
+   "code": null,
+   "category": "vidros",
+   "colors": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Medidas",
+     "value": "2100 x 600 · 2100 x 700 · 2100 x 800"
+    },
+    {
+     "label": "Observação",
+     "value": "puxador 300"
+    }
+   ],
+   "image": "/catalogo/porta-padrao-incolor-08-mm.webp",
+   "is_new": false
+  },
+  {
+   "slug": "vidro-temperado-incolor",
+   "name": "Vidro temperado incolor",
+   "code": null,
+   "category": "vidros",
+   "colors": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Espessuras",
+     "value": "4 mm · 6 mm · 8 mm · 10 mm"
+    }
+   ],
+   "image": "/catalogo/vidro-temperado-incolor.webp",
+   "is_new": false
+  },
+  {
+   "slug": "vidro-temperado-fume",
+   "name": "Vidro temperado fumê",
+   "code": null,
+   "category": "vidros",
+   "colors": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Espessuras",
+     "value": "6 mm · 8 mm · 10 mm"
+    }
+   ],
+   "image": "/catalogo/vidro-temperado-fume.webp",
+   "is_new": false
+  },
+  {
+   "slug": "vidro-temperado-verde",
+   "name": "Vidro temperado verde",
+   "code": null,
+   "category": "vidros",
+   "colors": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Espessuras",
+     "value": "6 mm · 8 mm · 10 mm"
+    }
+   ],
+   "image": "/catalogo/vidro-temperado-verde.webp",
+   "is_new": false
+  },
+  {
+   "slug": "vidro-temperado-habitat-refletivo",
+   "name": "Vidro temperado Habitat refletivo",
+   "code": null,
+   "category": "vidros",
+   "colors": [
+    "Champanhe",
+    "Cinza",
+    "Esmeralda"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Espessuras",
+     "value": "6 mm · 8 mm · 10 mm"
+    }
+   ],
+   "image": "/catalogo/vidro-temperado-habitat-refletivo.webp",
+   "is_new": false
+  },
+  {
+   "slug": "vidro-temperado-laminado-incolor",
+   "name": "Vidro temperado laminado incolor",
+   "code": null,
+   "category": "vidros",
+   "colors": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Composição",
+     "value": "4+4 · 5+5"
+    }
+   ],
+   "image": "/catalogo/vidro-temperado-laminado-incolor.webp",
+   "is_new": false
+  },
+  {
+   "slug": "espelho-bisotado",
+   "name": "Espelho bisotado",
+   "code": null,
+   "category": "vidros",
+   "colors": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Espessuras",
+     "value": "4 mm · 6 mm"
+    }
+   ],
+   "image": "/catalogo/espelho-bisotado.webp",
+   "is_new": false
+  },
+  {
+   "slug": "espelho-lapidado",
+   "name": "Espelho lapidado",
+   "code": null,
+   "category": "vidros",
+   "colors": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Espessuras",
+     "value": "4 mm · 6 mm"
+    }
+   ],
+   "image": "/catalogo/espelho-lapidado.webp",
+   "is_new": false
+  },
+  {
+   "slug": "espelho-bronze",
+   "name": "Espelho bronze",
+   "code": null,
+   "category": "vidros",
+   "colors": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Opções",
+     "value": "4 mm lapidado · 6 mm bisotado"
+    }
+   ],
+   "image": "/catalogo/espelho-bronze.webp",
+   "is_new": false
+  },
+  {
+   "slug": "chapa-de-policarbonato-2100-x-6000-4-mm",
+   "name": "Chapa de policarbonato 2100 × 6000 4 mm",
+   "code": null,
+   "category": "policarbonato",
+   "colors": [
+    "Cristal",
+    "Fumê"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/chapa-de-policarbonato-2100-x-6000-4-mm.webp",
+   "is_new": false
+  },
+  {
+   "slug": "bate-de-portao",
+   "name": "Bate de portão",
+   "code": null,
+   "category": "acessorios-para-esquadrias",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Medidas",
+     "value": "38 mm · 50 mm · 70 mm"
+    }
+   ],
+   "image": "/catalogo/bate-de-portao.webp",
+   "is_new": false
+  },
+  {
+   "slug": "canto-e-cunha-l25-1-macho-e-2-cunhas",
+   "name": "Canto e cunha L25 - 1 macho e 2 cunhas",
+   "code": null,
+   "category": "acessorios-para-esquadrias",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/canto-e-cunha-l25-1-macho-e-2-cunhas.webp",
+   "is_new": false
+  },
+  {
+   "slug": "dobradica-box-2-furos",
+   "name": "Dobradiça box 2 furos",
+   "code": null,
+   "category": "acessorios-para-esquadrias",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/dobradica-box-2-furos.webp",
+   "is_new": false
+  },
+  {
+   "slug": "dobradica-buzios-4-furos",
+   "name": "Dobradiça Búzios 4 furos",
+   "code": null,
+   "category": "acessorios-para-esquadrias",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/dobradica-buzios-4-furos.webp",
+   "is_new": false
+  },
+  {
+   "slug": "dobradica-porta-3-furos",
+   "name": "Dobradiça porta 3 furos",
+   "code": null,
+   "category": "acessorios-para-esquadrias",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/dobradica-porta-3-furos.webp",
+   "is_new": false
+  },
+  {
+   "slug": "dobradica-sd-suprema-2-vias",
+   "name": "Dobradiça SD Suprema 2 vias",
+   "code": null,
+   "category": "acessorios-para-esquadrias",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/dobradica-sd-suprema-2-vias.webp",
+   "is_new": false
+  },
+  {
+   "slug": "fecho-concha-cego",
+   "name": "Fecho concha cego",
+   "code": null,
+   "category": "acessorios-para-esquadrias",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/fecho-concha-cego.webp",
+   "is_new": false
+  },
+  {
+   "slug": "fecho-concha-com-gatilho",
+   "name": "Fecho concha com gatilho",
+   "code": null,
+   "category": "acessorios-para-esquadrias",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/fecho-concha-com-gatilho.webp",
+   "is_new": false
+  },
+  {
+   "slug": "ferrolho",
+   "name": "Ferrolho",
+   "code": null,
+   "category": "acessorios-para-esquadrias",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Medidas",
+     "value": "1 1/2 · 2 · 3"
+    }
+   ],
+   "image": "/catalogo/ferrolho.webp",
+   "is_new": false
+  },
+  {
+   "slug": "ferrolho-para-buzios-20-cm",
+   "name": "Ferrolho para Búzios 20 cm",
+   "code": null,
+   "category": "acessorios-para-esquadrias",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/ferrolho-para-buzios-20-cm.webp",
+   "is_new": false
+  },
+  {
+   "slug": "guia-2-roletes-para-buzios",
+   "name": "Guia 2 roletes para Búzios",
+   "code": null,
+   "category": "acessorios-para-esquadrias",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/guia-2-roletes-para-buzios.webp",
+   "is_new": false
+  },
+  {
+   "slug": "guia-deslizante-linha-suprema",
+   "name": "Guia deslizante linha Suprema",
+   "code": null,
+   "category": "acessorios-para-esquadrias",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/guia-deslizante-linha-suprema.webp",
+   "is_new": false
+  },
+  {
+   "slug": "guia-superior-para-buzios",
+   "name": "Guia superior para Búzios",
+   "code": null,
+   "category": "acessorios-para-esquadrias",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/guia-superior-para-buzios.webp",
+   "is_new": false
+  },
+  {
+   "slug": "roldana-439-dupla-com-rolamento-e-regulagem-para-linha-suprema",
+   "name": "Roldana 439 dupla com rolamento e regulagem para linha Suprema",
+   "code": null,
+   "category": "acessorios-para-esquadrias",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/roldana-439-dupla-com-rolamento-e-regulagem-para-linha-suprema.webp",
+   "is_new": false
+  },
+  {
+   "slug": "roldana-440-simples-com-rolamento-e-regulagem-para-linha-suprema",
+   "name": "Roldana 440 simples com rolamento e regulagem para linha Suprema",
+   "code": null,
+   "category": "acessorios-para-esquadrias",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/roldana-440-simples-com-rolamento-e-regulagem-para-linha-suprema.webp",
+   "is_new": false
+  },
+  {
+   "slug": "roldana-buzios-50-mm-meia-cana-nylon-natural",
+   "name": "Roldana Búzios 50 mm meia-cana nylon natural",
+   "code": null,
+   "category": "acessorios-para-esquadrias",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/roldana-buzios-50-mm-meia-cana-nylon-natural.webp",
+   "is_new": false
+  },
+  {
+   "slug": "suporte-corrimao-reto",
+   "name": "Suporte corrimão reto",
+   "code": null,
+   "category": "acessorios-para-esquadrias",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/suporte-corrimao-reto.webp",
+   "is_new": false
+  },
+  {
+   "slug": "tancreta-nylon-sem-bico",
+   "name": "Tancreta nylon sem bico",
+   "code": null,
+   "category": "acessorios-para-esquadrias",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/tancreta-nylon-sem-bico.webp",
+   "is_new": false
+  },
+  {
+   "slug": "tancreta-zamac",
+   "name": "Tancreta zamac",
+   "code": null,
+   "category": "acessorios-para-esquadrias",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/tancreta-zamac.webp",
+   "is_new": false
+  },
+  {
+   "slug": "tinta-spray-350-ml",
+   "name": "Tinta spray 350 ml",
+   "code": null,
+   "category": "acessorios-para-esquadrias",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Acabamento",
+     "value": "Brilhante · Fosco"
+    }
+   ],
+   "image": "/catalogo/tinta-spray-350-ml.webp",
+   "is_new": false
+  },
+  {
+   "slug": "batente-central-para-janela-bipartido-4-folhas",
+   "name": "Batente central para janela bipartido 4 folhas",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/batente-central-para-janela-bipartido-4-folhas.webp",
+   "is_new": false
+  },
+  {
+   "slug": "batente-superior",
+   "name": "Batente superior",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/batente-superior.webp",
+   "is_new": false
+  },
+  {
+   "slug": "bisnaga-de-silicone",
+   "name": "Bisnaga de silicone",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/bisnaga-de-silicone.webp",
+   "is_new": false
+  },
+  {
+   "slug": "canopla",
+   "name": "Canopla",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Medidas",
+     "value": "25 x 50 · 38 x 38 · 38 x 51 · 50 x 50"
+    }
+   ],
+   "image": "/catalogo/canopla.webp",
+   "is_new": false
+  },
+  {
+   "slug": "chave-de-regulagem-para-roldana-excentrica",
+   "name": "Chave de regulagem para roldana excêntrica",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/chave-de-regulagem-para-roldana-excentrica.webp",
+   "is_new": false
+  },
+  {
+   "slug": "conjunto-acessorios-maxmar-com-descanso",
+   "name": "Conjunto acessórios Maxmar com descanso",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [
+    "Branco"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/conjunto-acessorios-maxmar-com-descanso.webp",
+   "is_new": false
+  },
+  {
+   "slug": "cunha-de-regulagem-box-grande-15-mm",
+   "name": "Cunha de regulagem box grande 15 mm",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/cunha-de-regulagem-box-grande-15-mm.webp",
+   "is_new": false
+  },
+  {
+   "slug": "dobradica-para-rack-com-ima",
+   "name": "Dobradiça para rack com imã",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [
+    "Aço polido"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/dobradica-para-rack-com-ima.webp",
+   "is_new": false
+  },
+  {
+   "slug": "fechadura-para-vitrine",
+   "name": "Fechadura para vitrine",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/fechadura-para-vitrine.webp",
+   "is_new": false
+  },
+  {
+   "slug": "fenda",
+   "name": "Fenda",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Medidas",
+     "value": "04 mm · 06 mm · 08 mm · 10 mm"
+    }
+   ],
+   "image": "/catalogo/fenda.webp",
+   "is_new": false
+  },
+  {
+   "slug": "gota-de-silicone",
+   "name": "Gota de silicone",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Medidas",
+     "value": "12 x 2,5 mm · 8 x 1,00 mm"
+    }
+   ],
+   "image": "/catalogo/gota-de-silicone.webp",
+   "is_new": false
+  },
+  {
+   "slug": "guia-universal",
+   "name": "Guia universal",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/guia-universal.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-acessorios-c1",
+   "name": "Kit acessórios C1",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/kit-acessorios-c1.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-acessorios-f1",
+   "name": "Kit acessórios F1",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/kit-acessorios-f1.webp",
+   "is_new": false
+  },
+  {
+   "slug": "kit-acessorios-para-pia",
+   "name": "Kit acessórios para pia",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/kit-acessorios-para-pia.webp",
+   "is_new": false
+  },
+  {
+   "slug": "parafuso-frances-abs",
+   "name": "Parafuso francês ABS",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/parafuso-frances-abs.webp",
+   "is_new": false
+  },
+  {
+   "slug": "parafuso-frances-metal",
+   "name": "Parafuso francês metal",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [
+    "Cromado"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/parafuso-frances-metal.webp",
+   "is_new": false
+  },
+  {
+   "slug": "perfil-cadeirinha-siliconado-com-2-0-metros-08-10-mm",
+   "name": "Perfil cadeirinha siliconado com 2,0 metros 08/10 mm",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/perfil-cadeirinha-siliconado-com-2-0-metros-08-10-mm.webp",
+   "is_new": false
+  },
+  {
+   "slug": "prolongador",
+   "name": "Prolongador",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Medidas",
+     "value": "25 x 25 · 25 x 50 · 25 x 100"
+    }
+   ],
+   "image": "/catalogo/prolongador.webp",
+   "is_new": false
+  },
+  {
+   "slug": "roldana-alongada-excentrica",
+   "name": "Roldana alongada excêntrica",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/roldana-alongada-excentrica.webp",
+   "is_new": false
+  },
+  {
+   "slug": "roldana-compensatoria",
+   "name": "Roldana compensatória",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/roldana-compensatoria.webp",
+   "is_new": false
+  },
+  {
+   "slug": "roldana-concava-para-blindex",
+   "name": "Roldana côncava para Blindex",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/roldana-concava-para-blindex.webp",
+   "is_new": false
+  },
+  {
+   "slug": "roldana-dupla",
+   "name": "Roldana dupla",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/roldana-dupla.webp",
+   "is_new": false
+  },
+  {
+   "slug": "roldana-excentrica-latonada-7-8",
+   "name": "Roldana excêntrica latonada 7/8",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/roldana-excentrica-latonada-7-8.webp",
+   "is_new": false
+  },
+  {
+   "slug": "roldana-grapa-concava-1122-dupla",
+   "name": "Roldana grapa côncava 1122 dupla",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/roldana-grapa-concava-1122-dupla.webp",
+   "is_new": false
+  },
+  {
+   "slug": "roldana-grapa-concava-1122-mini-simples",
+   "name": "Roldana grapa côncava 1122 mini simples",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/roldana-grapa-concava-1122-mini-simples.webp",
+   "is_new": false
+  },
+  {
+   "slug": "roldana-simples-para-temperado",
+   "name": "Roldana simples para temperado",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/roldana-simples-para-temperado.webp",
+   "is_new": false
+  },
+  {
+   "slug": "sobrepor",
+   "name": "Sobrepor",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [
+    "Cromado"
+   ],
+   "description": "",
+   "specs": [],
+   "image": null,
+   "is_new": false
+  },
+  {
+   "slug": "tampa-para-corrimao-cg083",
+   "name": "Tampa para corrimão CG083",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/tampa-para-corrimao-cg083.webp",
+   "is_new": false
+  },
+  {
+   "slug": "tampa-plastica-para-tubo",
+   "name": "Tampa plástica para tubo",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto",
+    "Cinza"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Medidas",
+     "value": "1 x 1/2 · 1 x 1 · 1 1/2 x 1 1/2 · 2 x 1/2 · 2 x 1 · 2 x 2 · 3 x 1 1/2 · 4 x 2"
+    }
+   ],
+   "image": "/catalogo/tampa-plastica-para-tubo.webp",
+   "is_new": false
+  },
+  {
+   "slug": "tampa-tubular-de-corrimao",
+   "name": "Tampa tubular de corrimão",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/tampa-tubular-de-corrimao.webp",
+   "is_new": false
+  },
+  {
+   "slug": "tapa-furo",
+   "name": "Tapa furo",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Medidas",
+     "value": "3/8 - 9,525 mm · 1/2 - 12,70 mm"
+    }
+   ],
+   "image": "/catalogo/tapa-furo.webp",
+   "is_new": false
+  },
+  {
+   "slug": "ventosinha-natural-para-vidro",
+   "name": "Ventosinha natural para vidro",
+   "code": null,
+   "category": "acessorios-para-vidro",
+   "colors": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Medidas",
+     "value": "20 mm · 25 mm · 30 mm · 45 mm"
+    }
+   ],
+   "image": "/catalogo/ventosinha-natural-para-vidro.webp",
+   "is_new": false
+  },
+  {
+   "slug": "fechadura-bico-de-papagaio-porta-de-correr",
+   "name": "Fechadura bico de papagaio porta de correr",
+   "code": null,
+   "category": "fechadura-para-esquadrias",
+   "colors": [
+    "Branco",
+    "Cromado"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/fechadura-bico-de-papagaio-porta-de-correr.webp",
+   "is_new": false
+  },
+  {
+   "slug": "fechadura-bico-de-papagaio-portao-buzios",
+   "name": "Fechadura bico de papagaio portão Búzios",
+   "code": null,
+   "category": "fechadura-para-esquadrias",
+   "colors": [
+    "Branco",
+    "Cromado",
+    "Grafite"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/fechadura-bico-de-papagaio-portao-buzios.webp",
+   "is_new": false
+  },
+  {
+   "slug": "fechadura-buzios-1-2-mac-stam",
+   "name": "Fechadura Búzios 1/2 MAC STAM",
+   "code": null,
+   "category": "fechadura-para-esquadrias",
+   "colors": [
+    "Branco",
+    "Cromado"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/fechadura-buzios-1-2-mac-stam.webp",
+   "is_new": false
+  },
+  {
+   "slug": "fechadura-buzios-mac-mac-stam",
+   "name": "Fechadura Búzios MAC/MAC STAM",
+   "code": null,
+   "category": "fechadura-para-esquadrias",
+   "colors": [
+    "Branco",
+    "Cromado"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/fechadura-buzios-mac-mac-stam.webp",
+   "is_new": false
+  },
+  {
+   "slug": "fechadura-de-porta-mac-mac-stam",
+   "name": "Fechadura de porta MAC/MAC STAM",
+   "code": null,
+   "category": "fechadura-para-esquadrias",
+   "colors": [
+    "Branco",
+    "Cromado"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/fechadura-de-porta-mac-mac-stam.webp",
+   "is_new": false
+  },
+  {
+   "slug": "aplicador-de-silicone",
+   "name": "Aplicador de silicone",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/aplicador-de-silicone.webp",
+   "is_new": false
+  },
+  {
+   "slug": "aplicador-de-silicone-profissional",
+   "name": "Aplicador de silicone profissional",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/aplicador-de-silicone-profissional.webp",
+   "is_new": false
+  },
+  {
+   "slug": "arco-de-serra-starrett",
+   "name": "Arco de serra Starrett",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/arco-de-serra-starrett.webp",
+   "is_new": false
+  },
+  {
+   "slug": "broca-aco-rapido",
+   "name": "Broca aço rápido",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Medidas",
+     "value": "1/8 - 3 mm · 9/64 - 3,5 mm · 5/32 - 4 mm · 3/16 · 13/64 - 5 mm · 15/64 - 6 mm · 1/4 · 5/16 - 08 mm · 3/8 - 10 mm · 1/2"
+    }
+   ],
+   "image": "/catalogo/broca-aco-rapido.webp",
+   "is_new": false
+  },
+  {
+   "slug": "broca-para-concreto",
+   "name": "Broca para concreto",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Medidas",
+     "value": "S4 IW901 · S5 IW902 · S6 IW904 · S8 IW907 · S10 IW910 · S12 IW912"
+    }
+   ],
+   "image": "/catalogo/broca-para-concreto.webp",
+   "is_new": false
+  },
+  {
+   "slug": "bucha-cento",
+   "name": "Bucha (cento)",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Medidas",
+     "value": "S05 · S06 · S08"
+    }
+   ],
+   "image": "/catalogo/bucha-cento.webp",
+   "is_new": false
+  },
+  {
+   "slug": "chumbador-com-calco-trava",
+   "name": "Chumbador com calço trava",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/chumbador-com-calco-trava.webp",
+   "is_new": false
+  },
+  {
+   "slug": "chumbador-parabolt-inox-1-4-x-3",
+   "name": "Chumbador parabolt inox 1/4 × 3\"",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/chumbador-parabolt-inox-1-4-x-3.webp",
+   "is_new": false
+  },
+  {
+   "slug": "diamante-cortador-de-combate",
+   "name": "Diamante cortador de combate",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/diamante-cortador-de-combate.webp",
+   "is_new": false
+  },
+  {
+   "slug": "diamante-cortador-de-vidro-toyo-tc-90",
+   "name": "Diamante cortador de vidro Toyo TC-90",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/diamante-cortador-de-vidro-toyo-tc-90.webp",
+   "is_new": false
+  },
+  {
+   "slug": "diamante-cortador-galaxy",
+   "name": "Diamante cortador Galaxy",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/diamante-cortador-galaxy.webp",
+   "is_new": false
+  },
+  {
+   "slug": "escala-metro-10-dobras-hultafors-2-m",
+   "name": "Escala metro 10 dobras - Hultafors 2 m",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/escala-metro-10-dobras-hultafors-2-m.webp",
+   "is_new": false
+  },
+  {
+   "slug": "escovinha",
+   "name": "Escovinha",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [
+    "Branco",
+    "Preto",
+    "Cinza"
+   ],
+   "description": "",
+   "specs": [
+    {
+     "label": "Medidas",
+     "value": "5 x 5 · 5 x 7"
+    }
+   ],
+   "image": "/catalogo/escovinha.webp",
+   "is_new": false
+  },
+  {
+   "slug": "espuma-expansiva-320-g",
+   "name": "Espuma expansiva 320 g",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "Espuma expansiva de poliuretano utilizada em trabalhos de fixação, vedação, isolamento térmico e preenchimento de frestas, juntas e espaços vazios. Indicada para montagem de batentes de portas, janelas, painéis, isolantes térmicos e acústicos, instalações de aparelhos de ar-condicionado e reparos de trincas.",
+   "specs": [
+    {
+     "label": "Vantagens",
+     "value": "não cede à pressão e não encolhe; resistente a solventes e derivados de petróleo. Após curada, resiste a temperaturas de -30 °C a 100 °C"
+    },
+    {
+     "label": "Composição",
+     "value": "isocianato, poliol e gases propelentes"
+    }
+   ],
+   "image": "/catalogo/espuma-expansiva-320-g.webp",
+   "is_new": false
+  },
+  {
+   "slug": "fita-dupla-face-19-mm-x-2-m",
+   "name": "Fita dupla face 19 mm × 2 m",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/fita-dupla-face-19-mm-x-2-m.webp",
+   "is_new": false
+  },
+  {
+   "slug": "fita-dupla-face-vhb-3-m",
+   "name": "Fita dupla face VHB 3 m",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Medidas",
+     "value": "12 mm x 20 m · 19 mm x 20 m"
+    }
+   ],
+   "image": "/catalogo/fita-dupla-face-vhb-3-m.webp",
+   "is_new": false
+  },
+  {
+   "slug": "fixa-tudo-400-g",
+   "name": "Fixa tudo 400 g",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [
+    "Branco"
+   ],
+   "description": "Adesivo selante de alto desempenho para colagens em geral: cerâmica, porcelana, madeira, concreto, vidro, mármore, metais e muito mais. Não deve ser aplicado em juntas.",
+   "specs": [
+    {
+     "label": "Vantagens",
+     "value": "agarre imediato, alto poder de aderência, adere em diferentes superfícies, não provoca manchas, pode ser lavado e não forma fungos"
+    },
+    {
+     "label": "Composição",
+     "value": "pré-polímero híbrido, cargas minerais, vinilsilano, organossilano"
+    }
+   ],
+   "image": "/catalogo/fixa-tudo-400-g.webp",
+   "is_new": false
+  },
+  {
+   "slug": "pack-de-guarnicao-incolor-resina-metro-ideia-glass",
+   "name": "Pack de guarnição incolor resina metro - Ideia Glass",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/pack-de-guarnicao-incolor-resina-metro-ideia-glass.webp",
+   "is_new": false
+  },
+  {
+   "slug": "parafuso-inox-phl-cento",
+   "name": "Parafuso inox PHL (cento)",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Medidas",
+     "value": "4,2 x 38 · 4,8 x 50"
+    }
+   ],
+   "image": "/catalogo/parafuso-inox-phl-cento.webp",
+   "is_new": false
+  },
+  {
+   "slug": "parafuso-para-puxador-madeira-par",
+   "name": "Parafuso para puxador madeira - par",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/parafuso-para-puxador-madeira-par.webp",
+   "is_new": false
+  },
+  {
+   "slug": "parafuso-phl-cento",
+   "name": "Parafuso PHL (cento)",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Medidas",
+     "value": "4,2 x 25 · 4,2 x 38 · 4,8 x 50 · 4,8 x 65"
+    }
+   ],
+   "image": "/catalogo/parafuso-phl-cento.webp",
+   "is_new": false
+  },
+  {
+   "slug": "rebitador-manual-alicate",
+   "name": "Rebitador manual alicate",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/rebitador-manual-alicate.webp",
+   "is_new": false
+  },
+  {
+   "slug": "rebite-cento",
+   "name": "Rebite (cento)",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [
+    "Branco",
+    "Fosco",
+    "Preto"
+   ],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/rebite-cento.webp",
+   "is_new": false
+  },
+  {
+   "slug": "serra-irwin",
+   "name": "Serra Irwin",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/serra-irwin.webp",
+   "is_new": false
+  },
+  {
+   "slug": "silicone-acetico-multiuso-230-gr",
+   "name": "Silicone acético multiuso 230 gr",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [
+    "Incolor",
+    "Preto",
+    "Branco"
+   ],
+   "description": "Adesivo à base de polímero de silicone, monocomponente, de fácil uso, boa elasticidade, cura acética, antifungo. Vulcaniza em temperatura ambiente formando uma película entre 5 e 15 minutos e seca 3 mm a cada 24 horas. Indicado para vedar superfícies vitrificadas, alumínio, vidros comuns e temperados, azulejo e louças sanitárias.",
+   "specs": [
+    {
+     "label": "Vantagens",
+     "value": "pode ser aplicado externa e internamente; possui resistência UV e contém fungicida"
+    },
+    {
+     "label": "Composição",
+     "value": "adesivo selante à base de polímero de silicone"
+    }
+   ],
+   "image": "/catalogo/silicone-acetico-multiuso-230-gr.webp",
+   "is_new": false
+  },
+  {
+   "slug": "silicone-acetico-incolor-uso-profissional-240-g",
+   "name": "Silicone acético incolor uso profissional 240 g",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "Silicone acético de uso profissional, indicado para vedação de lacunas em cerâmicas sanitárias e de cozinha, box de vidro e acrílico em banheiros, portas e janelas de alumínio. Pode ser aplicado em áreas externas e internas, pois possu i proteção UV.",
+   "specs": [
+    {
+     "label": "Vantagens",
+     "value": "pode ser aplicado em áreas externas e internas; possui proteção UV e contém fungicida"
+    },
+    {
+     "label": "Composição",
+     "value": "adesivo à base de polímero de silicone"
+    }
+   ],
+   "image": "/catalogo/silicone-acetico-incolor-uso-profissional-240-g.webp",
+   "is_new": false
+  },
+  {
+   "slug": "silicone-pu40-380-g",
+   "name": "Silicone PU40 380 g",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [
+    "Branco",
+    "Preto"
+   ],
+   "description": "Adesivo selante de poliuretano modificado com silanos, indicado para as mais diversas aplicações de vedações, preenchimentos e reparos na construção civil. Adere a diferentes superfícies, tais como: vidro, concreto, madeira, metal, fibra, cerâmica, alguns tipos de plásticos, borrachas e muito mais. Possui alta resistência às intempéries e excelente proteção aos raios UV. Pode ser aplicado em áreas externas e internas. Após curado, resiste a temperaturas entre -20 °C e +90 °C.",
+   "specs": [
+    {
+     "label": "Vantagens",
+     "value": "não escorre quando aplicado na vertical, resistência ao choque térmico e aceita pintura"
+    },
+    {
+     "label": "Composição",
+     "value": "polímero híbrido; cargas minerais; aminosilano; organosilano; aditivos"
+    }
+   ],
+   "image": "/catalogo/silicone-pu40-380-g.webp",
+   "is_new": false
+  },
+  {
+   "slug": "trena-a-laser-vonder",
+   "name": "Trena A laser Vonder",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Medidas",
+     "value": "20 m · 50 m"
+    }
+   ],
+   "image": "/catalogo/trena-a-laser-vonder.webp",
+   "is_new": false
+  },
+  {
+   "slug": "trena-de-aco-vonder",
+   "name": "Trena de aço Vonder",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Medidas",
+     "value": "5 m x 19 mm · 7,5 m x 25 mm"
+    }
+   ],
+   "image": "/catalogo/trena-de-aco-vonder.webp",
+   "is_new": false
+  },
+  {
+   "slug": "ventosa-dupla-laranja-azul",
+   "name": "Ventosa dupla laranja/azul",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/ventosa-dupla-laranja-azul.webp",
+   "is_new": false
+  },
+  {
+   "slug": "ventosa-tripla-laranja-azul",
+   "name": "Ventosa tripla laranja/azul",
+   "code": null,
+   "category": "ferramentas-vedacao-e-fixacao",
+   "colors": [],
+   "description": "",
+   "specs": [],
+   "image": "/catalogo/ventosa-tripla-laranja-azul.webp",
+   "is_new": false
+  }
+ ]
+}

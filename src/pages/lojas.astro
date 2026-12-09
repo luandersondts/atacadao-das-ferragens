@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import StoreCard from '../components/StoreCard.astro';
+import Icon from '../components/Icon.astro';
+import { getSettings, listStores } from '../lib/db';
+import { mapsLink } from '../lib/site';
+
+const [stores, settings] = await Promise.all([listStores(), getSettings()]);
+const site = Astro.site ?? new URL(Astro.url.origin);
+const jsonLd = stores.map((s) => ({
+  '@context': 'https://schema.org',
+  '@type': 'HardwareStore',
+  name: `${settings.company_name} — ${s.name}`,
+  url: new URL(`/lojas#${s.slug}`, site).href,
+  telephone: s.phone || undefined,
+  email: s.email || undefined,
+  hasMap: mapsLink(s) ?? undefined,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: s.address || undefined,
+    addressLocality: s.city,
+    addressRegion: s.state,
+    postalCode: s.postal_code || undefined,
+    addressCountry: 'BR',
+  },
+}));
+---
+
+<BaseLayout
+  title="Nossas unidades"
+  description={`Endereços, telefones e horários das ${stores.length} unidades do Atacadão das Ferragens na Bahia: ${stores.map((s) => s.name).join(', ')}.`}
+  jsonLd={jsonLd}
+>
+  <PageHero
+    title="Nossas unidades"
+    eyebrow="Atendimento na Bahia"
+    lead="Escolha a unidade mais próxima para comprar, retirar seu pedido ou tirar dúvidas sobre perfis, vidros e ferragens."
+    crumbs={[{ label: 'Início', href: '/' }, { label: 'Unidades' }]}
+  />
+  <section class="section section--tight">
+    <div class="container">
+      <ul role="list" class="stores">
+        {
+          stores.map((s, i) => (
+            <li>
+              <StoreCard store={s} index={i} detailed />
+            </li>
+          ))
+        }
+      </ul>
+      <div class="help">
+        <Icon name="message" size={22} />
+        <p>Não sabe qual unidade atende melhor a sua região? <a href="/contato">Envie uma mensagem</a> e indicamos a unidade mais próxima.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .stores {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 760px) {
+    .stores {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+  }
+  .help {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+    margin-top: 2rem;
+    padding: 1rem 1.2rem;
+    border-radius: var(--radius);
+    background: var(--c-brand-tint);
+    color: var(--c-brand-800);
+  }
+  .help :global(svg) {
+    flex: none;
+  }
+  .help a {
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,606 @@
+/* ==========================================================================
+   Sistema de transições inspirado em esquadrias
+   - Abertura: portas de vidro de correr (primeira página da sessão)
+   - Troca de página: a nova página abre do centro para as laterais, como duas folhas de correr
+   - Indicador de carregamento: quatro perfis de alumínio que se encaixam formando um quadro
+   Tudo respeita "reduzir movimento".
+   ========================================================================== */
+
+:root {
+  --alu: linear-gradient(90deg, #8b928e 0%, #e8ebe9 22%, #bfc4c1 48%, #f5f7f6 70%, #a3aaa6 100%);
+  --alu-h: linear-gradient(180deg, #f4f6f5 0%, #c9cecb 38%, #949b97 72%, #6c736f 100%);
+  --inox: linear-gradient(90deg, #6f7673 0%, #f8f9f9 38%, #b8bebb 64%, #eef0ef 82%, #8d9490 100%);
+  --mech: cubic-bezier(0.62, 0, 0.18, 1);
+}
+
+/* --------------------------------------------------------------------------
+   1. Abertura — portas de vidro
+   -------------------------------------------------------------------------- */
+.doors {
+  display: none;
+}
+html.af-intro .doors {
+  --open: 1.15s;
+  --delay: 0.42s;
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  pointer-events: none;
+  animation: doors-done 0s calc(var(--delay) + var(--open) + 0.25s) forwards;
+}
+@keyframes doors-done {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* sombra do ambiente: a página atrás das portas clareia conforme elas abrem */
+.doors__shade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 45%, rgba(3, 22, 13, 0.35), rgba(1, 8, 5, 0.82));
+  animation: doors-fade calc(var(--open) * 0.9) var(--delay) ease-out both;
+}
+@keyframes doors-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+.doors__leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  will-change: transform;
+}
+/* quadro de alumínio da folha (montante central mais largo) */
+.doors__leaf::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-style: solid;
+  border-color: transparent;
+  border-image: var(--alu) 1;
+  pointer-events: none;
+}
+.doors__leaf--l::before {
+  border-width: 30px 22px 24px 16px;
+}
+.doors__leaf--r::before {
+  border-width: 30px 16px 24px 22px;
+}
+.doors__leaf--l {
+  left: 0;
+  --in: 1;
+  animation: leaf-l var(--open) var(--delay) both;
+}
+.doors__leaf--r {
+  right: 0;
+  --in: -1;
+  animation: leaf-r var(--open) var(--delay) both;
+}
+/* 1º a trava cede (as folhas encostam 4 px), 2º correm no trilho até sair de cena */
+@keyframes leaf-l {
+  0% {
+    transform: translateX(0);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    animation-timing-function: ease-in-out;
+  }
+  12% {
+    transform: translateX(4px);
+    animation-timing-function: var(--mech);
+  }
+  100% {
+    transform: translateX(-104%);
+    box-shadow: 30px 0 60px rgba(0, 0, 0, 0.55);
+  }
+}
+@keyframes leaf-r {
+  0% {
+    transform: translateX(0);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    animation-timing-function: ease-in-out;
+  }
+  12% {
+    transform: translateX(-4px);
+    animation-timing-function: var(--mech);
+  }
+  100% {
+    transform: translateX(104%);
+    box-shadow: -30px 0 60px rgba(0, 0, 0, 0.55);
+  }
+}
+
+/* vidro: transparência verde, leve refração (desfoque + canelado) e borda lapidada */
+.doors__glass,
+.doors__sheen {
+  position: absolute;
+  top: 30px;
+  bottom: 24px;
+}
+.doors__leaf--l :is(.doors__glass, .doors__sheen) {
+  left: 16px;
+  right: 22px;
+}
+.doors__leaf--r :is(.doors__glass, .doors__sheen) {
+  left: 22px;
+  right: 16px;
+}
+.doors__glass {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, rgba(150, 205, 172, 0.16), rgba(40, 96, 64, 0.3));
+  -webkit-backdrop-filter: blur(9px) saturate(1.5) brightness(0.95);
+  backdrop-filter: blur(9px) saturate(1.5) brightness(0.95);
+  box-shadow:
+    inset 0 0 0 1px rgba(214, 245, 226, 0.35),
+    inset 0 0 0 4px rgba(40, 110, 72, 0.25),
+    inset 0 0 50px rgba(0, 40, 20, 0.35);
+}
+/* reflexo: varre o vidro enquanto a folha corre */
+.doors__sheen {
+  background: linear-gradient(104deg, transparent 32%, rgba(255, 255, 255, 0.26) 42%, rgba(255, 255, 255, 0.06) 47%, transparent 58%);
+  background-size: 260% 100%;
+  animation: doors-sheen calc(var(--open) + 0.3s) calc(var(--delay) - 0.3s) ease-in-out both;
+}
+.doors__leaf--r .doors__sheen {
+  animation-direction: reverse;
+}
+@keyframes doors-sheen {
+  from {
+    background-position: 110% 0;
+  }
+  to {
+    background-position: -30% 0;
+  }
+}
+
+/* faixa jateada com a marca, na altura dos olhos */
+.doors__band {
+  position: absolute;
+  top: 34%;
+  height: clamp(44px, 7vh, 64px);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding-inline: 1.4rem;
+  font-family: var(--font-brand);
+  font-weight: 600;
+  font-size: clamp(0.8rem, 1.6vw, 1.15rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.62);
+  background: rgba(235, 245, 239, 0.12);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border-block: 1px solid rgba(255, 255, 255, 0.14);
+}
+.doors__band svg {
+  width: 1.9em;
+  height: 1.9em;
+  flex: none;
+}
+.doors__leaf--l .doors__band {
+  left: 16px;
+  right: 22px;
+  justify-content: flex-end;
+}
+.doors__leaf--r .doors__band {
+  left: 22px;
+  right: 16px;
+}
+
+/* puxador de inox (barra com dois pontos de fixação) junto ao montante central */
+.doors__handle {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: clamp(160px, 32vh, 320px);
+  border-radius: 6px;
+  background: var(--inox);
+  box-shadow: calc(var(--in) * 7px) 10px 16px rgba(0, 0, 0, 0.38);
+}
+.doors__leaf--l .doors__handle {
+  right: 52px;
+}
+.doors__leaf--r .doors__handle {
+  left: 52px;
+}
+.doors__handle i {
+  position: absolute;
+  left: 50%;
+  width: 22px;
+  height: 10px;
+  margin-left: -11px;
+  border-radius: 3px;
+  background: var(--alu-h);
+  z-index: -1;
+}
+.doors__handle i:first-child {
+  top: 9%;
+}
+.doors__handle i:last-child {
+  bottom: 9%;
+}
+
+/* roldanas sob o trilho superior: giram enquanto a folha corre */
+.doors__roller {
+  position: absolute;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #2b302e 0 22%, transparent 24%),
+    repeating-conic-gradient(#f2f4f3 0 20deg, #8e9592 20deg 45deg);
+  box-shadow: 0 0 0 2px #59605c;
+  animation: doors-roll var(--open) var(--delay) var(--mech) both;
+}
+.doors__roller--a {
+  left: 16%;
+}
+.doors__roller--b {
+  right: 16%;
+}
+@keyframes doors-roll {
+  to {
+    transform: rotate(calc(var(--in) * -720deg));
+  }
+}
+
+/* trilhos superior e inferior */
+.doors__rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: var(--alu-h);
+  animation: doors-rail 0.3s calc(var(--delay) + var(--open) - 0.15s) ease-in both;
+}
+.doors__rail--top {
+  top: 0;
+  height: 20px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 8px 18px rgba(0, 0, 0, 0.45);
+  --out: -100%;
+}
+.doors__rail--bottom {
+  bottom: 0;
+  height: 14px;
+  background:
+    linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.45) 40% 58%, transparent 58%),
+    var(--alu-h);
+  box-shadow: 0 -6px 16px rgba(0, 0, 0, 0.35);
+  --out: 100%;
+}
+@keyframes doors-rail {
+  to {
+    opacity: 0;
+    transform: translateY(var(--out));
+  }
+}
+
+/* luz que escapa pela junta central no instante em que a trava cede */
+.doors__seam {
+  position: absolute;
+  top: 20px;
+  bottom: 14px;
+  left: 50%;
+  width: 3px;
+  margin-left: -1.5px;
+  background: linear-gradient(180deg, transparent, rgba(220, 255, 235, 0.95) 30%, rgba(220, 255, 235, 0.95) 70%, transparent);
+  filter: blur(1px);
+  opacity: 0;
+  animation: doors-seam 0.7s calc(var(--delay) - 0.1s) ease-out both;
+}
+@keyframes doors-seam {
+  30% {
+    opacity: 0.85;
+    transform: scaleX(2);
+  }
+  to {
+    opacity: 0;
+    transform: scaleX(10);
+  }
+}
+
+@media (max-width: 640px) {
+  .doors__band {
+    padding-inline: 0.8rem;
+    letter-spacing: 0.14em;
+    gap: 0.5rem;
+  }
+  .doors__leaf--l .doors__handle {
+    right: 34px;
+  }
+  .doors__leaf--r .doors__handle {
+    left: 34px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Troca de página — duas folhas de correr se abrindo
+   (View Transitions entre documentos; navegadores sem suporte trocam de página normalmente)
+   -------------------------------------------------------------------------- */
+@view-transition {
+  navigation: auto;
+}
+.site-header {
+  view-transition-name: site-header;
+}
+.wa-fab {
+  view-transition-name: wa-fab;
+}
+::view-transition-group(site-header),
+::view-transition-group(wa-fab) {
+  animation-duration: 0s;
+}
+::view-transition-old(site-header),
+::view-transition-old(wa-fab) {
+  display: none;
+}
+::view-transition-new(site-header),
+::view-transition-new(wa-fab) {
+  animation: none;
+}
+::view-transition-old(root) {
+  animation: vt-old 0.5s var(--mech) both;
+}
+::view-transition-new(root) {
+  animation: vt-new 0.5s var(--mech) both;
+}
+@keyframes vt-old {
+  to {
+    filter: brightness(0.5) saturate(0.8);
+    transform: scale(0.985);
+  }
+}
+@keyframes vt-new {
+  from {
+    clip-path: inset(0 50% 0 50%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* perfis de alumínio que acompanham as bordas da abertura (adicionados só durante a transição) */
+.vt-stile {
+  display: none;
+}
+html.is-vt .vt-stile {
+  display: block;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  z-index: 400;
+  pointer-events: none;
+  background: var(--alu);
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.5);
+}
+html.is-vt .vt-stile--l {
+  left: -10px;
+  view-transition-name: vt-stile-l;
+}
+html.is-vt .vt-stile--r {
+  right: -10px;
+  view-transition-name: vt-stile-r;
+}
+::view-transition-new(vt-stile-l) {
+  animation: vt-stile-l 0.5s var(--mech) both;
+}
+::view-transition-new(vt-stile-r) {
+  animation: vt-stile-r 0.5s var(--mech) both;
+}
+::view-transition-group(vt-stile-l),
+::view-transition-group(vt-stile-r) {
+  animation: none;
+}
+@keyframes vt-stile-l {
+  from {
+    transform: translateX(50vw);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes vt-stile-r {
+  from {
+    transform: translateX(-50vw);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Indicador de carregamento — perfis que se encaixam
+   -------------------------------------------------------------------------- */
+.af-loader {
+  --s: 34px;
+  --t: 4px;
+  position: relative;
+  display: inline-block;
+  width: var(--s);
+  height: var(--s);
+  flex: none;
+  animation: loader-snap 1.6s var(--mech) infinite;
+}
+.af-loader i {
+  position: absolute;
+  background: var(--alu-h);
+  animation: 1.6s var(--mech) infinite both;
+}
+/* cortes a 45° nas pontas, como num quadro de esquadria */
+.af-loader i:nth-child(1) {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--t);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--t)) 100%, var(--t) 100%);
+  animation-name: loader-top;
+}
+.af-loader i:nth-child(2) {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--t);
+  background: var(--alu);
+  clip-path: polygon(0 var(--t), 100% 0, 100% 100%, 0 calc(100% - var(--t)));
+  animation-name: loader-right;
+  animation-delay: 0.1s;
+}
+.af-loader i:nth-child(3) {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--t);
+  clip-path: polygon(var(--t) 0, calc(100% - var(--t)) 0, 100% 100%, 0 100%);
+  animation-name: loader-bottom;
+  animation-delay: 0.2s;
+}
+.af-loader i:nth-child(4) {
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--t);
+  background: var(--alu);
+  clip-path: polygon(0 0, 100% var(--t), 100% calc(100% - var(--t)), 0 100%);
+  animation-name: loader-left;
+  animation-delay: 0.3s;
+}
+@keyframes loader-top {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translateY(-140%);
+  }
+  30%,
+  78% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes loader-right {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translateX(140%);
+  }
+  30%,
+  78% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes loader-bottom {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translateY(140%);
+  }
+  30%,
+  78% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes loader-left {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translateX(-140%);
+  }
+  30%,
+  78% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+/* o "clique" do encaixe: o quadro fecha e dá um leve tranco */
+@keyframes loader-snap {
+  0%,
+  44% {
+    transform: none;
+  }
+  50% {
+    transform: scale(0.92);
+  }
+  58%,
+  100% {
+    transform: none;
+  }
+}
+
+/* aviso de carregamento numa troca de página lenta */
+.nav-loader {
+  position: fixed;
+  left: 50%;
+  bottom: 1.4rem;
+  z-index: 250;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem 0.6rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(13, 18, 16, 0.78);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, 140%);
+  opacity: 0;
+  transition:
+    transform 0.4s var(--mech),
+    opacity 0.25s;
+  pointer-events: none;
+}
+.nav-loader .af-loader {
+  --s: 22px;
+  --t: 3px;
+}
+.nav-loader[data-on] {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Movimento reduzido: sem abertura, sem animação de troca, carregador estático
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .doors,
+  html.af-intro .doors {
+    display: none !important;
+  }
+  @view-transition {
+    navigation: none;
+  }
+  .af-loader,
+  .af-loader i {
+    animation: none !important;
+    opacity: 1;
+  }
+}

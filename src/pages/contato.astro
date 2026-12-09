@@ -1,0 +1,295 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { env } from 'cloudflare:workers';
+import { getProductBySlug, getSettings, listStores } from '../lib/db';
+import { storesWithWhatsapp, thumbUrl } from '../lib/site';
+import { SUBJECT_LABELS } from '../lib/validation';
+
+const sp = Astro.url.searchParams;
+const [stores, settings, product] = await Promise.all([
+  listStores(),
+  getSettings(),
+  sp.get('produto') ? getProductBySlug(sp.get('produto')!.slice(0, 120)) : Promise.resolve(null),
+]);
+const waStores = storesWithWhatsapp(stores);
+
+const sent = sp.get('enviado') === '1';
+const serverError = sp.get('erro');
+const subject = Object.hasOwn(SUBJECT_LABELS, sp.get('assunto') ?? '') ? sp.get('assunto')! : product ? 'disponibilidade' : 'orcamento';
+const preselectedStore = Number(sp.get('loja')) || '';
+const color = (sp.get('cor') ?? '').slice(0, 40);
+const initialMessage = product
+  ? `Olá! Gostaria de consultar a disponibilidade de: ${product.name}${product.code ? ` (cód. ${product.code})` : ''}${color ? `, cor ${color}` : ''}.`
+  : (sp.get('mensagem') ?? '').slice(0, 2800);
+const turnstileKey = env.TURNSTILE_SITE_KEY;
+---
+
+<BaseLayout title="Fale conosco" description="Peça orçamento, consulte disponibilidade de produtos ou tire dúvidas com o Atacadão das Ferragens. Resposta por e-mail, telefone ou WhatsApp.">
+  <PageHero
+    title="Fale conosco"
+    eyebrow="Orçamentos e dúvidas"
+    lead="Envie sua lista de materiais, consulte a disponibilidade de um produto ou tire uma dúvida técnica. Respondemos pelo canal que você indicar."
+    crumbs={[{ label: 'Início', href: '/' }, { label: 'Contato' }]}
+  />
+
+  <section class="section section--tight">
+    <div class="container contact">
+      <div class="contact__form-wrap">
+        <div class="alert alert--success" role="status" tabindex="-1" data-success hidden={!sent}>
+          <Icon name="check-circle" />
+          <div>
+            <strong>Mensagem enviada!</strong> Recebemos seu contato e retornaremos em breve pelo canal informado.
+          </div>
+        </div>
+        <div class="alert alert--error" role="alert" data-form-error hidden={!serverError}>
+          <Icon name="alert" />
+          <div data-form-error-text>{serverError ?? ''}</div>
+        </div>
+
+        <form class="contact__form" action="/api/contato" method="post" novalidate data-contact-form hidden={sent}>
+          {product && <input type="hidden" name="product_id" value={product.id} />}
+          {
+            product && (
+              <div class="contact__product">
+                {product.image_url && <img src={thumbUrl(product.image_url)} alt="" width="96" height="72" />}
+                <div>
+                  <span class="muted">Produto</span>
+                  <strong>{product.name}</strong>
+                </div>
+              </div>
+            )
+          }
+
+          <div class="contact__row">
+            <div class="field">
+              <label for="f-name">Nome</label>
+              <input class="input" id="f-name" name="name" autocomplete="name" required minlength="2" maxlength="100" aria-describedby="e-name" />
+              <p class="field-error" id="e-name" data-error-for="name"></p>
+            </div>
+            <div class="field">
+              <label for="f-subject">Assunto</label>
+              <select class="select" id="f-subject" name="subject" required aria-describedby="e-subject">
+                {Object.entries(SUBJECT_LABELS).map(([value, label]) => <option value={value} selected={value === subject}>{label}</option>)}
+              </select>
+              <p class="field-error" id="e-subject" data-error-for="subject"></p>
+            </div>
+          </div>
+
+          <div class="contact__row">
+            <div class="field">
+              <label for="f-phone">Telefone / WhatsApp <span class="optional">(com DDD)</span></label>
+              <input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(71) 99999-9999" aria-describedby="e-phone" data-phone-mask />
+              <p class="field-error" id="e-phone" data-error-for="phone"></p>
+            </div>
+            <div class="field">
+              <label for="f-email">E-mail <span class="optional">(opcional se informar telefone)</span></label>
+              <input class="input" id="f-email" name="email" type="email" autocomplete="email" maxlength="160" aria-describedby="e-email" />
+              <p class="field-error" id="e-email" data-error-for="email"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-store">Loja de preferência <span class="optional">(opcional)</span></label>
+            <select class="select" id="f-store" name="store_id">
+              <option value="">Qualquer loja</option>
+              {stores.map((s) => <option value={s.id} selected={s.id === preselectedStore}>{s.name} — {s.city}</option>)}
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f-message">Mensagem</label>
+            <textarea class="textarea" id="f-message" name="message" required minlength="10" maxlength="3000" rows="6" aria-describedby="e-message h-message" placeholder="Descreva os produtos, medidas, cores e quantidades.">{initialMessage}</textarea>
+            <p class="hint" id="h-message"><span data-char-count>0</span>/3000 caracteres</p>
+            <p class="field-error" id="e-message" data-error-for="message"></p>
+          </div>
+
+          <div class="hp-field" aria-hidden="true">
+            <label for="f-website">Não preencha este campo</label>
+            <input id="f-website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <label class="checkbox">
+              <input type="checkbox" name="consent" required aria-describedby="e-consent" />
+              <span>Concordo com o uso dos meus dados para responder a esta mensagem, conforme a <a href="/politica-de-privacidade" target="_blank">política de privacidade</a>.</span>
+            </label>
+            <p class="field-error" id="e-consent" data-error-for="consent"></p>
+          </div>
+
+          {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey} data-language="pt-br"></div>}
+
+          <button class="btn contact__submit" type="submit" data-submit>
+            <span class="spinner" aria-hidden="true"></span>
+            <span data-submit-label>Enviar mensagem</span>
+            <Icon name="arrow-right" />
+          </button>
+        </form>
+
+        <button type="button" class="btn btn--ghost" data-new-message hidden={!sent}>Enviar outra mensagem</button>
+      </div>
+
+      <aside class="contact__aside" aria-label="Outros canais">
+        {
+          waStores.length > 0 && (
+            <div class="panel">
+              <h2 class="panel__title">Atendimento por WhatsApp</h2>
+              <ul role="list" class="panel__list">
+                {waStores.map((s) => (
+                  <li>
+                    <a href={`${s.wa}?text=${encodeURIComponent('Olá! Vim pelo site e gostaria de atendimento.')}`} target="_blank" rel="noopener">
+                      <Icon name="whatsapp" size={20} /> <span><strong>{s.name}</strong><small>{s.city}</small></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+        <div class="panel">
+          <h2 class="panel__title">Visite uma loja</h2>
+          <ul role="list" class="panel__list">
+            {stores.map((s) => (
+              <li>
+                <a href={`/lojas#${s.slug}`}>
+                  <Icon name="map-pin" size={20} /> <span><strong>{s.name}</strong><small>{s.neighborhood && s.neighborhood !== s.name ? `${s.neighborhood}, ` : ''}{s.city} – {s.state}</small></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {
+          (settings.contact_email || settings.instagram_url) && (
+            <div class="panel">
+              <h2 class="panel__title">Outros canais</h2>
+              <ul role="list" class="panel__list">
+                {settings.contact_email && (
+                  <li>
+                    <a href={`mailto:${settings.contact_email}`}><Icon name="mail" size={20} /> <span>{settings.contact_email}</span></a>
+                  </li>
+                )}
+                {settings.instagram_url && (
+                  <li>
+                    <a href={settings.instagram_url} target="_blank" rel="noopener"><Icon name="instagram" size={20} /> <span>Instagram</span></a>
+                  </li>
+                )}
+              </ul>
+            </div>
+          )
+        }
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+{turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+<script src="../scripts/contact-form.ts"></script>
+
+<style>
+  .contact {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 980px) {
+    .contact {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: start;
+    }
+  }
+  .contact__form-wrap {
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1.25rem, 4vw, 2rem);
+    background: #fff;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
+  }
+  .contact__form {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .contact__form[hidden] {
+    display: none;
+  }
+  .contact__row {
+    display: grid;
+    gap: 1.1rem;
+  }
+  @media (min-width: 640px) {
+    .contact__row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .contact__product {
+    display: flex;
+    gap: 0.9rem;
+    align-items: center;
+    padding: 0.7rem;
+    border-radius: var(--radius-sm);
+    background: var(--c-paper);
+    border: 1px solid var(--c-line);
+  }
+  .contact__product img {
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid var(--c-line);
+    object-fit: contain;
+  }
+  .contact__product div {
+    display: grid;
+    line-height: 1.3;
+  }
+  .contact__product span {
+    font-size: 0.8rem;
+  }
+  .contact__submit {
+    justify-self: start;
+  }
+  @media (max-width: 639px) {
+    .contact__submit {
+      justify-self: stretch;
+    }
+  }
+  .contact__aside {
+    display: grid;
+    gap: 1rem;
+  }
+  .panel {
+    padding: 1.25rem;
+    background: #fff;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+  }
+  .panel__title {
+    font-size: 1.35rem;
+    margin-bottom: 0.6rem;
+  }
+  .panel__list a {
+    display: flex;
+    gap: 0.7rem;
+    align-items: center;
+    padding: 0.55rem 0;
+    text-decoration: none;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .panel__list li:last-child a {
+    border-bottom: 0;
+  }
+  .panel__list a:hover strong,
+  .panel__list a:hover span {
+    color: var(--c-brand);
+  }
+  .panel__list :global(svg) {
+    color: var(--c-brand-600);
+    flex: none;
+  }
+  .panel__list span {
+    display: grid;
+    line-height: 1.3;
+  }
+  .panel__list small {
+    color: var(--c-muted);
+  }
+</style>

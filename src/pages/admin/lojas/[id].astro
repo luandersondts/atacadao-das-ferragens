@@ -1,0 +1,155 @@
+---
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+import Icon from '../../../components/Icon.astro';
+import { db, getStoreById } from '../../../lib/db';
+import { noticeFrom } from '../../../lib/admin';
+import { slugify } from '../../../lib/text';
+import { fieldErrors, storeSchema, str } from '../../../lib/validation';
+
+const param = Astro.params.id ?? '';
+const isNew = param === 'nova';
+const id = isNew ? null : Number(param);
+if (!isNew && (!Number.isInteger(id) || (id ?? 0) <= 0)) return new Response(null, { status: 404 });
+const store = id ? await getStoreById(id) : null;
+if (id && !store) return new Response(null, { status: 404 });
+
+const fields = ['name', 'city', 'state', 'neighborhood', 'address', 'postal_code', 'phone', 'whatsapp', 'email', 'hours', 'maps_url', 'sort_order'] as const;
+let values: Record<string, string> = Object.fromEntries(fields.map((f) => [f, String(store?.[f] ?? (f === 'state' ? 'BA' : f === 'sort_order' ? '0' : ''))]));
+let isActive = store?.is_active ?? true;
+let errors: Record<string, string> = {};
+let errorMessage: string | null = null;
+
+if (Astro.request.method === 'POST') {
+  const fd = await Astro.request.formData();
+  const action = str(fd, 'action');
+
+  if (action === 'delete' && store) {
+    await db().prepare('DELETE FROM stores WHERE id = ?').bind(store.id).run();
+    return Astro.redirect('/admin/lojas?ok=excluido', 303);
+  }
+
+  values = Object.fromEntries(fields.map((f) => [f, str(fd, f)]));
+  isActive = fd.get('is_active') === 'on';
+  const parsed = storeSchema.safeParse({ ...values, is_active: isActive });
+  if (!parsed.success) {
+    errors = fieldErrors(parsed.error);
+    errorMessage = 'Revise os campos destacados.';
+    Astro.response.status = 422;
+  } else {
+    const d = parsed.data;
+    const cols = [d.name, d.city, d.state, d.neighborhood, d.address, d.postal_code, d.phone, d.whatsapp, d.email, d.hours, d.maps_url, d.is_active ? 1 : 0, d.sort_order];
+    if (store) {
+      await db()
+        .prepare(
+          `UPDATE stores SET name = ?, city = ?, state = ?, neighborhood = ?, address = ?, postal_code = ?, phone = ?, whatsapp = ?, email = ?,
+           hours = ?, maps_url = ?, is_active = ?, sort_order = ?, updated_at = datetime('now') WHERE id = ?`,
+        )
+        .bind(...cols, store.id)
+        .run();
+      return Astro.redirect(`/admin/lojas/${store.id}?ok=salvo`, 303);
+    }
+    let slug = slugify(d.name) || 'loja';
+    const clash = await db().prepare('SELECT id FROM stores WHERE slug = ?').bind(slug).first();
+    if (clash) slug = `${slug}-${Date.now().toString(36)}`;
+    const row = await db()
+      .prepare(
+        `INSERT INTO stores (name, city, state, neighborhood, address, postal_code, phone, whatsapp, email, hours, maps_url, is_active, sort_order, slug)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`,
+      )
+      .bind(...cols, slug)
+      .first<{ id: number }>();
+    return Astro.redirect(`/admin/lojas/${row?.id}?ok=criado`, 303);
+  }
+}
+
+const field = (name: string) => ({ invalid: errors[name] ? '' : undefined, error: errors[name] ?? '' });
+---
+
+<AdminLayout title={store ? `Loja ${store.name}` : 'Nova loja'} notice={noticeFrom(Astro.url)} error={errorMessage}>
+  <Fragment slot="actions">
+    <a class="btn btn--sm btn--ghost" href="/admin/lojas"><Icon name="arrow-left" /> Lojas</a>
+    {
+      store && (
+        <form method="post" data-confirm={`Excluir a loja ${store.name}? Para apenas esconder do site, desmarque “Visível no site”.`}>
+          <input type="hidden" name="action" value="delete" />
+          <button class="btn btn--sm btn--danger" type="submit"><Icon name="trash" /> Excluir</button>
+        </form>
+      )
+    }
+  </Fragment>
+
+  <form method="post" class="card" data-busy-form novalidate>
+    <input type="hidden" name="action" value="save" />
+    <div class="form-grid form-grid--3">
+      <div class="field" data-invalid={field('name').invalid}>
+        <label for="s-name">Nome da loja</label>
+        <input class="input" id="s-name" name="name" value={values.name} required maxlength="80" />
+        <p class="field-error">{field('name').error}</p>
+      </div>
+      <div class="field" data-invalid={field('city').invalid}>
+        <label for="s-city">Cidade</label>
+        <input class="input" id="s-city" name="city" value={values.city} required maxlength="80" />
+        <p class="field-error">{field('city').error}</p>
+      </div>
+      <div class="field" data-invalid={field('state').invalid}>
+        <label for="s-state">UF</label>
+        <input class="input" id="s-state" name="state" value={values.state} required maxlength="2" />
+        <p class="field-error">{field('state').error}</p>
+      </div>
+      <div class="field span-2" data-invalid={field('address').invalid}>
+        <label for="s-address">Endereço <span class="optional">(rua, número, complemento)</span></label>
+        <input class="input" id="s-address" name="address" value={values.address} maxlength="200" autocomplete="street-address" />
+        <p class="field-error">{field('address').error}</p>
+      </div>
+      <div class="field" data-invalid={field('neighborhood').invalid}>
+        <label for="s-hood">Bairro</label>
+        <input class="input" id="s-hood" name="neighborhood" value={values.neighborhood} maxlength="80" />
+        <p class="field-error">{field('neighborhood').error}</p>
+      </div>
+      <div class="field" data-invalid={field('postal_code').invalid}>
+        <label for="s-cep">CEP</label>
+        <input class="input" id="s-cep" name="postal_code" value={values.postal_code} maxlength="9" inputmode="numeric" placeholder="00000-000" />
+        <p class="field-error">{field('postal_code').error}</p>
+      </div>
+      <div class="field" data-invalid={field('phone').invalid}>
+        <label for="s-phone">Telefone</label>
+        <input class="input" id="s-phone" name="phone" value={values.phone} maxlength="30" inputmode="tel" placeholder="(71) 3333-3333" />
+        <p class="field-error">{field('phone').error}</p>
+      </div>
+      <div class="field" data-invalid={field('whatsapp').invalid}>
+        <label for="s-wa">WhatsApp</label>
+        <input class="input" id="s-wa" name="whatsapp" value={values.whatsapp} maxlength="30" inputmode="tel" placeholder="(71) 99999-9999" />
+        <p class="hint">Ativa os botões de WhatsApp desta loja no site.</p>
+        <p class="field-error">{field('whatsapp').error}</p>
+      </div>
+      <div class="field" data-invalid={field('email').invalid}>
+        <label for="s-email">E-mail <span class="optional">(opcional)</span></label>
+        <input class="input" id="s-email" name="email" type="email" value={values.email} maxlength="160" />
+        <p class="field-error">{field('email').error}</p>
+      </div>
+      <div class="field span-2" data-invalid={field('maps_url').invalid}>
+        <label for="s-maps">Link do Google Maps <span class="optional">(opcional — se vazio, é gerado pelo endereço)</span></label>
+        <input class="input" id="s-maps" name="maps_url" value={values.maps_url} maxlength="500" placeholder="https://maps.app.goo.gl/..." />
+        <p class="field-error">{field('maps_url').error}</p>
+      </div>
+      <div class="field" data-invalid={field('sort_order').invalid}>
+        <label for="s-order">Ordem</label>
+        <input class="input" id="s-order" name="sort_order" type="number" min="0" max="1000" value={values.sort_order} />
+        <p class="field-error">{field('sort_order').error}</p>
+      </div>
+      <div class="field span-2" data-invalid={field('hours').invalid}>
+        <label for="s-hours">Horário de funcionamento</label>
+        <textarea class="textarea" id="s-hours" name="hours" maxlength="300" rows="3" placeholder={'Seg. a sex.: 7h às 17h\nSáb.: 7h às 12h'}>{values.hours}</textarea>
+        <p class="field-error">{field('hours').error}</p>
+      </div>
+      <div class="field">
+        <span class="label">Exibição</span>
+        <label class="checkbox"><input type="checkbox" name="is_active" checked={isActive} /> Visível no site</label>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn" type="submit"><span class="spinner" aria-hidden="true"></span> {store ? 'Salvar alterações' : 'Cadastrar loja'}</button>
+      <a class="btn btn--ghost" href="/admin/lojas">Cancelar</a>
+    </div>
+  </form>
+</AdminLayout>

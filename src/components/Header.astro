@@ -1,0 +1,496 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import type { Category } from '../lib/db';
+
+interface Props {
+  families: { family: string; categories: Category[] }[];
+}
+const { families } = Astro.props;
+const path = Astro.url.pathname;
+const q = Astro.url.searchParams.get('q') ?? '';
+
+const nav = [
+  { href: '/produtos', label: 'Produtos', match: (p: string) => p.startsWith('/produtos') },
+  { href: '/lojas', label: 'Unidades', match: (p: string) => p.startsWith('/lojas') },
+  { href: '/contato', label: 'Contato', match: (p: string) => p.startsWith('/contato') },
+];
+---
+
+<header class="site-header" data-header>
+  <span class="site-header__edge" aria-hidden="true"></span>
+  <div class="container site-header__bar">
+    <a href="/" class="site-header__logo" aria-label="Atacadão das Ferragens — página inicial">
+      <Logo />
+    </a>
+
+    <nav class="site-nav" aria-label="Principal">
+      <ul role="list" class="site-nav__list">
+        <li class="site-nav__item site-nav__item--mega">
+          <a href="/produtos" class="site-nav__link" aria-current={nav[0].match(path) ? 'page' : undefined}>
+            Produtos <Icon name="chevron-down" size={16} />
+          </a>
+          <div class="mega" role="group" aria-label="Linhas de produtos">
+            <div class="mega__inner">
+              {
+                families.map((f) => (
+                  <div class="mega__col">
+                    <p class="mega__family">{f.family}</p>
+                    <ul role="list">
+                      {f.categories.map((c) => (
+                        <li>
+                          <a href={`/produtos/${c.slug}`}>{c.name}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </li>
+        {
+          nav.slice(1).map((item) => (
+            <li class="site-nav__item">
+              <a href={item.href} class="site-nav__link" aria-current={item.match(path) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <form class="header-search" action="/produtos" method="get" role="search">
+      <label for="header-q" class="visually-hidden">Buscar produtos</label>
+      <Icon name="search" size={18} class="header-search__icon" />
+      <input id="header-q" name="q" type="search" value={q} placeholder="Buscar produtos…" autocomplete="off" maxlength="80" />
+    </form>
+
+    <a href="/orcamento" class="site-header__quote" aria-current={path.startsWith('/orcamento') ? 'page' : undefined}>
+      <Icon name="clipboard" size={18} />
+      <span>Orçamento</span>
+      <span class="quote-count" data-quote-count hidden aria-label="itens na lista">0</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+      <span class="visually-hidden" data-menu-label>Abrir menu</span>
+      <Icon name="menu" class="menu-toggle__open" />
+      <Icon name="x" class="menu-toggle__close" />
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden data-mobile-menu>
+    <div class="container">
+      <form class="mobile-menu__search" action="/produtos" method="get" role="search">
+        <label for="mobile-q" class="visually-hidden">Buscar produtos</label>
+        <input id="mobile-q" class="input" name="q" type="search" value={q} placeholder="Buscar produto, código ou cor" maxlength="80" />
+        <button class="btn" type="submit" aria-label="Buscar"><Icon name="search" /></button>
+      </form>
+      <ul role="list" class="mobile-menu__links">
+        <li><a href="/">Início</a></li>
+        <li><a href="/produtos">Todos os produtos</a></li>
+        <li><a href="/lojas">Unidades</a></li>
+        <li><a href="/orcamento">Orçamento <span class="quote-count" data-quote-count hidden>0</span></a></li>
+        <li><a href="/contato">Contato</a></li>
+      </ul>
+      <p class="mobile-menu__label">Linhas de produtos</p>
+      <ul role="list" class="mobile-menu__cats">
+        {
+          families.flatMap((f) => f.categories).map((c) => (
+            <li>
+              <a href={`/produtos/${c.slug}`}>{c.name}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    color: #fff;
+    background: rgba(12, 17, 15, 0.97);
+    backdrop-filter: saturate(150%) blur(18px);
+    -webkit-backdrop-filter: saturate(150%) blur(18px);
+    transition: background-color 0.35s var(--ease);
+  }
+  /* Sobre o hero escuro da home, o vidro fica mais transparente */
+  :global(.has-overlay-header) .site-header {
+    background: rgba(12, 17, 15, 0.38);
+  }
+  :global(.site-header.is-scrolled),
+  :global(.has-overlay-header) :global(.site-header.is-scrolled),
+  .site-header:has(.mobile-menu:not([hidden])) {
+    background: rgba(12, 17, 15, 0.95);
+  }
+  /* Aresta de alumínio: reflexo fino na borda inferior */
+  .site-header__edge {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(222, 228, 224, 0.55) 18%, rgba(255, 255, 255, 0.85) 50%, rgba(222, 228, 224, 0.55) 82%, transparent);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .site-header__bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: var(--header-h);
+  }
+  .site-header__logo {
+    text-decoration: none;
+    margin-right: auto;
+  }
+  .site-header__logo :global(.logo__text) {
+    color: #fff;
+  }
+  .site-nav,
+  .header-search {
+    display: none;
+  }
+
+  .site-header__quote {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 42px;
+    padding: 0 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: var(--c-brand);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: background-color 0.2s var(--ease), border-color 0.2s;
+  }
+  .site-header__quote:hover {
+    background: var(--c-brand-600);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+  .site-header__quote > span:first-of-type {
+    display: none;
+  }
+  @media (min-width: 420px) {
+    .site-header__quote > span:first-of-type {
+      display: inline;
+    }
+  }
+  .quote-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--c-brand-800);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+  }
+  .quote-count[hidden] {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+  }
+  .menu-toggle :global(.menu-toggle__close) {
+    display: none;
+  }
+  .menu-toggle[aria-expanded='true'] :global(.menu-toggle__open) {
+    display: none;
+  }
+  .menu-toggle[aria-expanded='true'] :global(.menu-toggle__close) {
+    display: block;
+  }
+
+  .mobile-menu:not([hidden]) {
+    transform-origin: 50% 0;
+    animation: hinge-drop 0.48s cubic-bezier(0.3, 1.35, 0.55, 1) both;
+  }
+  @keyframes hinge-drop {
+    from {
+      opacity: 0;
+      transform: perspective(1200px) rotateX(-12deg);
+    }
+    40% {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mega,
+    .site-nav__item--mega:hover .mega,
+    .site-nav__item--mega:focus-within .mega {
+      transform: none;
+      transition: opacity 0.15s, visibility 0.15s;
+    }
+    .mobile-menu:not([hidden]),
+    .site-nav__item--mega:hover .mega__col,
+    .site-nav__item--mega:focus-within .mega__col {
+      animation: none;
+    }
+  }
+  .mobile-menu {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    padding-block: 1.25rem 2.5rem;
+  }
+  .mobile-menu__search {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .mobile-menu__search .input {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+  }
+  .mobile-menu__search .input::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+  }
+  .mobile-menu__search .btn {
+    padding-inline: 0.9rem;
+  }
+  .mobile-menu__links a,
+  .mobile-menu__cats a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 0;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .mobile-menu__links a {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 700;
+    font-stretch: 112%;
+    letter-spacing: -0.02em;
+  }
+  .mobile-menu__label {
+    margin: 1.75rem 0 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--c-silver);
+  }
+  .mobile-menu__cats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1rem;
+  }
+  .mobile-menu__cats a {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  @media (min-width: 1080px) {
+    .site-header__logo {
+      margin-right: 1rem;
+    }
+    .site-nav {
+      display: block;
+    }
+    .header-search {
+      display: flex;
+    }
+    .menu-toggle,
+    .mobile-menu {
+      display: none !important;
+    }
+  }
+
+  .site-nav__list {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .site-nav__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.55rem 0.85rem;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.82);
+    transition: color 0.15s;
+  }
+  .site-nav__link::after {
+    content: '';
+    position: absolute;
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 0.2rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .site-nav__link:hover,
+  .site-nav__link[aria-current='page'] {
+    color: #fff;
+  }
+  .site-nav__link:hover::after,
+  .site-nav__link[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+
+  .site-nav__item--mega {
+    position: static;
+  }
+  .mega {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    /* quase opaco: dentro do cabeçalho (que já tem desfoque) o backdrop-filter do painel não alcança a página */
+    background: linear-gradient(180deg, rgba(17, 23, 20, 0.99), rgba(11, 16, 14, 0.985));
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: var(--shadow-lg);
+    /* abre como uma janela de tombar: gira na dobradiça da borda superior */
+    transform-origin: 50% 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: perspective(1400px) rotateX(-16deg);
+    transition:
+      opacity 0.18s var(--ease),
+      transform 0.42s cubic-bezier(0.3, 1.45, 0.55, 1),
+      visibility 0.42s;
+  }
+  /* dobradiças (nós cromados) na borda superior do painel */
+  .mega::before,
+  .mega::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    width: 34px;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #f5f7f6, #a9b0ac 55%, #6c736f);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.5),
+      inset 11px 0 0 -10px rgba(0, 0, 0, 0.45),
+      inset -11px 0 0 -10px rgba(0, 0, 0, 0.45);
+  }
+  .mega::before {
+    left: 16%;
+  }
+  .mega::after {
+    right: 16%;
+  }
+  .site-nav__item--mega:hover .mega,
+  .site-nav__item--mega:focus-within .mega {
+    opacity: 1;
+    visibility: visible;
+    transform: perspective(1400px) rotateX(0);
+    transition:
+      opacity 0.16s var(--ease),
+      transform 0.5s cubic-bezier(0.3, 1.45, 0.55, 1),
+      visibility 0s;
+  }
+  .site-nav__item--mega:hover .mega__col,
+  .site-nav__item--mega:focus-within .mega__col {
+    animation: mega-col 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .mega__col:nth-child(2) {
+    animation-delay: 0.04s !important;
+  }
+  .mega__col:nth-child(3) {
+    animation-delay: 0.08s !important;
+  }
+  .mega__col:nth-child(4) {
+    animation-delay: 0.12s !important;
+  }
+  .mega__col:nth-child(5) {
+    animation-delay: 0.16s !important;
+  }
+  @keyframes mega-col {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+  .mega__inner {
+    max-width: var(--container);
+    margin-inline: auto;
+    padding: 2rem var(--gutter) 2.4rem;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.8rem 2rem;
+  }
+  .mega__family {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--c-silver);
+    margin-bottom: 0.6rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .mega a {
+    display: block;
+    padding: 0.24rem 0;
+    font-size: 0.93rem;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.78);
+    transition: color 0.15s, transform 0.2s var(--ease-out);
+  }
+  .mega a:hover {
+    color: #fff;
+    transform: translateX(3px);
+  }
+
+  .header-search {
+    position: relative;
+    align-items: center;
+    margin-left: auto;
+  }
+  .header-search input {
+    width: 240px;
+    height: 42px;
+    padding: 0 0.9rem 0 2.4rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    transition: width 0.3s var(--ease), border-color 0.15s, background-color 0.15s;
+  }
+  .header-search input::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+  }
+  .header-search input:focus {
+    outline: none;
+    width: 300px;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+  :global(.header-search__icon) {
+    position: absolute;
+    left: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    pointer-events: none;
+  }
+</style>

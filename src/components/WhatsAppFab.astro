@@ -1,0 +1,134 @@
+---
+import Icon from './Icon.astro';
+import type { Store } from '../lib/db';
+import { storesWithWhatsapp } from '../lib/site';
+
+interface Props {
+  stores: Store[];
+}
+const list = storesWithWhatsapp(Astro.props.stores);
+const message = 'Olá! Vim pelo site do Atacadão das Ferragens e gostaria de atendimento.';
+const withText = (wa: string) => `${wa}?text=${encodeURIComponent(message)}`;
+---
+
+{
+  list.length === 1 && (
+    <a class="wa-fab__button wa-fab" href={withText(list[0].wa)} target="_blank" rel="noopener" aria-label={`Falar no WhatsApp com a loja ${list[0].name}`}>
+      <Icon name="whatsapp" size={28} />
+    </a>
+  )
+}
+{
+  list.length > 1 && (
+    <details class="wa-fab" data-wa-fab>
+      <summary class="wa-fab__button" aria-label="Falar no WhatsApp">
+        <Icon name="whatsapp" size={28} />
+      </summary>
+      <div class="wa-fab__panel">
+        <p class="wa-fab__title">Escolha a loja</p>
+        <ul role="list">
+          {list.map((s) => (
+            <li>
+              <a href={withText(s.wa)} target="_blank" rel="noopener">
+                <Icon name="whatsapp" size={18} />
+                <span>
+                  <strong>{s.name}</strong>
+                  <small>{s.city}</small>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </details>
+  )
+}
+
+<style>
+  .wa-fab {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 60;
+  }
+  .wa-fab__button {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #1f9d55;
+    color: #fff;
+    box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.4);
+    list-style: none;
+    cursor: pointer;
+    transition: transform 0.2s var(--ease), background-color 0.2s;
+  }
+  .wa-fab__button::-webkit-details-marker {
+    display: none;
+  }
+  .wa-fab__button:hover {
+    transform: scale(1.06);
+    background: #188a49;
+  }
+  .wa-fab__panel {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.75rem);
+    width: min(280px, calc(100vw - 2rem));
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--c-line);
+    padding: 0.6rem;
+  }
+  /* o painel abre como uma folha de giro presa pela borda direita */
+  .wa-fab[open] .wa-fab__panel {
+    transform-origin: 100% 50%;
+    animation: wa-hinge 0.45s cubic-bezier(0.3, 1.35, 0.55, 1) both;
+  }
+  @keyframes wa-hinge {
+    from {
+      opacity: 0;
+      transform: perspective(900px) rotateY(-32deg);
+    }
+    35% {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wa-fab[open] .wa-fab__panel {
+      animation: none;
+    }
+  }
+  .wa-fab__title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+    padding: 0.4rem 0.6rem;
+  }
+  .wa-fab__panel a {
+    display: flex;
+    gap: 0.7rem;
+    align-items: center;
+    padding: 0.6rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--c-ink);
+  }
+  .wa-fab__panel a:hover {
+    background: var(--c-brand-tint);
+  }
+  .wa-fab__panel a :global(svg) {
+    color: #1f9d55;
+  }
+  .wa-fab__panel span {
+    display: grid;
+    line-height: 1.25;
+  }
+  .wa-fab__panel small {
+    color: var(--c-muted);
+  }
+</style>

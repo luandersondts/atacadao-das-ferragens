@@ -1,0 +1,40 @@
+---
+import type { Product } from '../lib/db';
+import ProductCard from './ProductCard.astro';
+
+interface Props {
+  products: Product[];
+  showCategory?: boolean;
+  eagerCount?: number;
+}
+const { products, showCategory = false, eagerCount = 4 } = Astro.props;
+---
+
+<ul role="list" class="pgrid">
+  {
+    products.map((p, i) => (
+      <li>
+        <ProductCard product={p} showCategory={showCategory} eager={i < eagerCount} />
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .pgrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  @media (min-width: 640px) {
+    .pgrid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+  }
+  @media (min-width: 1200px) {
+    .pgrid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

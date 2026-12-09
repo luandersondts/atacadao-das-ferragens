@@ -1,0 +1,172 @@
+---
+import Icon from './Icon.astro';
+import type { Store } from '../lib/db';
+import { fullAddress, mapsLink } from '../lib/site';
+import { formatPhone, telLink, whatsappLink } from '../lib/text';
+
+interface Props {
+  store: Store;
+  index: number;
+  detailed?: boolean;
+}
+const { store: s, index, detailed = false } = Astro.props;
+const wa = whatsappLink(s.whatsapp, `Olá, loja ${s.name}! Vim pelo site e gostaria de atendimento.`);
+const tel = telLink(s.phone);
+const map = mapsLink(s);
+const hasContact = Boolean(wa || tel || s.email);
+---
+
+<article class="store" id={detailed ? s.slug : undefined}>
+  <header class="store__head">
+    <span class="store__num">{String(index + 1).padStart(2, '0')}</span>
+    <div>
+      <h3 class="store__name">{s.name}</h3>
+      <p class="store__city">{s.city} – {s.state}</p>
+    </div>
+  </header>
+
+  <ul role="list" class="store__info">
+    <li>
+      <Icon name="map-pin" size={18} />
+      <span>{s.address ? fullAddress(s) : <span class="muted">Endereço completo em breve</span>}</span>
+    </li>
+    {
+      s.hours && (
+        <li>
+          <Icon name="clock" size={18} />
+          <span class="store__hours">{s.hours}</span>
+        </li>
+      )
+    }
+    {
+      detailed && tel && (
+        <li>
+          <Icon name="phone" size={18} />
+          <a href={tel}>{formatPhone(s.phone)}</a>
+        </li>
+      )
+    }
+    {
+      detailed && s.email && (
+        <li>
+          <Icon name="mail" size={18} />
+          <a href={`mailto:${s.email}`}>{s.email}</a>
+        </li>
+      )
+    }
+  </ul>
+
+  <div class="store__actions">
+    {
+      wa && (
+        <a class="btn btn--sm" href={wa} target="_blank" rel="noopener">
+          <Icon name="whatsapp" /> WhatsApp
+        </a>
+      )
+    }
+    {
+      tel && !detailed && (
+        <a class="btn btn--sm btn--ghost" href={tel}>
+          <Icon name="phone" /> Ligar
+        </a>
+      )
+    }
+    {
+      map && (
+        <a class="btn btn--sm btn--ghost" href={map} target="_blank" rel="noopener">
+          <Icon name="map-pin" /> Como chegar
+        </a>
+      )
+    }
+    {
+      !hasContact && (
+        <a class="btn btn--sm btn--ghost" href={`/contato?loja=${s.id}`}>
+          <Icon name="message" /> Enviar mensagem
+        </a>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .store {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    height: 100%;
+    padding: 1.4rem;
+    background: #fff;
+    border: 1px solid var(--c-line);
+    border-top: 3px solid var(--c-ink);
+    border-radius: 0;
+    transition: box-shadow 0.25s var(--ease), border-color 0.2s;
+  }
+  .store:hover {
+    border-color: var(--c-line-strong);
+    border-top-color: var(--c-brand);
+    box-shadow: var(--shadow);
+  }
+  .store:target {
+    border-color: var(--c-brand);
+    box-shadow: 0 0 0 3px rgba(28, 106, 59, 0.15);
+  }
+  .store__head {
+    display: flex;
+    gap: 0.9rem;
+    align-items: center;
+  }
+  .store__num {
+    display: grid;
+    place-items: center;
+    align-self: start;
+    padding-top: 0.35rem;
+    color: var(--c-brand-600);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+  .store__name {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    font-stretch: 110%;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .store__city {
+    color: var(--c-muted);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    margin-top: 0.3rem;
+  }
+  .store__info {
+    display: grid;
+    gap: 0.6rem;
+    font-size: 0.94rem;
+    color: var(--c-ink-2);
+  }
+  .store__info li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+  .store__info :global(svg) {
+    flex: none;
+    margin-top: 0.2rem;
+    color: var(--c-brand-600);
+  }
+  .store__info a {
+    color: var(--c-ink);
+  }
+  .store__hours {
+    white-space: pre-line;
+  }
+  .store__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+  }
+</style>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CatalogView from '../../components/CatalogView.astro';
+import { loadCatalog } from '../../lib/catalog';
+
+const data = await loadCatalog(Astro.url, null);
+if (data.outOfRange) return Astro.redirect('/produtos', 302);
+
+const title = data.onlyNew ? 'Novidades' : data.q ? `Busca: ${data.q}` : 'Catálogo de produtos';
+const canonical = data.page > 1 && !data.isFiltered ? `/produtos?pagina=${data.page}` : '/produtos';
+---
+
+<BaseLayout
+  title={title}
+  description={`Catálogo com ${data.totalAll} produtos: perfis de alumínio, vidros, kits para box, puxadores, ferragens, acessórios e ferramentas para vidraçaria e serralheria.`}
+  canonical={canonical}
+  noindex={data.isFiltered}
+>
+  <PageHero
+    title={data.onlyNew ? 'Novidades' : 'Catálogo de produtos'}
+    eyebrow={`Edição ${new Date().getFullYear()}`}
+    lead="Perfis de alumínio, vidros, kits, puxadores, ferragens, acessórios e ferramentas. Consulte disponibilidade de cores e medidas na loja mais próxima."
+    crumbs={[{ label: 'Início', href: '/' }, { label: 'Produtos' }]}
+  />
+  <CatalogView {...data} active={null} />
+</BaseLayout>

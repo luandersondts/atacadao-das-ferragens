@@ -1,0 +1,121 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { db, getSettings, saveSettings } from '../../lib/db';
+import { noticeFrom } from '../../lib/admin';
+import { destroyOtherSessions } from '../../lib/auth';
+import { hashPassword, verifyPassword } from '../../lib/security';
+import { fieldErrors, passwordSchema, settingsSchema, str } from '../../lib/validation';
+
+const user = Astro.locals.user!;
+let settings = await getSettings();
+let errors: Record<string, string> = {};
+let pwErrors: Record<string, string> = {};
+let errorMessage: string | null = null;
+
+if (Astro.request.method === 'POST') {
+  const fd = await Astro.request.formData();
+  const action = str(fd, 'action');
+
+  if (action === 'settings') {
+    const raw = {
+      company_name: str(fd, 'company_name'),
+      legal_name: str(fd, 'legal_name'),
+      instagram_url: str(fd, 'instagram_url'),
+      contact_email: str(fd, 'contact_email'),
+      maxsystem_video: str(fd, 'maxsystem_video'),
+    };
+    const parsed = settingsSchema.safeParse(raw);
+    if (parsed.success) {
+      await saveSettings(parsed.data);
+      return Astro.redirect('/admin/configuracoes?ok=salvo', 303);
+    }
+    errors = fieldErrors(parsed.error);
+    settings = { ...settings, ...raw };
+    errorMessage = 'Revise os campos destacados.';
+    Astro.response.status = 422;
+  }
+
+  if (action === 'password') {
+    const parsed = passwordSchema.safeParse({ current: str(fd, 'current'), next: str(fd, 'next'), confirm: str(fd, 'confirm') });
+    if (!parsed.success) {
+      pwErrors = fieldErrors(parsed.error);
+    } else {
+      const row = await db().prepare('SELECT password_hash FROM admin_users WHERE id = ?').bind(user.id).first<{ password_hash: string }>();
+      if (!row || !(await verifyPassword(parsed.data.current, row.password_hash))) {
+        pwErrors = { current: 'Senha atual incorreta.' };
+      } else {
+        await db().prepare('UPDATE admin_users SET password_hash = ? WHERE id = ?').bind(await hashPassword(parsed.data.next), user.id).run();
+        await destroyOtherSessions(Astro.cookies, user.id);
+        return Astro.redirect('/admin/configuracoes?ok=senha', 303);
+      }
+    }
+    errorMessage = 'Não foi possível alterar a senha.';
+    Astro.response.status = 422;
+  }
+}
+const err = (k: string) => errors[k] ?? '';
+---
+
+<AdminLayout title="Configurações" notice={noticeFrom(Astro.url)} error={errorMessage}>
+  <section class="card">
+    <h2 class="card__title">Dados do site</h2>
+    <form method="post" class="form-grid form-grid--2" data-busy-form novalidate>
+      <input type="hidden" name="action" value="settings" />
+      <div class="field" data-invalid={err('company_name') ? '' : undefined}>
+        <label for="company_name">Nome fantasia</label>
+        <input class="input" id="company_name" name="company_name" value={settings.company_name} required maxlength="100" />
+        <p class="field-error">{err('company_name')}</p>
+      </div>
+      <div class="field" data-invalid={err('legal_name') ? '' : undefined}>
+        <label for="legal_name">Razão social</label>
+        <input class="input" id="legal_name" name="legal_name" value={settings.legal_name} maxlength="160" />
+        <p class="field-error">{err('legal_name')}</p>
+      </div>
+      <div class="field" data-invalid={err('instagram_url') ? '' : undefined}>
+        <label for="instagram_url">Instagram (link)</label>
+        <input class="input" id="instagram_url" name="instagram_url" value={settings.instagram_url} maxlength="500" placeholder="https://www.instagram.com/..." />
+        <p class="field-error">{err('instagram_url')}</p>
+      </div>
+      <div class="field" data-invalid={err('contact_email') ? '' : undefined}>
+        <label for="contact_email">E-mail de contato <span class="optional">(opcional, exibido no site)</span></label>
+        <input class="input" id="contact_email" name="contact_email" type="email" value={settings.contact_email} maxlength="160" />
+        <p class="field-error">{err('contact_email')}</p>
+      </div>
+      <div class="field span-2" data-invalid={err('maxsystem_video') ? '' : undefined}>
+        <label for="maxsystem_video">Vídeo do Max System (YouTube)</label>
+        <input class="input" id="maxsystem_video" name="maxsystem_video" value={settings.maxsystem_video} maxlength="500" placeholder="https://youtu.be/..." />
+        <p class="field-error">{err('maxsystem_video')}</p>
+      </div>
+      <div class="form-actions span-2">
+        <button class="btn" type="submit"><span class="spinner" aria-hidden="true"></span> Salvar</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card__title">Alterar minha senha</h2>
+    <form method="post" class="form-grid form-grid--3" data-busy-form novalidate>
+      <input type="hidden" name="action" value="password" />
+      <input type="email" name="username" value={user.email} autocomplete="username" hidden />
+      <div class="field" data-invalid={pwErrors.current ? '' : undefined}>
+        <label for="current">Senha atual</label>
+        <input class="input" id="current" name="current" type="password" autocomplete="current-password" required />
+        <p class="field-error">{pwErrors.current}</p>
+      </div>
+      <div class="field" data-invalid={pwErrors.next ? '' : undefined}>
+        <label for="next">Nova senha</label>
+        <input class="input" id="next" name="next" type="password" autocomplete="new-password" required minlength="10" />
+        <p class="hint">Mínimo de 10 caracteres, com letras e números.</p>
+        <p class="field-error">{pwErrors.next}</p>
+      </div>
+      <div class="field" data-invalid={pwErrors.confirm ? '' : undefined}>
+        <label for="confirm">Confirmar nova senha</label>
+        <input class="input" id="confirm" name="confirm" type="password" autocomplete="new-password" required />
+        <p class="field-error">{pwErrors.confirm}</p>
+      </div>
+      <div class="form-actions span-2">
+        <button class="btn" type="submit"><span class="spinner" aria-hidden="true"></span> Alterar senha</button>
+      </div>
+    </form>
+  </section>
+</AdminLayout>

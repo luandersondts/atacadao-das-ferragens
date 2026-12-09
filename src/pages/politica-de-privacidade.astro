@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { getSettings } from '../lib/db';
+const settings = await getSettings();
+const company = settings.legal_name ? `${settings.company_name} (${settings.legal_name})` : settings.company_name;
+---
+
+<BaseLayout title="Política de privacidade" description="Como o Atacadão das Ferragens trata os dados pessoais enviados pelo site, conforme a LGPD.">
+  <PageHero title="Política de privacidade" crumbs={[{ label: 'Início', href: '/' }, { label: 'Política de privacidade' }]} />
+  <section class="section section--tight">
+    <div class="container prose">
+      <p>
+        Esta política explica como o {company} trata os dados pessoais enviados por este site, em conformidade com a Lei Geral de Proteção de
+        Dados (Lei nº 13.709/2018 — LGPD).
+      </p>
+
+      <h2>Quais dados coletamos</h2>
+      <p>
+        Coletamos apenas os dados que você informa no formulário de contato: nome, telefone e/ou e-mail, loja de preferência, produto
+        consultado e o conteúdo da mensagem. Para prevenir abuso, registramos também um identificador anônimo derivado do endereço IP (não
+        armazenamos o IP).
+      </p>
+
+      <h2>Para que usamos</h2>
+      <ul>
+        <li>Responder à sua mensagem, orçamento ou consulta de disponibilidade;</li>
+        <li>Encaminhar o atendimento para a loja indicada;</li>
+        <li>Proteger o site contra envios automatizados e spam.</li>
+      </ul>
+      <p>A base legal é o seu consentimento, informado no envio do formulário, e o legítimo interesse em manter o site seguro.</p>
+
+      <h2>Compartilhamento</h2>
+      <p>
+        Não vendemos nem compartilhamos seus dados com terceiros para fins de marketing. Os dados ficam armazenados em infraestrutura da
+        Cloudflare, provedora de hospedagem do site. Ao clicar em botões de WhatsApp, Instagram ou mapas, você é direcionado a serviços de
+        terceiros, sujeitos às políticas de privacidade de cada um.
+      </p>
+
+      <h2>Cookies</h2>
+      <p>
+        O site público não utiliza cookies de rastreamento ou publicidade. Um cookie técnico é usado apenas na área administrativa, para manter a
+        sessão dos funcionários autenticados. Vídeos do YouTube só são carregados quando você clica para assistir, no modo de privacidade
+        aprimorada.
+      </p>
+
+      <h2>Por quanto tempo guardamos</h2>
+      <p>
+        As mensagens são mantidas pelo tempo necessário ao atendimento e podem ser excluídas a qualquer momento pela nossa equipe ou mediante sua
+        solicitação.
+      </p>
+
+      <h2>Seus direitos</h2>
+      <p>
+        Você pode solicitar a confirmação, o acesso, a correção ou a exclusão dos seus dados, bem como revogar o consentimento, entrando em contato
+        pela <a href="/contato">página de contato</a>{settings.contact_email && <> ou pelo e-mail <a href={`mailto:${settings.contact_email}`}>{settings.contact_email}</a></>}.
+      </p>
+
+      <p class="muted">Última atualização: dezembro de 2026.</p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,63 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  items: { label: string; href?: string }[];
+  tone?: 'dark' | 'light';
+}
+const { items, tone = 'dark' } = Astro.props;
+---
+
+<nav aria-label="Você está em" class:list={['crumbs', `crumbs--${tone}`]}>
+  <ol role="list">
+    {
+      items.map((item, i) => (
+        <li>
+          {item.href && i < items.length - 1 ? <a href={item.href}>{item.label}</a> : <span aria-current="page">{item.label}</span>}
+          {i < items.length - 1 && <Icon name="chevron-right" size={14} />}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.86rem;
+  }
+  .crumbs li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--c-muted);
+  }
+  .crumbs a {
+    color: var(--c-ink-2);
+    text-decoration: none;
+  }
+  .crumbs a:hover {
+    text-decoration: underline;
+    color: var(--c-brand);
+  }
+  .crumbs [aria-current] {
+    color: var(--c-ink);
+    font-weight: 500;
+    max-width: 40ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .crumbs--light li,
+  .crumbs--light a {
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .crumbs--light [aria-current] {
+    color: #fff;
+  }
+  .crumbs--light a:hover {
+    color: #fff;
+  }
+</style>

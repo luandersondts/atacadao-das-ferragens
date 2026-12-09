@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+Astro.response.status = 404;
+---
+
+<BaseLayout title="Página não encontrada" noindex>
+  <section class="section nf">
+    <div class="container nf__inner">
+      <p class="nf__code" aria-hidden="true">404</p>
+      <h1>Página não encontrada</h1>
+      <p class="lead">O endereço pode ter mudado ou o produto não está mais no catálogo. Use a busca ou navegue pelas linhas de produtos.</p>
+      <form class="nf__search" action="/produtos" method="get" role="search">
+        <label for="nf-q" class="visually-hidden">Buscar produtos</label>
+        <input id="nf-q" class="input" type="search" name="q" placeholder="Buscar produto, código ou cor" maxlength="80" />
+        <button class="btn" type="submit"><Icon name="search" /> Buscar</button>
+      </form>
+      <div class="nf__links">
+        <a class="btn btn--ghost" href="/">Página inicial</a>
+        <a class="btn btn--ghost" href="/produtos">Ver catálogo</a>
+        <a class="btn btn--ghost" href="/contato">Fale conosco</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf__inner {
+    display: grid;
+    justify-items: center;
+    gap: 1.2rem;
+    text-align: center;
+  }
+  .nf__code {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(6rem, 20vw, 11rem);
+    line-height: 0.8;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--c-brand);
+  }
+  .nf__search {
+    display: flex;
+    gap: 0.5rem;
+    width: min(520px, 100%);
+    margin-top: 0.5rem;
+  }
+  .nf__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+</style>

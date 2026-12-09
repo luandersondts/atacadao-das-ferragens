@@ -1,0 +1,515 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Icon from '../../../components/Icon.astro';
+import ProductGrid from '../../../components/ProductGrid.astro';
+import { getProduct, getProductBySlug, listStores, relatedProducts } from '../../../lib/db';
+import { swatch } from '../../../lib/colors';
+import { productUrl, storesWithWhatsapp, thumbUrl } from '../../../lib/site';
+
+const { categoria = '', produto = '' } = Astro.params;
+let product = await getProduct(categoria, produto);
+if (!product) {
+  // Produto movido de categoria: redireciona para a URL correta.
+  const moved = await getProductBySlug(produto);
+  if (moved) return Astro.redirect(productUrl(moved), 301);
+  return new Response(null, { status: 404, statusText: 'Not found' });
+}
+
+const [related, stores] = await Promise.all([relatedProducts(product, 4), listStores()]);
+const waStores = storesWithWhatsapp(stores);
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const url = new URL(productUrl(product), site).href;
+const baseMessage = `Olá! Gostaria de consultar a disponibilidade do produto: ${product.name}${product.code ? ` (cód. ${product.code})` : ''}.`;
+const waHref = (wa: string, color?: string) =>
+  `${wa}?text=${encodeURIComponent(`${baseMessage}${color ? ` Cor: ${color}.` : ''}\n${url}`)}`;
+
+const description =
+  product.description ||
+  `${product.name} — ${product.category_name}${product.colors.length ? `, disponível em ${product.colors.join(', ').toLowerCase()}` : ''}. Consulte disponibilidade no Atacadão das Ferragens.`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    sku: product.code ?? undefined,
+    category: product.category_name,
+    description,
+    image: product.image_url ? new URL(product.image_url, site).href : undefined,
+    color: product.colors.length ? product.colors.join(', ') : undefined,
+    url,
+    brand: { '@type': 'Brand', name: 'Atacadão das Ferragens' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: new URL('/', site).href },
+      { '@type': 'ListItem', position: 2, name: 'Produtos', item: new URL('/produtos', site).href },
+      { '@type': 'ListItem', position: 3, name: product.category_name, item: new URL(`/produtos/${product.category_slug}`, site).href },
+      { '@type': 'ListItem', position: 4, name: product.name, item: url },
+    ],
+  },
+];
+---
+
+<BaseLayout title={`${product.name} — ${product.category_name}`} description={description.slice(0, 300)} image={product.image_url} type="product" jsonLd={jsonLd}>
+  <div class="container pdp">
+    <Breadcrumbs
+      items={[
+        { label: 'Início', href: '/' },
+        { label: 'Produtos', href: '/produtos' },
+        { label: product.category_name, href: `/produtos/${product.category_slug}` },
+        { label: product.name },
+      ]}
+    />
+
+    <div class="pdp__grid">
+      <figure class="pdp__media">
+        {
+          product.image_url ? (
+            <img src={product.image_url} alt={product.name} width="800" height="600" fetchpriority="high" />
+          ) : (
+            <div class="pdp__noimg">
+              <Icon name="image" size={40} />
+              <span>Imagem em breve</span>
+            </div>
+          )
+        }
+        {product.is_new && <span class="pdp__badge">Novo</span>}
+      </figure>
+
+      <div class="pdp__info">
+        <a class="pdp__cat" href={`/produtos/${product.category_slug}`}>{product.category_name}</a>
+        <h1 class="pdp__title">{product.name}</h1>
+        {product.code && <p class="pdp__code">Código <strong>{product.code}</strong></p>}
+
+        {product.description && <p class="pdp__desc">{product.description}</p>}
+
+        {
+          product.colors.length > 0 && (
+            <fieldset class="pdp__colors">
+              <legend>
+                Acabamentos disponíveis <span class="muted">({product.colors.length})</span>
+              </legend>
+              <div class="pdp__chips" data-color-picker>
+                {product.colors.map((c, i) => (
+                  <label class="cchip">
+                    <input type="radio" name="cor" value={c} checked={product.colors.length === 1 && i === 0} />
+                    <span class="swatch" style={`--sw:${swatch(c)}`} />
+                    {c}
+                  </label>
+                ))}
+              </div>
+              {product.colors.length > 1 && <p class="pdp__hint">Selecione a cor para incluí-la na sua consulta.</p>}
+            </fieldset>
+          )
+        }
+
+        {
+          product.specs.length > 0 && (
+            <dl class="pdp__specs">
+              {product.specs.map((s) => (
+                <div>
+                  <dt>{s.label}</dt>
+                  <dd>{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )
+        }
+
+        <div
+          class="addq"
+          data-add-quote
+          data-slug={product.slug}
+          data-name={product.name}
+          data-code={product.code ?? ''}
+          data-category={product.category_name}
+          data-url={productUrl(product)}
+          data-image={thumbUrl(product.image_url) ?? ''}
+        >
+          <div class="addq__qty">
+            <label for="addq-qty">Quantidade</label>
+            <input id="addq-qty" class="input" type="number" inputmode="numeric" min="1" max="9999" value="1" />
+          </div>
+          <button type="button" class="btn btn--light addq__btn" data-add-quote-btn>
+            <Icon name="clipboard" /> <span data-label>Adicionar ao orçamento</span>
+          </button>
+          <a class="link-arrow addq__view" href="/orcamento" data-quote-view hidden>Ver lista de orçamento <Icon name="arrow-right" /></a>
+          <p class="visually-hidden" aria-live="polite" data-add-quote-status></p>
+        </div>
+
+        <section class="ask" aria-labelledby="ask-title">
+          <h2 id="ask-title" class="ask__title">Consultar disponibilidade</h2>
+          {
+            waStores.length > 0 ? (
+              <>
+                <p class="ask__text">Fale direto com a loja mais próxima pelo WhatsApp:</p>
+                <ul role="list" class="ask__stores" data-wa-links data-base-message={baseMessage} data-url={url}>
+                  {waStores.map((s) => (
+                    <li>
+                      <a class="btn btn--block" href={waHref(s.wa)} data-wa={s.wa} target="_blank" rel="noopener">
+                        <Icon name="whatsapp" /> {s.name}
+                        <span class="ask__city">{s.city}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <a class="link-arrow ask__alt" href={`/contato?produto=${product.slug}&assunto=disponibilidade`} data-contact-link>
+                  Prefere enviar uma mensagem? <Icon name="arrow-right" />
+                </a>
+              </>
+            ) : (
+              <>
+                <p class="ask__text">Envie sua consulta e retornamos com disponibilidade e condições.</p>
+                <a class="btn btn--block" href={`/contato?produto=${product.slug}&assunto=disponibilidade`} data-contact-link>
+                  <Icon name="message" /> Consultar este produto
+                </a>
+              </>
+            )
+          }
+          <p class="ask__note">Cores e medidas sujeitas à disponibilidade. Imagem ilustrativa.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  {
+    related.length > 0 && (
+      <section class="section section--tight related" aria-labelledby="rel-title">
+        <div class="container">
+          <div class="section-head section-head--split">
+            <h2 id="rel-title">Da mesma linha</h2>
+            <a class="link-arrow" href={`/produtos/${product.category_slug}`}>
+              Ver toda a linha {product.category_name} <Icon name="arrow-right" />
+            </a>
+          </div>
+          <ProductGrid products={related} eagerCount={0} />
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<script>
+  import { addToQuote, readQuote } from '../../../lib/quote';
+
+  // Adicionar à lista de orçamento (com a cor escolhida, se houver)
+  const addq = document.querySelector<HTMLElement>('[data-add-quote]');
+  if (addq) {
+    const btn = addq.querySelector<HTMLButtonElement>('[data-add-quote-btn]')!;
+    const label = btn.querySelector<HTMLElement>('[data-label]')!;
+    const qty = addq.querySelector<HTMLInputElement>('#addq-qty')!;
+    const view = addq.querySelector<HTMLElement>('[data-quote-view]')!;
+    const status = addq.querySelector<HTMLElement>('[data-add-quote-status]')!;
+    const d = addq.dataset;
+    const inList = () => readQuote().some((i) => i.slug === d.slug);
+    view.hidden = !inList();
+    let t = 0;
+    btn.addEventListener('click', () => {
+      const color = document.querySelector<HTMLInputElement>('[data-color-picker] input[name="cor"]:checked')?.value ?? null;
+      addToQuote({
+        slug: d.slug!,
+        name: d.name!,
+        code: d.code || null,
+        category: d.category!,
+        url: d.url!,
+        image: d.image || null,
+        color,
+        qty: Number(qty.value) || 1,
+      });
+      label.textContent = 'Adicionado à lista';
+      status.textContent = `${d.name} adicionado à lista de orçamento.`;
+      view.hidden = false;
+      window.clearTimeout(t);
+      t = window.setTimeout(() => (label.textContent = 'Adicionar ao orçamento'), 2200);
+    });
+  }
+
+  // Inclui a cor escolhida nas mensagens de WhatsApp e no link do formulário.
+  const picker = document.querySelector<HTMLElement>('[data-color-picker]');
+  const list = document.querySelector<HTMLElement>('[data-wa-links]');
+  const contactLinks = document.querySelectorAll<HTMLAnchorElement>('[data-contact-link]');
+
+  function update() {
+    const color = picker?.querySelector<HTMLInputElement>('input[name="cor"]:checked')?.value ?? '';
+    if (list) {
+      const base = list.dataset.baseMessage ?? '';
+      const url = list.dataset.url ?? '';
+      list.querySelectorAll<HTMLAnchorElement>('a[data-wa]').forEach((a) => {
+        const text = `${base}${color ? ` Cor: ${color}.` : ''}\n${url}`;
+        a.href = `${a.dataset.wa}?text=${encodeURIComponent(text)}`;
+      });
+    }
+    contactLinks.forEach((a) => {
+      const u = new URL(a.href, location.origin);
+      if (color) u.searchParams.set('cor', color);
+      else u.searchParams.delete('cor');
+      a.href = u.pathname + u.search;
+    });
+  }
+  picker?.addEventListener('change', update);
+  update();
+</script>
+
+<style>
+  .addq {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+    padding: 1.1rem 0;
+    border-block: 1px solid var(--c-line);
+  }
+  .addq__qty {
+    display: grid;
+    gap: 0.3rem;
+  }
+  .addq__qty label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+  .addq__qty .input {
+    width: 6.5rem;
+    min-height: 48px;
+  }
+  .addq__btn {
+    flex: 1 1 220px;
+    min-height: 48px;
+  }
+  .addq__view {
+    flex-basis: 100%;
+  }
+  .pdp {
+    padding-block: 1.25rem 3rem;
+  }
+  .pdp__grid {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: 1.25rem;
+  }
+  @media (min-width: 960px) {
+    .pdp__grid {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: start;
+    }
+  }
+  .pdp__media {
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+  }
+  @media (min-width: 960px) {
+    .pdp__media {
+      position: sticky;
+      top: calc(var(--header-h) + 1.5rem);
+    }
+  }
+  .pdp__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .pdp__noimg {
+    height: 100%;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.5rem;
+    color: var(--c-muted);
+    background: repeating-linear-gradient(45deg, #fafaf8, #fafaf8 12px, #f3f3ef 12px, #f3f3ef 24px);
+  }
+  .pdp__badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    padding: 0.25rem 0.8rem;
+    border-radius: 999px;
+    background: var(--c-brand);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .pdp__info {
+    display: grid;
+    gap: 1.2rem;
+    align-content: start;
+  }
+  .pdp__cat {
+    justify-self: start;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-brand-600);
+    text-decoration: none;
+  }
+  .pdp__cat:hover {
+    text-decoration: underline;
+  }
+  .pdp__title {
+    font-size: clamp(2.1rem, 5vw, 3.2rem);
+    margin-top: -0.6rem;
+  }
+  .pdp__code {
+    color: var(--c-muted);
+    font-size: 0.95rem;
+    margin-top: -0.4rem;
+  }
+  .pdp__code strong {
+    color: var(--c-ink);
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    font-weight: 600;
+    background: var(--c-brand-tint);
+    padding: 0.05rem 0.4rem;
+    border-radius: 4px;
+  }
+  .pdp__desc {
+    color: var(--c-ink-2);
+    white-space: pre-line;
+  }
+  .pdp__colors {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .pdp__colors legend {
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    padding: 0;
+  }
+  .pdp__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .cchip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 42px;
+    padding: 0.45rem 0.95rem 0.45rem 0.7rem;
+    border: 1.5px solid var(--c-line-strong);
+    border-radius: 999px;
+    background: #fff;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+  }
+  .cchip:hover {
+    border-color: var(--c-brand);
+  }
+  .cchip input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
+  .cchip:has(input:checked) {
+    border-color: var(--c-brand);
+    background: var(--c-brand-tint);
+    box-shadow: inset 0 0 0 1px var(--c-brand);
+    font-weight: 600;
+  }
+  .cchip:has(input:focus-visible) {
+    outline: 3px solid var(--c-mint-strong);
+    outline-offset: 2px;
+  }
+  .cchip .swatch {
+    width: 18px;
+    height: 18px;
+  }
+  .pdp__hint {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--c-muted);
+  }
+  .pdp__specs {
+    display: grid;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #fff;
+  }
+  .pdp__specs div {
+    display: grid;
+    grid-template-columns: minmax(110px, 0.4fr) 1fr;
+    gap: 1rem;
+    padding: 0.7rem 1rem;
+    font-size: 0.94rem;
+  }
+  .pdp__specs div + div {
+    border-top: 1px solid var(--c-line);
+  }
+  .pdp__specs dt {
+    font-weight: 600;
+    color: var(--c-ink);
+  }
+  .pdp__specs dd {
+    color: var(--c-ink-2);
+  }
+
+  .ask {
+    display: grid;
+    gap: 0.8rem;
+    padding: 1.3rem;
+    background: #fff;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  .ask__title {
+    font-size: 1.6rem;
+  }
+  .ask__text {
+    color: var(--c-ink-2);
+    font-size: 0.95rem;
+  }
+  .ask__stores {
+    display: grid;
+    gap: 0.5rem;
+  }
+  @media (min-width: 520px) {
+    .ask__stores {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .ask__stores .btn {
+    justify-content: flex-start;
+    border-radius: var(--radius-sm);
+  }
+  .ask__city {
+    margin-left: auto;
+    font-weight: 400;
+    font-size: 0.8rem;
+    opacity: 0.8;
+  }
+  .ask__alt {
+    font-size: 0.92rem;
+  }
+  .ask__note {
+    font-size: 0.8rem;
+    color: var(--c-muted);
+  }
+  .related {
+    background: #fff;
+    border-top: 1px solid var(--c-line);
+  }
+  .related h2 {
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+  }
+</style>

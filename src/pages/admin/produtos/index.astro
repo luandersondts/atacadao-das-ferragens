@@ -1,0 +1,181 @@
+---
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+import Icon from '../../../components/Icon.astro';
+import { db, findProducts, listCategories } from '../../../lib/db';
+import { noticeFrom } from '../../../lib/admin';
+import { productUrl, thumbUrl } from '../../../lib/site';
+import { str } from '../../../lib/validation';
+
+const PAGE = 40;
+
+// Ações rápidas (ocultar/exibir, marcar novidade)
+if (Astro.request.method === 'POST') {
+  const fd = await Astro.request.formData();
+  const id = Number(str(fd, 'id'));
+  const action = str(fd, 'action');
+  if (Number.isInteger(id) && id > 0) {
+    if (action === 'toggle_active')
+      await db().prepare("UPDATE products SET is_active = 1 - is_active, updated_at = datetime('now') WHERE id = ?").bind(id).run();
+    if (action === 'toggle_new')
+      await db().prepare("UPDATE products SET is_new = 1 - is_new, updated_at = datetime('now') WHERE id = ?").bind(id).run();
+  }
+  const back = str(fd, 'back');
+  return Astro.redirect(back.startsWith('/admin/produtos') ? back : '/admin/produtos', 303);
+}
+
+const sp = Astro.url.searchParams;
+const q = (sp.get('q') ?? '').slice(0, 80);
+const categoryId = Number(sp.get('categoria')) || undefined;
+const status = sp.get('status') ?? '';
+const page = Math.max(1, Number(sp.get('pagina')) || 1);
+
+const [categories, result] = await Promise.all([
+  listCategories(),
+  findProducts({ q, categoryId, includeInactive: true, limit: 500 }),
+]);
+
+let items = result.items;
+if (status === 'ocultos') items = items.filter((p) => !p.is_active);
+if (status === 'novidades') items = items.filter((p) => p.is_new);
+if (status === 'sem-imagem') items = items.filter((p) => !p.image_url);
+const total = items.length;
+const pageCount = Math.max(1, Math.ceil(total / PAGE));
+const pageItems = items.slice((page - 1) * PAGE, page * PAGE);
+const current = Astro.url.pathname + Astro.url.search;
+
+const pageHref = (n: number) => {
+  const u = new URLSearchParams(sp);
+  u.set('pagina', String(n));
+  return `/admin/produtos?${u}`;
+};
+---
+
+<AdminLayout title="Produtos" notice={noticeFrom(Astro.url)}>
+  <a slot="actions" class="btn btn--sm" href={`/admin/produtos/novo${categoryId ? `?categoria=${categoryId}` : ''}`}><Icon name="plus" /> Novo produto</a>
+
+  <form class="toolbar card" method="get">
+    <div class="field">
+      <label for="q">Buscar</label>
+      <input class="input" id="q" name="q" type="search" value={q} placeholder="Nome, código ou cor" />
+    </div>
+    <div class="field">
+      <label for="categoria">Categoria</label>
+      <select class="select" id="categoria" name="categoria" data-autosubmit>
+        <option value="">Todas</option>
+        {categories.map((c) => <option value={c.id} selected={c.id === categoryId}>{c.name} ({c.product_count})</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for="status">Situação</label>
+      <select class="select" id="status" name="status" data-autosubmit>
+        <option value="">Todos</option>
+        <option value="ocultos" selected={status === 'ocultos'}>Ocultos</option>
+        <option value="novidades" selected={status === 'novidades'}>Novidades</option>
+        <option value="sem-imagem" selected={status === 'sem-imagem'}>Sem imagem</option>
+      </select>
+    </div>
+    <button class="btn" type="submit"><Icon name="search" /> Filtrar</button>
+  </form>
+
+  <p class="muted" style="margin-bottom:0.75rem">{total} {total === 1 ? 'produto' : 'produtos'}</p>
+
+  <div class="table-wrap">
+    {
+      pageItems.length === 0 ? (
+        <p class="empty-state">Nenhum produto encontrado com esses filtros.</p>
+      ) : (
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col"><span class="visually-hidden">Imagem</span></th>
+              <th scope="col">Produto</th>
+              <th scope="col">Categoria</th>
+              <th scope="col">Situação</th>
+              <th scope="col"><span class="visually-hidden">Ações</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {pageItems.map((p) => (
+              <tr>
+                <td>
+                  {p.image_url ? (
+                    <img class="thumb" src={thumbUrl(p.image_url)} alt="" width="64" height="48" loading="lazy" />
+                  ) : (
+                    <span class="thumb thumb--empty"><Icon name="image" size={18} /></span>
+                  )}
+                </td>
+                <td>
+                  <a href={`/admin/produtos/${p.id}`}><strong>{p.name}</strong></a>
+                  <br />
+                  <small class="muted">{p.code ? `Cód. ${p.code} · ` : ''}{p.colors.length ? p.colors.join(', ') : 'Sem cores cadastradas'}</small>
+                </td>
+                <td>{p.category_name}</td>
+                <td>
+                  <div style="display:flex;gap:.3rem;flex-wrap:wrap">
+                    {p.is_active ? <span class="badge badge--green">Visível</span> : <span class="badge badge--gray">Oculto</span>}
+                    {p.is_new && <span class="badge badge--new">Novo</span>}
+                  </div>
+                </td>
+                <td>
+                  <div class="row-actions">
+                    <form method="post">
+                      <input type="hidden" name="id" value={p.id} />
+                      <input type="hidden" name="back" value={current} />
+                      <input type="hidden" name="action" value="toggle_new" />
+                      <button class="icon-btn" type="submit" title={p.is_new ? 'Remover das novidades' : 'Marcar como novidade'} aria-label={p.is_new ? `Remover ${p.name} das novidades` : `Marcar ${p.name} como novidade`}>
+                        <Icon name={p.is_new ? 'check-circle' : 'plus'} size={18} />
+                      </button>
+                    </form>
+                    <form method="post">
+                      <input type="hidden" name="id" value={p.id} />
+                      <input type="hidden" name="back" value={current} />
+                      <input type="hidden" name="action" value="toggle_active" />
+                      <button class="icon-btn" type="submit" title={p.is_active ? 'Ocultar do site' : 'Exibir no site'} aria-label={p.is_active ? `Ocultar ${p.name}` : `Exibir ${p.name}`}>
+                        <Icon name={p.is_active ? 'eye' : 'lock'} size={18} />
+                      </button>
+                    </form>
+                    {p.is_active && (
+                      <a class="icon-btn" href={productUrl(p)} target="_blank" rel="noopener" title="Ver no site" aria-label={`Ver ${p.name} no site`}>
+                        <Icon name="external" size={18} />
+                      </a>
+                    )}
+                    <a class="icon-btn" href={`/admin/produtos/${p.id}`} title="Editar" aria-label={`Editar ${p.name}`}>
+                      <Icon name="edit" size={18} />
+                    </a>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )
+    }
+  </div>
+
+  {
+    pageCount > 1 && (
+      <nav class="admin-pager" aria-label="Paginação">
+        {page > 1 && <a class="btn btn--sm btn--ghost" href={pageHref(page - 1)}>Anterior</a>}
+        <span class="muted">Página {page} de {pageCount}</span>
+        {page < pageCount && <a class="btn btn--sm btn--ghost" href={pageHref(page + 1)}>Próxima</a>}
+      </nav>
+    )
+  }
+</AdminLayout>
+
+<style>
+  .admin-pager {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1.25rem;
+  }
+  .table a {
+    text-decoration: none;
+  }
+  .table a:hover strong {
+    color: var(--c-brand);
+    text-decoration: underline;
+  }
+</style>

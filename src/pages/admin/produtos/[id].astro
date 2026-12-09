@@ -1,0 +1,116 @@
+---
+import type { ComponentProps } from 'astro/types';
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+import ProductForm from '../../../components/admin/ProductForm.astro';
+import Icon from '../../../components/Icon.astro';
+import { db, getProductById, listCategories } from '../../../lib/db';
+import { deleteStoredImage, noticeFrom, readProductForm, saveProduct, storeUploadedImage } from '../../../lib/admin';
+import { productUrl } from '../../../lib/site';
+import { str } from '../../../lib/validation';
+
+const param = Astro.params.id ?? '';
+const isNew = param === 'novo';
+const id = isNew ? undefined : Number(param);
+if (!isNew && (!Number.isInteger(id) || (id ?? 0) <= 0)) return new Response(null, { status: 404 });
+
+const existing = id ? await getProductById(id) : null;
+if (id && !existing) return new Response(null, { status: 404 });
+
+const categories = await listCategories();
+const preselectedCategory = Astro.url.searchParams.get('categoria') ?? '';
+
+let values: ComponentProps<typeof ProductForm>['values'] = existing
+  ? {
+      name: existing.name,
+      slug: existing.slug,
+      code: existing.code ?? '',
+      category_id: existing.category_id,
+      colors: existing.colors,
+      description: existing.description,
+      specs: existing.specs,
+      image_url: existing.image_url ?? '',
+      is_new: existing.is_new,
+      is_active: existing.is_active,
+      sort_order: existing.sort_order,
+    }
+  : {
+      name: '',
+      slug: '',
+      code: '',
+      category_id: preselectedCategory,
+      colors: [] as string[],
+      description: '',
+      specs: [] as { label: string; value: string }[],
+      image_url: '',
+      is_new: false,
+      is_active: true,
+      sort_order: 0,
+    };
+let errors: Record<string, string> = {};
+let errorMessage: string | null = null;
+
+if (Astro.request.method === 'POST') {
+  const fd = await Astro.request.formData();
+  const action = str(fd, 'action');
+
+  if (action === 'delete' && existing) {
+    await db().prepare('DELETE FROM products WHERE id = ?').bind(existing.id).run();
+    await deleteStoredImage(existing.image_url);
+    return Astro.redirect('/admin/produtos?ok=excluido', 303);
+  }
+
+  if (action === 'save') {
+    // A imagem atual vem do banco, nunca do formulário (evita apontar para arquivos arbitrários).
+    fd.set('image_url', existing?.image_url ?? '');
+    const file = fd.get('image_file');
+    let uploadedUrl: string | undefined;
+    if (file instanceof File && file.size > 0) {
+      const result = await storeUploadedImage(file);
+      if (result.error) errors.image = result.error;
+      else uploadedUrl = result.url;
+    }
+    if (uploadedUrl) fd.set('image_url', uploadedUrl);
+    else if (fd.get('remove_image') === 'on') fd.set('image_url', '');
+
+    const form = readProductForm(fd);
+    if (!form.ok || errors.image) {
+      errors = { ...(form.ok ? {} : form.errors), ...errors };
+      values = { ...form.raw, image_url: existing?.image_url ?? '' };
+      if (uploadedUrl) await deleteStoredImage(uploadedUrl);
+      Astro.response.status = 422;
+    } else {
+      const saved = await saveProduct(form.data, existing?.id);
+      if (saved.errors) {
+        errors = saved.errors;
+        values = { ...form.raw, image_url: existing?.image_url ?? '' };
+        if (uploadedUrl) await deleteStoredImage(uploadedUrl);
+        Astro.response.status = 422;
+      } else {
+        if (existing && existing.image_url !== form.data.image_url) await deleteStoredImage(existing.image_url);
+        return Astro.redirect(`/admin/produtos/${saved.id}?ok=${existing ? 'salvo' : 'criado'}`, 303);
+      }
+    }
+    if (Object.keys(errors).length) errorMessage = null;
+  }
+}
+
+const title = existing ? existing.name : 'Novo produto';
+const publicUrl = existing?.is_active ? productUrl(existing) : null;
+---
+
+<AdminLayout title={title} notice={noticeFrom(Astro.url)} error={errorMessage}>
+  <Fragment slot="actions">
+    <a class="btn btn--sm btn--ghost" href="/admin/produtos"><Icon name="arrow-left" /> Produtos</a>
+    {
+      existing && (
+        <form method="post" data-confirm={`Excluir “${existing.name}”? Esta ação não pode ser desfeita.`}>
+          <input type="hidden" name="action" value="delete" />
+          <button class="btn btn--sm btn--danger" type="submit">
+            <Icon name="trash" /> Excluir
+          </button>
+        </form>
+      )
+    }
+  </Fragment>
+  <ProductForm values={values} categories={categories} errors={errors} submitLabel={existing ? 'Salvar alterações' : 'Cadastrar produto'} publicUrl={publicUrl} />
+</AdminLayout>

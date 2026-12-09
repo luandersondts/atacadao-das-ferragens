@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import CatalogView from '../../../components/CatalogView.astro';
+import Icon from '../../../components/Icon.astro';
+import { getCategoryBySlug, getSettings } from '../../../lib/db';
+import { loadCatalog } from '../../../lib/catalog';
+import { youtubeId } from '../../../lib/site';
+
+const slug = Astro.params.categoria ?? '';
+const category = await getCategoryBySlug(slug);
+if (!category) return new Response(null, { status: 404, statusText: 'Not found' });
+
+const [data, settings] = await Promise.all([loadCatalog(Astro.url, category), getSettings()]);
+if (data.outOfRange) return Astro.redirect(`/produtos/${category.slug}`, 302);
+
+const videoId = category.slug === 'max-system' ? youtubeId(settings.maxsystem_video) : null;
+const site = Astro.site ?? new URL(Astro.url.origin);
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: new URL('/', site).href },
+      { '@type': 'ListItem', position: 2, name: 'Produtos', item: new URL('/produtos', site).href },
+      { '@type': 'ListItem', position: 3, name: category.name, item: new URL(`/produtos/${category.slug}`, site).href },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: category.name,
+    description: category.description,
+    url: new URL(`/produtos/${category.slug}`, site).href,
+  },
+];
+const canonical = data.page > 1 && !data.isFiltered ? `/produtos/${category.slug}?pagina=${data.page}` : `/produtos/${category.slug}`;
+---
+
+<BaseLayout
+  title={`${category.name} — ${category.family}`}
+  description={category.description || `${category.name}: veja ${data.total} produtos no catálogo do Atacadão das Ferragens.`}
+  canonical={canonical}
+  noindex={data.isFiltered}
+  jsonLd={jsonLd}
+>
+  <PageHero
+    title={category.name}
+    eyebrow={category.family}
+    lead={category.description}
+    crumbs={[{ label: 'Início', href: '/' }, { label: 'Produtos', href: '/produtos' }, { label: category.name }]}
+  />
+  <CatalogView {...data} active={category}>
+    {
+      videoId && (
+        <div slot="before-grid" class="video">
+          <button type="button" class="video__poster" data-youtube={videoId} aria-label="Assistir ao vídeo do Max System">
+            <img src="/catalogo/max-system-4-folhas-3000-x-4000.webp" alt="" width="800" height="600" loading="lazy" />
+            <span class="video__play">
+              <Icon name="play" size={28} />
+            </span>
+            <span class="video__label">Assista ao vídeo do Max System</span>
+          </button>
+        </div>
+      )
+    }
+  </CatalogView>
+</BaseLayout>
+
+<style>
+  .video {
+    margin-bottom: 1.5rem;
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    max-height: 420px;
+    width: 100%;
+  }
+  .video__poster {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: #000;
+  }
+  .video__poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+  .video__poster:hover img {
+    opacity: 0.95;
+  }
+  .video__play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--c-brand);
+    color: #fff;
+    box-shadow: var(--shadow-lg);
+  }
+  .video__label {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  :global(.video__frame) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>

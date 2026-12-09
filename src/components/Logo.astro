@@ -1,0 +1,58 @@
+---
+import { AF_SYMBOL_PATH } from '../lib/brand';
+
+interface Props {
+  /** dark = texto escuro (fundos claros) · light = texto claro (fundos escuros) */
+  variant?: 'dark' | 'light';
+  /** Mostra apenas o selo, sem o nome ao lado. */
+  markOnly?: boolean;
+  class?: string;
+}
+const { variant = 'dark', markOnly = false, class: className } = Astro.props;
+---
+
+<span class:list={['logo', `logo--${variant}`, className]}>
+  <svg class="logo__mark" viewBox="0 0 64 64" aria-hidden="true">
+    <circle cx="32" cy="32" r="32" fill="#034d32"></circle>
+    <circle cx="32" cy="32" r="29.6" fill="none" stroke="#087c4b" stroke-width="1.6"></circle>
+    <path fill="#fff" fill-rule="evenodd" transform="translate(12.47 17.24) scale(0.168)" d={AF_SYMBOL_PATH}></path>
+  </svg>
+  {
+    !markOnly && (
+      <span class="logo__text">
+        <span>Atacadão das</span>
+        <span>Ferragens</span>
+      </span>
+    )
+  }
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+  }
+  .logo__mark {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+  }
+  .logo__text {
+    display: grid;
+    font-family: var(--font-brand);
+    font-weight: 600;
+    font-size: 1.02rem;
+    line-height: 1.08;
+    letter-spacing: 0.01em;
+    color: var(--c-ink);
+  }
+  .logo__text span:last-child {
+    font-size: 1.12em;
+  }
+  .logo--light .logo__text {
+    color: #fff;
+  }
+</style>

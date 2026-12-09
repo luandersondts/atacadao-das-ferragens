@@ -1,0 +1,262 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import type { Category, SiteSettings, Store } from '../lib/db';
+import { instagramHandle, STORE_COORDS, formatCoord } from '../lib/site';
+import { formatPhone, telLink } from '../lib/text';
+
+interface Props {
+  settings: SiteSettings;
+  stores: Store[];
+  families: { family: string; categories: Category[] }[];
+}
+const { settings, stores, families } = Astro.props;
+const handle = instagramHandle(settings);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="site-footer__rail" aria-hidden="true"></div>
+
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a href="/" aria-label="Atacadão das Ferragens — página inicial" class="site-footer__logo">
+        <Logo variant="light" />
+      </a>
+      <p>
+        Distribuição de vidros, perfis de alumínio, ferragens e acessórios para vidraçarias, serralherias e obras na Bahia.
+      </p>
+      <div class="site-footer__actions">
+        <a class="btn btn--sm" href="/orcamento"><Icon name="clipboard" /> Montar orçamento</a>
+        {
+          settings.instagram_url && (
+            <a class="btn btn--sm btn--outline-light" href={settings.instagram_url} target="_blank" rel="noopener">
+              <Icon name="instagram" /> {handle ?? 'Instagram'}
+            </a>
+          )
+        }
+      </div>
+    </div>
+
+    <nav class="site-footer__col" aria-label="Linhas de produtos">
+      <p class="site-footer__title">Linhas</p>
+      <ul role="list">
+        {
+          families.map((f) => (
+            <li>
+              <a href={`/produtos/${f.categories[0].slug}`}>{f.family}</a>
+            </li>
+          ))
+        }
+        <li><a href="/produtos?novidades=1">Novidades</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-footer__col">
+      <p class="site-footer__title">Unidades</p>
+      <ul role="list" class="site-footer__stores">
+        {
+          stores.map((s, i) => {
+            const tel = telLink(s.phone);
+            const c = STORE_COORDS[s.slug];
+            return (
+              <li>
+                <span class="site-footer__idx">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <a href={`/lojas#${s.slug}`}>
+                    <strong>{s.name}</strong>
+                  </a>
+                  <span class="site-footer__city">{s.city} · {s.state}</span>
+                  {c && <span class="site-footer__coord">{formatCoord(c.lat, c.lng)}</span>}
+                  {tel && (
+                    <a class="site-footer__tel" href={tel}>
+                      {formatPhone(s.phone)}
+                    </a>
+                  )}
+                </div>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+
+    <nav class="site-footer__col" aria-label="Atendimento">
+      <p class="site-footer__title">Atendimento</p>
+      <ul role="list">
+        <li><a href="/orcamento">Orçamento</a></li>
+        <li><a href="/contato">Fale conosco</a></li>
+        <li><a href="/lojas">Endereços e horários</a></li>
+        {settings.contact_email && <li><a href={`mailto:${settings.contact_email}`}>{settings.contact_email}</a></li>}
+        <li><a href="/politica-de-privacidade">Política de privacidade</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="site-footer__sign" aria-hidden="true">
+    <span>Ferragens</span>
+  </div>
+
+  <div class="container site-footer__bottom">
+    <p>© {year} {settings.legal_name || settings.company_name}</p>
+    <p>Cores e medidas sujeitas à disponibilidade · Imagens ilustrativas</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    overflow: hidden;
+    color: rgba(255, 255, 255, 0.74);
+    font-size: 0.94rem;
+    background:
+      radial-gradient(70% 60% at 100% 0%, rgba(8, 124, 75, 0.22), transparent 70%),
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 3px),
+      linear-gradient(180deg, var(--c-graphite) 0%, var(--c-black) 100%);
+  }
+  /* Trilho de alumínio no topo, como o perfil de uma esquadria */
+  .site-footer__rail {
+    height: 14px;
+    background: var(--brushed);
+    box-shadow:
+      inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      0 6px 18px rgba(0, 0, 0, 0.5);
+    position: relative;
+  }
+  .site-footer__rail::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 5px;
+    height: 3px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.28), rgba(255, 255, 255, 0.35));
+  }
+  .site-footer__grid {
+    display: grid;
+    gap: 2.75rem;
+    padding-top: clamp(3.5rem, 7vw, 5.5rem);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 640px) {
+    .site-footer__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1040px) {
+    .site-footer__grid {
+      grid-template-columns: 1.5fr 1fr 1.25fr 1fr;
+    }
+  }
+  .site-footer__brand {
+    display: grid;
+    gap: 1.3rem;
+    align-content: start;
+    max-width: 380px;
+  }
+  .site-footer__logo {
+    text-decoration: none;
+    width: fit-content;
+  }
+  .site-footer__logo :global(.logo__mark) {
+    width: 56px;
+    height: 56px;
+  }
+  .site-footer__logo :global(.logo__text) {
+    font-size: 1.15rem;
+  }
+  .site-footer__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .site-footer__title {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--c-silver);
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .site-footer__col ul {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .site-footer__col a {
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .site-footer__col a:hover {
+    color: #fff;
+  }
+  .site-footer__stores {
+    gap: 1rem !important;
+  }
+  .site-footer__stores li {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+  }
+  .site-footer__stores div {
+    display: grid;
+    gap: 0.1rem;
+  }
+  .site-footer__idx,
+  .site-footer__coord {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--c-steel);
+  }
+  .site-footer__idx {
+    padding-top: 0.2rem;
+  }
+  .site-footer__stores strong {
+    color: #fff;
+    font-weight: 600;
+  }
+  .site-footer__city {
+    font-size: 0.86rem;
+  }
+  .site-footer__tel {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+  /* Letreiro: o nome em escala arquitetônica, com acabamento de alumínio */
+  .site-footer__sign {
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-inline: var(--gutter);
+    line-height: 0.78;
+    user-select: none;
+  }
+  .site-footer__sign span {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 125%;
+    text-transform: uppercase;
+    letter-spacing: -0.04em;
+    font-size: clamp(3rem, 12.4vw, 13.5rem);
+    text-align: center;
+    background: linear-gradient(180deg, rgba(230, 234, 232, 0.16) 0%, rgba(201, 206, 203, 0.05) 55%, rgba(201, 206, 203, 0) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(230, 234, 232, 0.14);
+    transform: translateY(14%);
+  }
+  .site-footer__bottom {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 1.3rem 1.6rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    color: var(--c-steel);
+  }
+</style>
