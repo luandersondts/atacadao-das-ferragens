@@ -25,8 +25,9 @@ data.products.forEach((p, i) => {
   );
 });
 
-// Lojas: endereço e telefone (o mesmo número para ligação e WhatsApp); horário é preenchido pelo painel (/admin/lojas).
-// (bancos já existentes recebem esses dados pela migração 0002_store_addresses.sql)
+// Lojas: endereço, telefone (o mesmo número para ligação e WhatsApp) e horário; tudo editável no painel (/admin/lojas).
+// (bancos já existentes recebem esses dados pelas migrações 0002_store_addresses.sql e 0003_store_hours.sql)
+const HOURS = 'Das 7h30 às 17h30';
 const stores = [
   ['sao-cristovao', 'São Cristóvão', 'Salvador', 'São Cristóvão', 'R. São Jorge, 08', '41500-080', 'https://www.google.com/maps?cid=2247495499198127317', '(71) 98553-6526'],
   ['camacari', 'Camaçari', 'Camaçari', '', 'Av. Jorge Amado, S/N', '42801-170', '', '(71) 99217-1018'],
@@ -35,7 +36,7 @@ const stores = [
 ];
 stores.forEach(([slug, name, city, hood, address, cep, maps, tel], i) => {
   lines.push(
-    `INSERT OR IGNORE INTO stores (slug, name, city, neighborhood, address, postal_code, maps_url, phone, whatsapp, sort_order) VALUES (${q(slug)}, ${q(name)}, ${q(city)}, ${q(hood)}, ${q(address)}, ${q(cep)}, ${q(maps)}, ${q(tel)}, ${q(tel)}, ${i + 1});`,
+    `INSERT OR IGNORE INTO stores (slug, name, city, neighborhood, address, postal_code, maps_url, phone, whatsapp, hours, sort_order) VALUES (${q(slug)}, ${q(name)}, ${q(city)}, ${q(hood)}, ${q(address)}, ${q(cep)}, ${q(maps)}, ${q(tel)}, ${q(tel)}, ${q(HOURS)}, ${i + 1});`,
   );
 });
 
