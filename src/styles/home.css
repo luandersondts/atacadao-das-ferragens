@@ -400,8 +400,8 @@
   align-self: end;
   width: min(100%, 420px);
   padding: 1.25rem 1.4rem 1.4rem;
-  background: rgba(10, 16, 13, 0.55);
-  backdrop-filter: blur(14px) saturate(1.2);
+  /* sem backdrop-filter: sobre o canvas 3D o desfoque seria refeito a cada quadro */
+  background: rgba(10, 16, 13, 0.84);
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: var(--edge-light);
 }
@@ -1557,8 +1557,7 @@
   gap: 1px;
   padding: 0.38rem 0.6rem 0.42rem;
   white-space: nowrap;
-  background: rgba(8, 14, 11, 0.72);
-  backdrop-filter: blur(8px);
+  background: rgba(8, 14, 11, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-left: 2px solid var(--tag-accent);
   pointer-events: auto;
@@ -1675,8 +1674,7 @@
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(8, 14, 11, 0.5);
-  backdrop-filter: blur(6px);
+  background: rgba(8, 14, 11, 0.78);
   text-decoration: none;
 }
 .assembly__skip:hover,

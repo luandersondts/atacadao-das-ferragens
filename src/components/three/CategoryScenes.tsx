@@ -10,13 +10,17 @@
  *  - puxadores: o puxador gira em 3D com reflexos metálicos
  *  - roldanas: a roldana gira e percorre o trilho
  *  - acessórios: os componentes se aproximam e se organizam
+ *
+ * Desempenho: o canvas só desenha quando algo muda (rolagem, redimensionamento ou uma
+ * animação em curso). Parada na tela, a seção não gasta GPU.
  */
-import { createContext, useContext, useLayoutEffect, useMemo, useRef, type MutableRefObject, type ReactNode, type RefObject } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, type MutableRefObject, type ReactNode, type RefObject } from 'react';
 import { Canvas, useFrame, useThree, type ThreeElements } from '@react-three/fiber';
 import { ContactShadows, PerspectiveCamera, RoundedBox, View } from '@react-three/drei';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { GlassHinge, Screw, ScrewHead } from './hardware';
+import AdaptiveDpr from './AdaptiveDpr';
 import { Lock, Profile, Roller, TubeHandle } from './parts';
 import { aluminum, blackNylon, chrome, nylon } from './materials';
 
@@ -31,13 +35,19 @@ interface Shared {
 const Ctx = createContext<Shared | null>(null);
 const useShared = () => useContext(Ctx)!;
 
-/** Progresso suavizado (0–1) da interação de uma categoria. */
+/** Intervalo do quadro limitado: após uma pausa o primeiro intervalo é longo e faria a animação saltar. */
+const step = (delta: number) => Math.min(delta, 1 / 30);
+
+/** Progresso suavizado (0–1) da interação de uma categoria; pede novos quadros enquanto houver movimento. */
 function useHover(k: CatKey) {
   const { hover, animate } = useShared();
+  const invalidate = useThree((s) => s.invalidate);
   const v = useRef(0);
   return (dt: number) => {
     const target = animate ? hover.current[k] : 0;
     v.current = THREE.MathUtils.damp(v.current, target, 3.2, dt);
+    if (Math.abs(target - v.current) < 1e-3) v.current = target;
+    if (v.current > 0 || target > 0) invalidate();
     return v.current;
   };
 }
@@ -194,13 +204,13 @@ function Glasses() {
   const sheets = useRef<(THREE.Group | null)[]>([]);
   const W = 0.62;
   const H = 1.05;
-  useFrame((st, dt) => {
+  useFrame((_, delta) => {
+    const dt = step(delta);
     const p = h(dt);
-    const t = st.clock.elapsedTime;
     sheets.current.forEach((g, i) => {
       if (!g) return;
       const k = i - 1;
-      g.position.x = k * (0.09 + p * 0.3) + Math.sin(t * 0.6 + i) * 0.004;
+      g.position.x = k * (0.09 + p * 0.3);
       g.rotation.y = k * p * 0.1;
     });
     // o ambiente gira com a interação: o reflexo corre pelas chapas
@@ -229,15 +239,15 @@ function Aluminum() {
     { name: 'montante' as const, pos: [0.02, 0.1, 0] as const, base: 0.3 },
     { name: 'folha' as const, pos: [0.04, 0.03, 0.1] as const, base: -0.2 },
   ];
-  useFrame((st, dt) => {
+  useFrame((_, delta) => {
+    const dt = step(delta);
     const p = h(dt);
-    const t = st.clock.elapsedTime;
     bars.current.forEach((g, i) => {
       if (!g) return;
       // giro escalonado: cada perfil vira um pouco depois do anterior
       const local = THREE.MathUtils.clamp(p * 1.35 - i * 0.17, 0, 1);
       const e = local * local * (3 - 2 * local);
-      g.rotation.x = items[i].base + e * Math.PI * 0.5 + Math.sin(t * 0.5 + i) * 0.01;
+      g.rotation.x = items[i].base + e * Math.PI * 0.5;
     });
     if (group.current) group.current.rotation.y = -0.35 + p * 0.55;
   });
@@ -257,7 +267,8 @@ function Hinge() {
   const h = useHover('ferragens');
   const leaf = useRef<THREE.Group>(null);
   const phase = useRef(0);
-  useFrame((_, dt) => {
+  useFrame((_, delta) => {
+    const dt = step(delta);
     const p = h(dt);
     phase.current += dt * (0.4 + p * 1.8);
     const swing = (1 - Math.cos(phase.current)) / 2; // 0→1→0
@@ -276,9 +287,11 @@ function Hinge() {
 /** PUXADORES — puxador tubular "H" girando, os reflexos correm pelo inox. */
 function Handle() {
   const h = useHover('puxadores');
+  const invalidate = useThree((s) => s.invalidate);
   const g = useRef<THREE.Group>(null);
   const v = useRef(0);
-  useFrame((st, dt) => {
+  useFrame((_, delta) => {
+    const dt = step(delta);
     const p = h(dt);
     const obj = g.current;
     if (!obj) return;
@@ -288,8 +301,10 @@ function Handle() {
       // volta para a pose de repouso mais próxima
       const rest = -0.95 + Math.round((obj.rotation.y + 0.95) / (Math.PI * 2)) * Math.PI * 2;
       obj.rotation.y = THREE.MathUtils.damp(obj.rotation.y, rest, 2.2, dt);
+      // ainda voltando para o repouso: continua desenhando
+      if (Math.abs(obj.rotation.y - rest) > 1e-3) invalidate();
+      else obj.rotation.y = rest;
     }
-    obj.position.y = 0.33 + Math.sin(st.clock.elapsedTime * 0.8) * 0.004;
   });
   return (
     <group ref={g} position={[0, 0.33, 0]} rotation={[0, -0.95, 0]}>
@@ -307,7 +322,8 @@ function Rollers() {
   const wheel = useRef(0);
   const x = useRef(-0.1);
   const phase = useRef(0);
-  useFrame((_, dt) => {
+  useFrame((_, delta) => {
+    const dt = step(delta);
     const p = h(dt);
     phase.current += dt * 1.25 * p;
     const target = THREE.MathUtils.lerp(-0.1, Math.sin(phase.current - Math.PI / 2) * 0.11, p);
@@ -356,9 +372,9 @@ function Accessories() {
   const q1 = useMemo(() => new THREE.Quaternion(), []);
   const q2 = useMemo(() => new THREE.Quaternion(), []);
   const eu = useMemo(() => new THREE.Euler(), []);
-  useFrame((st, dt) => {
+  useFrame((_, delta) => {
+    const dt = step(delta);
     const p = h(dt);
-    const t = st.clock.elapsedTime;
     refs.current.forEach((g, i) => {
       if (!g) return;
       const it = parts[i];
@@ -368,7 +384,7 @@ function Accessories() {
       const lift = Math.sin(e * Math.PI) * 0.035; // arco ao se mover
       g.position.set(
         THREE.MathUtils.lerp(it.a.p[0], it.b.p[0], e),
-        THREE.MathUtils.lerp(it.a.p[1], it.b.p[1], e) + lift + (1 - e) * Math.sin(t * 0.7 + i) * 0.002,
+        THREE.MathUtils.lerp(it.a.p[1], it.b.p[1], e) + lift,
         THREE.MathUtils.lerp(it.a.p[2], it.b.p[2], e),
       );
       q1.setFromEuler(eu.set(...it.a.r));
@@ -437,15 +453,38 @@ function Clear() {
 
 function Ready({ onReady }: { onReady?: () => void }) {
   const n = useRef(0);
-  useFrame(() => {
+  useFrame(({ invalidate }) => {
     if (++n.current === 3) onReady?.();
+    else if (n.current < 3) invalidate();
   });
+  return null;
+}
+
+/**
+ * Pede quadros quando a página rola ou muda de tamanho (as vistas acompanham os painéis)
+ * e expõe `kick` para a página avisar de uma interação (mouse, foco, toque).
+ */
+function Invalidator({ kick }: { kick: MutableRefObject<() => void> }) {
+  const invalidate = useThree((s) => s.invalidate);
+  useEffect(() => {
+    const on = () => invalidate();
+    kick.current = on;
+    addEventListener('scroll', on, { passive: true });
+    addEventListener('resize', on);
+    on();
+    return () => {
+      kick.current = () => {};
+      removeEventListener('scroll', on);
+      removeEventListener('resize', on);
+    };
+  }, [invalidate, kick]);
   return null;
 }
 
 export default function CategoryScenes({
   targets,
   hover,
+  kick,
   quality,
   animate,
   active,
@@ -453,6 +492,7 @@ export default function CategoryScenes({
 }: {
   targets: Record<CatKey, RefObject<HTMLElement | null>>;
   hover: MutableRefObject<Record<CatKey, number>>;
+  kick: MutableRefObject<() => void>;
   quality: ShowQuality;
   animate: boolean;
   active: boolean;
@@ -462,9 +502,9 @@ export default function CategoryScenes({
   return (
     <Canvas
       className="cats-canvas"
-      dpr={quality === 'high' ? [1, 1.6] : [1, 1.3]}
+      dpr={[1, quality === 'high' ? 1.5 : 1.25]}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-      frameloop={active ? 'always' : 'never'}
+      frameloop={active ? 'demand' : 'never'}
       onCreated={({ gl }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping;
         gl.toneMappingExposure = 1.05;
@@ -474,6 +514,8 @@ export default function CategoryScenes({
     >
       <Clear />
       <Ready onReady={onReady} />
+      <Invalidator kick={kick} />
+      <AdaptiveDpr max={quality === 'high' ? 1.5 : 1.25} />
       <Ctx.Provider value={shared}>
         {(Object.keys(SCENES) as CatKey[]).map((k) => (
           <View key={k} track={targets[k] as RefObject<HTMLElement>}>

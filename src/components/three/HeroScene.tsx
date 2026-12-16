@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import { Profile, Roller, Lock, TubeHandle } from './parts';
 import { FlatBarHandle, GlassHinge, GlassSheet, Screw } from './hardware';
 import { aluminum, glass } from './materials';
+import AdaptiveDpr from './AdaptiveDpr';
 
 export type HeroQuality = 'high' | 'low';
 
@@ -116,20 +117,21 @@ function MacroHinge() {
 
 /* ------------------------------- iluminação ------------------------------- */
 
-/** Softboxes que giram com o cursor: os reflexos correm pelo vidro e pelo alumínio. */
+/**
+ * Softboxes que giram com o cursor: os reflexos correm pelo vidro e pelo alumínio.
+ * O ambiente é desenhado uma única vez; o giro acontece pela rotação do mapa de reflexo
+ * (antes o cubo de reflexos era redesenhado a cada quadro, o maior custo da cena).
+ */
 function StudioLights({ quality }: { quality: HeroQuality }) {
-  const rig = useRef<THREE.Group>(null!);
-  const { pointer, time, animate } = useShared();
+  const { pointer, time } = useShared();
+  const scene = useThree((s) => s.scene);
   useFrame(() => {
-    if (!rig.current) return;
-    rig.current.rotation.y = pointer.x * 0.55 + Math.sin(time.t * 0.05) * 0.12;
-    rig.current.rotation.x = -pointer.y * 0.28;
+    scene.environmentRotation.set(pointer.y * 0.28, -(pointer.x * 0.55 + Math.sin(time.t * 0.05) * 0.12), 0);
   });
-  const live = quality === 'high' && animate;
   return (
-    <Environment resolution={live ? 192 : 256} frames={live ? Infinity : 1}>
+    <Environment resolution={quality === 'high' ? 256 : 128} frames={1}>
       <color attach="background" args={['#101614']} />
-      <group ref={rig}>
+      <group>
         <Lightformer form="rect" intensity={0.7} position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[20, 20, 1]} />
         <Lightformer form="rect" intensity={6} position={[0, 5, -1]} rotation-x={Math.PI / 2} scale={[10, 0.9, 1]} />
         <Lightformer form="rect" intensity={4} position={[-5, 0.5, 1.5]} rotation-y={Math.PI / 2} scale={[0.8, 10, 1]} />
@@ -317,6 +319,13 @@ function KeyLight({ quality }: { quality: HeroQuality }) {
   const { viewport, camera } = useThree();
   const vp = viewport.getCurrentViewport(camera, new THREE.Vector3(0, 0, -2));
   const shadows = quality === 'high';
+  const frame = useRef(0);
+  // as peças flutuam devagar: atualizar a sombra em quadros alternados não se percebe e corta um passe inteiro
+  useFrame(({ gl }) => {
+    if (!shadows) return;
+    gl.shadowMap.autoUpdate = false;
+    gl.shadowMap.needsUpdate = (frame.current++ & 1) === 0;
+  });
   return (
     <>
       <ambientLight intensity={0.16} />
@@ -325,10 +334,10 @@ function KeyLight({ quality }: { quality: HeroQuality }) {
         position={[-2.2, 3.4, 5]}
         intensity={2.3}
         castShadow={shadows}
-        shadow-mapSize={[2048, 2048]}
+        shadow-mapSize={[1024, 1024]}
         shadow-bias={-0.0004}
         shadow-normalBias={0.02}
-        shadow-radius={6}
+        shadow-radius={4}
         shadow-camera-left={-5}
         shadow-camera-right={5}
         shadow-camera-top={4}
@@ -362,7 +371,7 @@ export default function HeroScene({
   useMemo(() => aluminum('natural'), []);
   return (
     <Canvas
-      dpr={quality === 'high' ? [1, 1.75] : [1, 1.25]}
+      dpr={[1, quality === 'high' ? 1.5 : 1.25]}
       shadows={quality === 'high' ? 'percentage' : false}
       camera={{ position: [0, 0.05, 6], fov: 28, near: 0.1, far: 40 }}
       gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
@@ -376,6 +385,7 @@ export default function HeroScene({
       }}
       aria-hidden="true"
     >
+      <AdaptiveDpr max={quality === 'high' ? 1.5 : 1.25} />
       <SceneCtx.Provider value={shared}>
         <CameraRig shared={shared} />
         <IndustrialBackdrop />

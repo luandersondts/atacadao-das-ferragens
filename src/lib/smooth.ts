@@ -10,7 +10,8 @@ export function prefersReducedMotion(): boolean {
 
 export function startSmoothScroll(): Lenis | null {
   if (lenis || prefersReducedMotion()) return lenis;
-  lenis = new Lenis({ duration: 1.1, easing: (t) => 1 - Math.pow(1 - t, 3.2), smoothWheel: true });
+  // lerp mais alto = rolagem que responde mais rápido à roda (a versão anterior, com 1,1 s de inércia, parecia pesada)
+  lenis = new Lenis({ lerp: 0.14, smoothWheel: true });
   const raf = (t: number) => {
     lenis?.raf(t);
     requestAnimationFrame(raf);

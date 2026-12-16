@@ -4,8 +4,8 @@
  * e uma janela própria de progresso. Na última etapa as folhas se dobram em zigue-zague
  * sobre as dobradiças e as roldanas correm dentro do trilho superior.
  */
-import { createContext, forwardRef, useContext, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
-import { Canvas, useFrame, type ThreeEvent } from '@react-three/fiber';
+import { createContext, forwardRef, useContext, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import { ContactShadows, Environment, Html, Lightformer, RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
 import { Backdrop } from './Studio';
@@ -13,6 +13,7 @@ import { Profile, Roller } from './parts';
 import { GlassSheet, Screw } from './hardware';
 import { brushedSteel, chrome, glass, nylon } from './materials';
 import { PARTS, partsOfStep, type PartKey } from './assembly-steps';
+import AdaptiveDpr from './AdaptiveDpr';
 
 export type AsmQuality = 'high' | 'low';
 type V3 = [number, number, number];
@@ -286,10 +287,35 @@ function Frame() {
 
 /* --------------------------- câmera e controle ---------------------------- */
 
+/**
+ * A cena só é desenhada quando algo muda: a rolagem avança (o progresso mudou)
+ * ou a suavização ainda não alcançou o alvo. Parada, não gasta GPU.
+ */
 function Controller({ progress, shared, live }: { progress: RefObject<number>; shared: AsmCtx; live: boolean }) {
   const target = useMemo(() => new THREE.Vector3(), []);
-  useFrame((state, dt) => {
-    shared.p.current = live ? THREE.MathUtils.damp(shared.p.current, progress.current, 5, dt) : progress.current;
+  const invalidate = useThree((s) => s.invalidate);
+  useEffect(() => {
+    if (!live) return;
+    let last = Number.NaN;
+    let raf = 0;
+    const watch = () => {
+      if (progress.current !== last) {
+        last = progress.current;
+        invalidate();
+      }
+      raf = requestAnimationFrame(watch);
+    };
+    raf = requestAnimationFrame(watch);
+    return () => cancelAnimationFrame(raf);
+  }, [live, progress, invalidate]);
+  useFrame((state, delta) => {
+    // após uma pausa o primeiro intervalo é longo: limita para a suavização não saltar
+    const dt = Math.min(delta, 1 / 30);
+    const goal = progress.current;
+    if (live && Math.abs(shared.p.current - goal) > 3e-4) {
+      shared.p.current = THREE.MathUtils.damp(shared.p.current, goal, 5, dt);
+      state.invalidate();
+    } else shared.p.current = goal;
     const p = shared.p.current;
     shared.fold.current = local(p, 0.83, 0.98) * FOLD_MAX;
 
@@ -310,15 +336,13 @@ function Controller({ progress, shared, live }: { progress: RefObject<number>; s
       [0.8, dDoor * 0.98],
       [1, dDoor * 1.04],
     ]);
-    const t = state.clock.elapsedTime;
-    const drift = live ? Math.sin(t * 0.18) * 0.025 : 0;
     const yaw = keys(p, [
       [0, 0.72],
       [0.32, 0.36],
       [0.64, 0.2],
       [0.8, 0.12],
       [1, -0.5],
-    ]) + drift;
+    ]);
     const pitch = keys(p, [
       [0, 0.3],
       [0.32, 0.16],
@@ -425,16 +449,17 @@ export default function AssemblyScene({
     <div className="asm-canvas" data-hover={hovered ?? undefined}>
       <style>{[...visible].map((k) => `.asm-canvas [data-tag="${k}"]{opacity:1;transform:none}`).join('')}{hovered ? `.asm-canvas [data-tag="${hovered}"]{--tag-accent:#fff}` : ''}</style>
       <Canvas
-        dpr={quality === 'high' ? [1, 1.6] : [1, 1.25]}
+        dpr={[1, quality === 'high' ? 1.5 : 1.25]}
         camera={{ position: [2, 1.5, 5], fov: 30, near: 0.1, far: 40 }}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
-        frameloop={active ? 'always' : 'demand'}
+        frameloop="demand"
         onCreated={({ gl }) => {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
           gl.toneMappingExposure = 1.05;
         }}
         onPointerMissed={() => shared.hover(null)}
       >
+        <AdaptiveDpr max={quality === 'high' ? 1.5 : 1.25} />
         <Ctx.Provider value={shared}>
           <Controller progress={progress} shared={shared} live={active} />
           <Backdrop z={-7} />

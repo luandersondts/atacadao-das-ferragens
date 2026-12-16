@@ -41,6 +41,8 @@ const KEYS: CatKey[] = ['vidros', 'aluminios', 'ferragens', 'puxadores', 'roldan
 export default function CategoryShowcase({ categories }: { categories: ShowcaseCategory[] }) {
   const root = useRef<HTMLDivElement>(null);
   const hover = useRef<Record<CatKey, number>>({ vidros: 0, aluminios: 0, ferragens: 0, puxadores: 0, roldanas: 0, acessorios: 0 });
+  // avisa o canvas (que só desenha sob demanda) de que uma interação começou
+  const kick = useRef<() => void>(() => {});
   const views = useMemo(() => Object.fromEntries(KEYS.map((k) => [k, { current: null }])) as Record<CatKey, RefObject<HTMLDivElement | null>>, []);
   const [enabled, setEnabled] = useState(false);
   const [ready, setReady] = useState(false);
@@ -71,6 +73,7 @@ export default function CategoryShowcase({ categories }: { categories: ShowcaseC
             const k = (e.target as HTMLElement).dataset.cat as CatKey;
             hover.current[k] = e.intersectionRatio >= 0.6 ? 1 : 0;
           }
+          kick.current();
         },
         { threshold: [0, 0.6, 1] },
       );
@@ -84,6 +87,7 @@ export default function CategoryShowcase({ categories }: { categories: ShowcaseC
 
   const set = (k: CatKey, on: boolean) => {
     hover.current[k] = on ? 1 : 0;
+    kick.current();
     setActive((cur) => (on ? k : cur === k ? null : cur));
   };
 
@@ -146,7 +150,7 @@ export default function CategoryShowcase({ categories }: { categories: ShowcaseC
       {enabled && (
         <div className="cats__gl" data-on={onScreen || undefined} aria-hidden="true">
           <Suspense fallback={null}>
-            <CategoryScenes targets={views} hover={hover} quality={quality} animate={animate} active={onScreen} onReady={() => setReady(true)} />
+            <CategoryScenes targets={views} hover={hover} kick={kick} quality={quality} animate={animate} active={onScreen} onReady={() => setReady(true)} />
           </Suspense>
         </div>
       )}
