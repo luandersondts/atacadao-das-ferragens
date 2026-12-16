@@ -3,6 +3,11 @@
    ========================================================================== */
 
 :root {
+  /* Fundo padrão das fotos de produto: estúdio claro, igual em todo o site.
+     As fotos do catálogo têm fundo transparente; o "multiply" nas imagens
+     esconde o branco de fotos novas enviadas pelo painel com fundo branco. */
+  --prod-bg: radial-gradient(120% 95% at 50% 38%, #ffffff 0%, #f3f5f4 55%, #e3e7e5 100%);
+  --prod-bg-flat: #f1f3f2;
   /* Marca — verde institucional */
   --c-brand: #034d32;
   --c-brand-600: #087c4b;

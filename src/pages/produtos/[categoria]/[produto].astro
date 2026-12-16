@@ -304,7 +304,8 @@ const jsonLd = [
   }
   .pdp__media {
     position: relative;
-    background: #fff;
+    background: var(--prod-bg);
+    isolation: isolate;
     border: 1px solid var(--c-line);
     border-radius: var(--radius-lg);
     overflow: hidden;
@@ -320,6 +321,7 @@ const jsonLd = [
     width: 100%;
     height: 100%;
     object-fit: contain;
+    mix-blend-mode: multiply;
   }
   .pdp__noimg {
     height: 100%;
