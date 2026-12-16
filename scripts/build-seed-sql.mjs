@@ -25,16 +25,17 @@ data.products.forEach((p, i) => {
   );
 });
 
-// Lojas: endereço, telefone e WhatsApp são preenchidos depois pelo painel (/admin/lojas).
+// Lojas: endereço e telefone (o mesmo número para ligação e WhatsApp); horário é preenchido pelo painel (/admin/lojas).
+// (bancos já existentes recebem esses dados pela migração 0002_store_addresses.sql)
 const stores = [
-  ['sao-cristovao', 'São Cristóvão', 'Salvador', 'São Cristóvão'],
-  ['camacari', 'Camaçari', 'Camaçari', ''],
-  ['candeias', 'Candeias', 'Candeias', ''],
-  ['arembepe', 'Arembepe', 'Camaçari', 'Arembepe'],
+  ['sao-cristovao', 'São Cristóvão', 'Salvador', 'São Cristóvão', 'R. São Jorge, 08', '41500-080', 'https://www.google.com/maps?cid=2247495499198127317', '(71) 98553-6526'],
+  ['camacari', 'Camaçari', 'Camaçari', '', 'Av. Jorge Amado, S/N', '42801-170', '', '(71) 99217-1018'],
+  ['candeias', 'Candeias', 'Candeias', 'Nova Brasília', 'Rua B, S/N', '43810-200', '', '(71) 99151-1441'],
+  ['arembepe', 'Arembepe', 'Camaçari', 'Abrantes', 'R. Campinas', '', '', '(71) 98165-4545'],
 ];
-stores.forEach(([slug, name, city, hood], i) => {
+stores.forEach(([slug, name, city, hood, address, cep, maps, tel], i) => {
   lines.push(
-    `INSERT OR IGNORE INTO stores (slug, name, city, neighborhood, sort_order) VALUES (${q(slug)}, ${q(name)}, ${q(city)}, ${q(hood)}, ${i + 1});`,
+    `INSERT OR IGNORE INTO stores (slug, name, city, neighborhood, address, postal_code, maps_url, phone, whatsapp, sort_order) VALUES (${q(slug)}, ${q(name)}, ${q(city)}, ${q(hood)}, ${q(address)}, ${q(cep)}, ${q(maps)}, ${q(tel)}, ${q(tel)}, ${i + 1});`,
   );
 });
 

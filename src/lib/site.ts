@@ -57,7 +57,8 @@ export const STORE_COORDS: Record<string, { lat: number; lng: number }> = {
   'sao-cristovao': { lat: -12.9056, lng: -38.3357 },
   camacari: { lat: -12.6996, lng: -38.3263 },
   candeias: { lat: -12.6716, lng: -38.5472 },
-  arembepe: { lat: -12.7612, lng: -38.1806 },
+  // unidade "Arembepe": R. Campinas, Abrantes (Camaçari)
+  arembepe: { lat: -12.8262, lng: -38.2733 },
 };
 
 export function formatCoord(lat: number, lng: number): string {
