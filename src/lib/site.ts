@@ -29,7 +29,9 @@ export function storesWithWhatsapp(stores: Store[]): (Store & { wa: string })[] 
 export function mapsLink(s: Store): string | null {
   if (s.maps_url) return s.maps_url;
   if (!s.address) return null;
-  const q = [s.address, s.neighborhood, s.city, s.state, s.postal_code].filter(Boolean).join(', ');
+  // pontos de referência entre parênteses ajudam quem lê, mas atrapalham a busca no mapa
+  const street = s.address.replace(/\s*\([^)]*\)/g, '').trim();
+  const q = [street, s.neighborhood, s.city, s.state, s.postal_code].filter(Boolean).join(', ');
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 }
 
@@ -57,8 +59,7 @@ export const STORE_COORDS: Record<string, { lat: number; lng: number }> = {
   'sao-cristovao': { lat: -12.9056, lng: -38.3357 },
   camacari: { lat: -12.6996, lng: -38.3263 },
   candeias: { lat: -12.6716, lng: -38.5472 },
-  // unidade "Arembepe": R. Campinas, Abrantes (Camaçari)
-  arembepe: { lat: -12.8262, lng: -38.2733 },
+  arembepe: { lat: -12.7612, lng: -38.1806 },
 };
 
 export function formatCoord(lat: number, lng: number): string {

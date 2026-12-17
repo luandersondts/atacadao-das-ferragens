@@ -26,13 +26,13 @@ data.products.forEach((p, i) => {
 });
 
 // Lojas: endereço, telefone (o mesmo número para ligação e WhatsApp) e horário; tudo editável no painel (/admin/lojas).
-// (bancos já existentes recebem esses dados pelas migrações 0002_store_addresses.sql e 0003_store_hours.sql)
+// (bancos já existentes recebem esses dados pelas migrações 0002 a 0004)
 const HOURS = 'Das 7h30 às 17h30';
 const stores = [
-  ['sao-cristovao', 'São Cristóvão', 'Salvador', 'São Cristóvão', 'R. São Jorge, 08', '41500-080', 'https://www.google.com/maps?cid=2247495499198127317', '(71) 98553-6526'],
-  ['camacari', 'Camaçari', 'Camaçari', '', 'Av. Jorge Amado, S/N', '42801-170', '', '(71) 99217-1018'],
+  ['sao-cristovao', 'São Cristóvão', 'Salvador', 'São Cristóvão', 'R. São Jorge, 08', '41500-080', 'https://www.google.com/maps?cid=2247495499198127317', '(71) 98744-3223'],
+  ['camacari', 'Camaçari', 'Camaçari', 'Nova Vitória', 'R. dos Vencedores, 168 (Posto BR, ao lado do Espaço 2000)', '42800-970', '', '(71) 99217-1018'],
   ['candeias', 'Candeias', 'Candeias', 'Nova Brasília', 'Rua B, S/N', '43810-200', '', '(71) 99151-1441'],
-  ['arembepe', 'Arembepe', 'Camaçari', 'Abrantes', 'R. Campinas', '', '', '(71) 98165-4545'],
+  ['arembepe', 'Arembepe', 'Camaçari', 'Arembepe', 'Rua das Alfazemas, Quadra B, Lote 4', '', '', '(71) 98165-4545'],
 ];
 stores.forEach(([slug, name, city, hood, address, cep, maps, tel], i) => {
   lines.push(
